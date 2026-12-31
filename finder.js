@@ -33,7 +33,7 @@ $('find').onclick=async()=>{
     try{
       const r=await fetch('https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'video',videoEmbeddable:'true',maxResults:'8',q:s.a+' '+s.t+' official audio',key:k}));
       const data=await r.json();
-      if(!r.ok){const why=data.error?.errors?.[0]?.reason||'';end=/quota|rateLimit/i.test(why+data.error?.message)?"Today's search limit is used up. Press again tomorrow.":'YouTube refused: '+(data.error?.message||r.status);break}
+      if(!r.ok){const why=data.error?.errors?.[0]?.reason||'';const spent=/quota|rateLimit/i.test(why+data.error?.message);if(spent)store('quotaUntil',Date.now()+untilReset()*1000);end=spent?"Today's search limit is used up.":'YouTube refused: '+(data.error?.message||r.status);break}
       const v=best(s,data.items||[]);
       if(v){const links=read('links',{});links[key(s)]={v,s:0};write('links',links);found++}
     }catch(e){end='Could not reach YouTube.';break}
@@ -42,3 +42,17 @@ $('find').onclick=async()=>{
   finding=false;$('find').textContent='Find missing links';
   draw();msg(end+' Added '+found+' links.');
 };
+
+// Google resets the daily search limit at midnight Pacific time
+function untilReset(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+  return 86400-(p.hour*3600+p.minute*60+p.second);
+}
+function countdown(){
+  const left=Math.ceil((read('quotaUntil',0)-Date.now())/1000),spent=left>0,secs=spent?left:untilReset();
+  const two=n=>String(n).padStart(2,'0');
+  const clock=Math.floor(secs/3600)+'h '+two(Math.floor(secs/60)%60)+'m '+two(secs%60)+'s';
+  const at=new Date(Date.now()+secs*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  $('resetMsg').textContent=(spent?'⏳ Find links available again in ':'Daily search limit resets in ')+clock+' (at '+at+').';
+}
+setInterval(countdown,1000);countdown();
