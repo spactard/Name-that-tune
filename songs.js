@@ -1079,7 +1079,6 @@ Sign Your Name|Terence Trent D'Arby|1988|In which country did he serve in the ar
 Buffalo Stance|Neneh Cherry|1988|Which country was she born in?|Sweden|Medium
 Back to Life|Soul II Soul|1989|Who was the band's founder?|Jazzie B|Hard
 It Takes Two|Rob Base and DJ E-Z Rock|1988|Which New York area were they from?|Harlem|Hard
-Walk the Dinosaur|Was (Not Was)|1987|Which 1990s live-action film about cavemen used it?|The Flintstones|Hard
 Groove Is in the Heart|Deee-Lite|1990|Which city was the group based in?|New York|Medium
 Right Here, Right Now|Jesus Jones|1990|What world events is it about?|The fall of communism in Europe|Hard
 Kinky Afro|Happy Mondays|1990|Which city are they from?|Manchester|Easy
