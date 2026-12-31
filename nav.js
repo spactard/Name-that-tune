@@ -1,7 +1,7 @@
 // menu bar shared by every page; it can be hidden and stays hidden until opened again
 (()=>{
   if(window!==window.top)return; // not inside the panels of the one-screen page
-  const PAGES=[['index.html','🏠 Home'],['tv.html','🎮 Game'],['board.html','📺 Board'],['host.html','🎤 Host'],['songs.html','🎵 Songs admin']];
+  const PAGES=[['index.html','🏠 Home'],['tv.html','🎮 Game'],['board.html','📺 Board'],['host.html','🎤 Host'],['songs.html','🎵 Songs admin'],['lyrics.html','✏️ Lyrics test']];
   const here=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
   const style=document.createElement('style');
   style.textContent=`#navbar{position:fixed;top:0;left:0;right:0;height:42px;z-index:20;display:flex;align-items:center;gap:4px;padding:0 8px;overflow-x:auto;background:#0b0914;border-bottom:2px solid #a48bff;font:700 14px system-ui,sans-serif}
