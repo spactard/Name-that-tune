@@ -101,6 +101,7 @@ $('think').onclick=()=>{
   },100);
 };
 
+$('watch').onclick=()=>stop();
 function pick(d){
   const p=pool(d);if(!p.length)return;
   stop();
@@ -154,6 +155,10 @@ drawGame();
 // tell the board what to show in the middle
 let sent;
 const publish=()=>{
+  // once the song is revealed, offer the whole video
+  const full=song&&shown&&link(song);
+  $('watch').hidden=!full;
+  if(full)$('watch').href='https://www.youtube.com/watch?v='+full.v+(full.s?'&t='+full.s:'');
   const v=song?{d:(song.d-1960)/10,label:playing?'Listen':thinking?'Thinking time':'',clock:playing||thinking?$('clock').textContent:'',
     song:shown?{t:song.t,a:song.a,y:song.y}:null,q:$('q').hidden?'':$('q').textContent,ans:$('a').hidden?'':$('a').textContent}:null;
   const text=JSON.stringify(v);

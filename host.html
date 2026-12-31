@@ -49,6 +49,8 @@ input[type=text],textarea{font:inherit;width:100%;padding:10px;border-radius:10p
 .tv #moves button:nth-child(1){background:#c9c5da}.tv #moves button:nth-child(2){background:#ffd66b}
 .tv #moves button:nth-child(3){background:#8ee39a}.tv #moves button:nth-child(4){background:#6fe0d6}
 .tv #setup{display:none}
+#reveal,.tv #reveal{margin-top:16px}#showA{margin-top:10px}
+#watch{border-color:#ff5a5a}
 @media (max-height:740px){.tv #videoBox{width:44%}.tv #cover{font-size:11px;text-align:center}.tv .card{padding:6px;gap:4px}.tv main{gap:5px}.tv button{padding:5px}.tv #play{padding:7px}}
 </style>
 </head>
@@ -70,11 +72,12 @@ input[type=text],textarea{font:inherit;width:100%;padding:10px;border-radius:10p
   <p class="mute" id="meta"></p>
   <div><h2 id="title"></h2><p id="artist"></p></div>
   <div id="videoBox"><div id="video"><div id="player"></div></div><div id="cover" hidden>♪ Mystery song ♪</div></div>
-  <button id="reveal" hidden>Reveal song</button>
   <button id="peek" hidden>Peek to skip advert</button>
   <p class="mute" id="msg"></p>
   <div id="clock">15</div>
   <div class="row"><button class="primary" id="play">Play 15 seconds</button><button id="think">15s thinking time</button></div>
+  <button id="reveal" hidden>Reveal song</button>
+  <a class="btn" id="watch" target="_blank" rel="noopener" hidden>▶ Watch on YouTube</a>
   <button id="skip">Skip this song</button>
   <button id="showQ">Both correct? Show trivia</button>
   <p id="q" hidden></p>
