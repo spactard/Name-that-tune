@@ -37,6 +37,11 @@ form,.box{display:grid;gap:8px;margin-top:10px}
   <button class="primary" id="bulkGo">Add these songs</button>
   <p class="mute" id="bulkMsg"></p>
 </div></details>
+<details><summary><b>Upload a spreadsheet of links</b></summary><div class="box">
+  <p class="mute">Choose your Excel (.xlsx) or CSV file. It needs columns headed Song, Artist and YouTube link; Start at is optional. Only filled-in links are saved, and nothing is deleted. To share them with other devices, save your edit code first.</p>
+  <label class="btn primary">Choose file<input type="file" id="sheet" accept=".xlsx,.csv" hidden></label>
+  <p class="mute" id="sheetMsg"></p>
+</div></details>
 <details id="shareBox"><summary><b>Share across devices</b></summary><div class="box">
   <p class="mute" id="syncMsg"></p>
   <input type="password" id="code" placeholder="Your edit code">
@@ -66,5 +71,6 @@ form,.box{display:grid;gap:8px;margin-top:10px}
 <script src="db.js"></script>
 <script src="editor.js"></script>
 <script src="finder.js"></script>
+<script src="sheet.js"></script>
 </body>
 </html>
