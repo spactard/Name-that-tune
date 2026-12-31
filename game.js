@@ -25,3 +25,18 @@ for(let i=0;i<=LAST;i++){
   if(i===0||i===LAST||i%6===0)squares.push(null);
   else squares.push(pairs[k++%pairs.length]);
 }
+// final showdown: reaching FINISH is not enough, a team must then name artist AND song on its own turn
+const showdown=S=>!!S&&S.winner===null&&S.players[S.turn].pos===LAST;
+function applyMove(S,who,n,endTurn){
+  const p=S.players[who];
+  if(endTurn&&p.pos===LAST){if(n>=2)S.winner=who}else p.pos=Math.min(LAST,p.pos+n);
+  if(endTurn&&S.winner===null)S.turn=(S.turn+1)%S.players.length;
+}
+function fanfare(){
+  try{const a=new AudioContext();
+    [[523,0,.16],[523,.18,.16],[523,.36,.16],[659,.54,.4],[587,.98,.16],[659,1.16,.16],[784,1.34,.9]].forEach(([f,at,len])=>{
+      const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+at;o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len)});
+    setTimeout(()=>a.close(),3000);
+  }catch(e){}
+}

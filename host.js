@@ -16,12 +16,13 @@ function drawGame(){
   else if(over)$('turn').textContent=S.players[S.winner].name+' wins!';
   else{
     const p=S.players[S.turn];sq=squares[p.pos];
-    $('turn').textContent=p.name+"'s turn: "+(sq?D[sq[0]]+' or '+D[sq[1]]:'free choice');
+    $('turn').textContent=showdown(S)?'Final showdown! '+p.name+' needs artist AND song to win':p.name+"'s turn: "+(sq?D[sq[0]]+' or '+D[sq[1]]:'free choice');
   }
   if(S){
     const move=(n,fn)=>{const b=document.createElement('button');b.innerHTML='<b>'+n+'</b><small>'+['missed','one right','both','+ trivia'][n]+'</small>';b.onclick=fn;return b};
     const btn=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b};
-    $('moves').replaceChildren(...(over?[]:[0,1,2,3].map(n=>move(n,()=>act(S.turn,n,true)))));
+    const last=(n,label)=>{const b=btn(label,()=>act(S.turn,n,true));b.className=n?'win':'';return b};
+    $('moves').replaceChildren(...(over?[]:showdown(S)?[last(0,'Not this time'),last(2,'🏆 Got both: they win!')]:[0,1,2,3].map(n=>move(n,()=>act(S.turn,n,true)))));
     $('steals').replaceChildren(...(over?[]:S.players.map((p,i)=>i===S.turn?null:btn('Steal: '+p.name,()=>act(i,1,false))).filter(Boolean)));
     $('undo').disabled=!hist.length;
   }
@@ -32,8 +33,8 @@ function drawGame(){
 function act(who,n,endTurn){
   const {S,hist}=state();
   hist.push(JSON.stringify(S));
-  const p=S.players[who];p.pos=Math.min(LAST,p.pos+n);
-  if(p.pos===LAST)S.winner=who;else if(endTurn)S.turn=(S.turn+1)%S.players.length;
+  applyMove(S,who,n,endTurn);
+  if(S.winner!==null)fanfare();
   write('board',{S,hist});
   if(endTurn&&song){stop();song=null;$('card').hidden=true}
   drawGame();

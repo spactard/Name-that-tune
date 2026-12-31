@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music board game</title>
-<style>body{margin:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,420px);background:#100e1a}iframe{width:100%;height:100vh;border:0;min-width:0}</style></head>
+<style>body{margin:0;height:100vh;box-sizing:border-box;padding-top:var(--nav,0px);display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,420px);background:#100e1a}iframe{width:100%;height:calc(100vh - var(--nav,0px));border:0;min-width:0}</style></head>
 <body>
 <iframe src="board.html?tv=1" title="Board"></iframe>
 <iframe src="host.html?tv=1" title="Controls" allow="autoplay; fullscreen"></iframe>
+<script src="nav.js"></script>
 </body></html>

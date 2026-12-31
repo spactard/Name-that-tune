@@ -144,6 +144,18 @@ body[data-theme=cream] .notes span{opacity:.5;filter:brightness(.6)}
 .opt{aspect-ratio:1;padding:0;font-size:28px;display:flex;align-items:center;justify-content:center}
 .opt svg{width:84%;height:84%}
 .opt:disabled{opacity:.25}
+.counter.hop{animation:hop .32s ease-out!important;z-index:5}
+@keyframes hop{40%{transform:translateY(-22px) scale(1.25)}}
+#winner{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#08060fe6;padding:16px}
+.wcard{display:grid;justify-items:center;gap:1.6vh;text-align:center;width:min(520px,100%);max-height:100%;overflow:auto;padding:3vh 24px;border-radius:28px;border:4px solid #ffd400;background:radial-gradient(ellipse at top,#4a4375,#17142a 75%);color:#fff;box-shadow:0 0 60px #ffd40066}
+.wsmall{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd400}
+.wcard .tok.huge{width:min(22vh,200px);font-size:min(12vh,110px);border-width:5px;animation:bob 1.2s ease-in-out infinite}
+.wname{font-size:clamp(34px,7vh,72px);font-weight:900;line-height:1}
+.wtable{display:grid;gap:6px;width:100%}
+.wrow{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:10px;background:#ffffff14}
+.wrow .tok{width:32px;font-size:17px}.wrow b{margin-left:auto}
+.confetti{z-index:9}
+#game{height:calc(100vh - var(--nav,0px))}
 </style>
 </head>
 <body>
@@ -162,6 +174,7 @@ body[data-theme=cream] .notes span{opacity:.5;filter:brightness(.6)}
   </footer>
 </div>
 <script src="game.js"></script>
+<script src="nav.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
@@ -216,9 +229,8 @@ $('setup').onsubmit=e=>{e.preventDefault();
 function token(i){const t=showIcon(el('span','tok'),iconOf(S.players[i],i));t.style.background=P[i];t.title=S.players[i].name;return t}
 function act(player,n,endTurn){
   hist.push(JSON.stringify(S));
-  const p=S.players[player];p.pos=Math.min(LAST,p.pos+n);
-  if(p.pos===LAST)S.winner=player;
-  else if(endTurn)S.turn=(S.turn+1)%S.players.length;
+  applyMove(S,player,n,endTurn);
+  if(S.winner!==null)fanfare();
   save();draw();
 }
 const stage=el('div');stage.id='stage';
@@ -249,9 +261,29 @@ addEventListener('storage',e=>{if(e.key==='stage')drawStage()});
 function party(){
   for(let i=0;i<90;i++){const c=el('i','confetti');c.style.cssText='left:'+Math.random()*100+'vw;background:'+C[i%7]+';animation-delay:'+Math.random()*2+'s';document.body.append(c);setTimeout(()=>c.remove(),6000)}
 }
-let won=null;
+let won=null,shownAt=null,stepping=null,moving=-1;
+function step(){
+  stepping=null;if(!S||!shownAt)return;
+  const j=S.players.findIndex((p,i)=>shownAt[i]!==p.pos);
+  if(j<0){moving=-1;draw();return}
+  moving=j;shownAt[j]+=Math.sign(S.players[j].pos-shownAt[j]);draw();
+}
+function winnerScreen(show){
+  $('winner')?.remove();if(!show)return;
+  const o=el('div');o.id='winner';const card=el('div','wcard');
+  const big=token(S.winner);big.classList.add('huge');
+  card.append(el('div','wsmall','🏆 We have a winner 🏆'),big,el('div','wname',S.players[S.winner].name));
+  const table=el('div','wtable');
+  S.players.map((p,i)=>[p,i]).sort((a,b)=>(b[1]===S.winner)-(a[1]===S.winner)||b[0].pos-a[0].pos).forEach(([p,i],n)=>{
+    const r=el('div','wrow');r.append(el('span','',(n+1)+'.'),token(i),el('span','',p.name),el('b','',p.pos===LAST?'FINISH':'square '+p.pos));table.append(r)});
+  const close=el('button','','Back to the board');close.onclick=()=>o.remove();
+  card.append(table,close);o.append(card);document.body.append(o);
+}
 function draw(){
-  $('setup').hidden=!!S;$('game').hidden=!S;if(!S)return;
+  $('setup').hidden=!!S;$('game').hidden=!S;if(!S){shownAt=null;won=null;winnerScreen(false);return}
+  if(!shownAt||shownAt.length!==S.players.length)shownAt=S.players.map(p=>p.pos);
+  const behind=S.players.some((p,i)=>shownAt[i]!==p.pos);
+  if(behind&&!stepping)stepping=setTimeout(step,320);
   const cur=S.players[S.turn];
   const w=S.winner!==null;
   document.querySelector('header').append($('turn'),$('choices'));
@@ -263,7 +295,7 @@ function draw(){
     q.append(el('span','num',i||''));
     if(!w&&i===cur.pos)q.classList.add('here');
     if(!w&&i>cur.pos&&i<=cur.pos+3)q.append(el('span','next','+'+(i-cur.pos)));
-    const t=el('div','tokens');const here=S.players.filter(p=>p.pos===i).length;if(here>2)t.classList.add('many');if(here===2)t.classList.add('pair');S.players.forEach((p,j)=>{if(p.pos===i){const c=el('span','counter'),tag=el('span','tag',p.name);tag.style.background=P[j];if(!w&&j===S.turn)c.classList.add('turn');c.append(token(j),tag);t.append(c)}});q.append(t);
+    const t=el('div','tokens');const here=shownAt.filter(x=>x===i).length;if(here>2)t.classList.add('many');if(here===2)t.classList.add('pair');S.players.forEach((p,j)=>{if(shownAt[j]===i){const c=el('span','counter'),tag=el('span','tag',p.name);tag.style.background=P[j];if(!w&&j===S.turn)c.classList.add('turn');if(j===moving)c.classList.add('hop');c.append(token(j),tag);t.append(c)}});q.append(t);
     if(sq){q.classList.add('duo');q.style.setProperty('--a',C[sq[0]]);q.style.setProperty('--b',C[sq[1]]);}
     if(i===LAST)q.classList.add('finish');if(i===0)q.classList.add('start');
     if(sq){const ps=el('div','pills');sq.forEach(d=>{const h=el('span','pill',D[d]);h.style.background=C[d];ps.append(h)});q.append(ps)}
@@ -277,18 +309,22 @@ function draw(){
   $('style').textContent='Design: '+lay.name;
   if(lay.cls==='ring'){const mid=el('div','mid');mid.append(notes,$('turn'),record,$('choices'),stage);board.append(mid)}
   else document.querySelector('header').append($('turn'),$('choices'),stage);
-  const head=w?[el('span','','🏆 '+S.players[S.winner].name+' wins!')]:[token(S.turn),el('span','',cur.name+"'s turn")];
+  const final=showdown(S);
+  const head=w?[el('span','','🏆 '+S.players[S.winner].name+' wins!')]:[token(S.turn),el('span','',cur.name+(final?': final showdown!':"'s turn"))];
   $('turn').replaceChildren(...head);
   const sq=squares[cur.pos];
   const chip=d=>{const c=el('span','chip',D[d]);c.style.background=C[d];return c};
-  $('choices').replaceChildren(...(w?[]:sq?[el('span','','Pick'),chip(sq[0]),el('span','','or'),chip(sq[1])]:[el('span','','★ Free choice: any decade')]));
+  $('choices').replaceChildren(...(w?[]:final?[el('span','','Name the artist AND song to win')]:sq?[el('span','','Pick'),chip(sq[0]),el('span','','or'),chip(sq[1])]:[el('span','','★ Free choice: any decade')]));
   $('scoring').hidden=w;
-  $('moves').replaceChildren(...[0,1,2,3].map(n=>{const b=el('button','',String(n));b.onclick=()=>act(S.turn,n,true);return b}));
+  $('moves').replaceChildren(...(final?[[0,'Missed'],[2,'Win!']]:[0,1,2,3].map(n=>[n,String(n)])).map(([n,x])=>{const b=el('button','',x);b.onclick=()=>act(S.turn,n,true);return b}));
   $('steals').replaceChildren(...S.players.map((p,i)=>{const b=el('button','',p.name);b.style.background=P[i];b.hidden=i===S.turn;b.onclick=()=>act(i,1,false);return b}));
   $('list').replaceChildren(...S.players.map((p,i)=>{const r=el('div','pl'+(i===S.turn&&!w?' now':''));r.style.borderLeft='8px solid '+P[i];r.append(token(i),el('span','',p.name),el('b','',p.pos?String(p.pos):'Start'));return r}));
   $('undo').disabled=!hist.length;
   drawStage();
-  if(w&&won!==S.winner)party();
+  // the celebration waits until the counters have arrived
+  if(behind)return;
+  if(w&&won!==S.winner){party();winnerScreen(true)}
+  if(!w)winnerScreen(false);
   won=S.winner;
 }
 $('theme').onclick=()=>{T=(T+1)%4;try{localStorage.setItem('theme',T)}catch(e){}paint()};
