@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music game: host</title>
+<style>
+:root{--bg:#15131c;--card:#211e2b;--ink:#f1eef8;--mute:#a7a1b8;--line:#4a4470;--acc:#a48bff;--on:#15131c}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;display:grid;gap:12px}
+[hidden]{display:none!important}
+h1{font-size:22px;margin:0}h2{margin:0;font-size:22px}p{margin:0}.mute{color:var(--mute);font-size:14px}
+button,.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:center;text-decoration:none}
+button:disabled{opacity:.35}
+input[type=text],textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>button,.row>.btn{flex:1}
+.primary{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#decades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#decades button.turn{border:3px solid #ffe27a}
+#video{aspect-ratio:16/9;width:100%;background:#000;border-radius:10px;overflow:hidden}
+#video iframe{width:100%;height:100%;border:0}
+#clock{font-size:52px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+#videoBox{position:relative}
+#cover{position:absolute;inset:0;background:#2a2440;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.tv{padding:8px;font-size:14px}.tv main{gap:8px}.tv h1,.tv #edit,.tv #dbLink,.tv label.mute{display:none}
+.tv #left,.tv #scoring p{display:none}.tv #decades{gap:4px}.tv #videoBox{width:80%;justify-self:center}.tv #skip,.tv #peek{font-size:12px;padding:4px}.tv #cover{font-size:16px}
+#moves button{font-size:13px}
+.tv h2{font-size:18px}.tv .card{padding:8px;gap:6px}.tv button{padding:7px}.tv #clock{font-size:40px;line-height:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Host (keep this screen hidden)</h1>
+<section class="card">
+  <p id="turn"></p>
+  <div id="setup" class="card" hidden>
+    <p class="mute">Player or team names, separated by commas (2 to 6).</p>
+    <input type="text" id="names" placeholder="Sam, Alex">
+    <button class="primary" id="start">Start game</button>
+  </div>
+</section>
+<div id="decades"></div>
+<label class="mute"><input type="checkbox" id="all"> Also draw songs that have no YouTube link yet</label>
+<p class="mute" id="left"></p>
+<section class="card" id="card" hidden>
+  <p class="mute" id="meta"></p>
+  <div><h2 id="title"></h2><p id="artist"></p></div>
+  <div id="videoBox"><div id="video"><div id="player"></div></div><div id="cover" hidden>♪ Mystery song ♪</div></div>
+  <button id="reveal" hidden>Reveal song</button>
+  <button id="peek" hidden>Peek to skip advert</button>
+  <p class="mute" id="msg"></p>
+  <div id="clock">15</div>
+  <div class="row"><button class="primary" id="play">Play 15 seconds</button><button id="think">15s thinking time</button></div>
+  <button id="skip">Skip this song</button>
+  <button id="showQ">Both correct? Show trivia</button>
+  <p id="q" hidden></p>
+  <button id="showA" hidden>Show answer</button>
+  <p id="a" hidden><strong></strong></p>
+  <details id="edit">
+    <summary>Change the video or start point</summary>
+    <div class="card">
+      <a class="btn" id="search" target="_blank" rel="noopener">Search YouTube</a>
+      <input type="text" id="url" placeholder="Paste a YouTube link">
+      <label class="mute">Start at (seconds) <input type="text" id="from" inputmode="numeric" style="width:80px"></label>
+      <button id="saveLink">Save for this song</button>
+    </div>
+  </details>
+</section>
+<section class="card" id="scoring" hidden>
+  <p class="mute">Give any steal first, then tap the move (this ends the turn).</p>
+  <div class="row" id="steals"></div>
+  <div class="row" id="moves"></div>
+  <button id="undo">Undo</button>
+</section>
+<button id="full" hidden>Full screen</button>
+<a class="btn" id="dbLink" href="songs.html" target="_blank">Song database: add songs and links</a>
+<details class="card">
+  <summary>Reset</summary>
+  <div class="card">
+    <p class="mute" id="count"></p>
+    <button id="reset">Reset used songs</button>
+    <button id="end">End game (new players)</button>
+  </div>
+</details>
+</main>
+<script src="songs.js"></script>
+<script src="db.js"></script>
+<script src="game.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

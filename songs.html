@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music game: song database</title>
+<style>
+:root{--bg:#15131c;--card:#211e2b;--ink:#f1eef8;--mute:#a7a1b8;--line:#4a4470;--acc:#a48bff}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;display:grid;gap:12px}
+[hidden]{display:none!important}
+h1{font-size:22px;margin:0}p{margin:0}.mute{color:var(--mute);font-size:14px}
+a{color:var(--acc)}
+input,select,textarea,button,.btn{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input,textarea,select{width:100%;background:var(--bg)}
+button,.btn{font-weight:700;cursor:pointer;text-align:center}
+.primary{background:var(--acc);color:#15131c;border-color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+summary{cursor:pointer}
+form,.box{display:grid;gap:8px;margin-top:10px}
+.filters{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.filters input[type=search]{grid-column:1/-1}
+#list{display:grid;gap:8px}
+.tag{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>Song database</h1>
+<p class="mute">Shows titles and answers, so keep it off the TV. <a href="host.html">Host page</a></p>
+<p class="mute" id="count"></p>
+<details id="addBox"><summary><b>Add a song</b></summary><div id="addForm"></div></details>
+<details><summary><b>Add lots at once</b></summary><div class="box">
+  <p class="mute">One song per line. Separate with | or paste cells from a spreadsheet, in this order: Song, Artist, Year, Trivia question, Answer, YouTube link, Difficulty. Only the first three are needed.</p>
+  <textarea id="bulk" rows="6"></textarea>
+  <button class="primary" id="bulkGo">Add these songs</button>
+  <p class="mute" id="bulkMsg"></p>
+</div></details>
+<details><summary><b>Find missing links automatically</b></summary><div class="box">
+  <p class="mute">Needs a free YouTube Data API key from <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a>: create a project, enable YouTube Data API v3, then create an API key under Credentials. The key stays in this browser. Google allows about 100 searches a day.</p>
+  <input type="password" id="apiKey" placeholder="Paste your API key">
+  <button class="primary" id="find">Find missing links</button>
+  <p class="mute" id="findMsg"></p>
+</div></details>
+<details><summary><b>Back up or restore</b></summary><div class="box">
+  <p class="mute">Your changes are saved in this browser only. Download a backup after adding songs.</p>
+  <button id="export">Download backup</button>
+  <label class="btn">Load a backup<input type="file" id="import" accept=".json" hidden></label>
+  <p class="mute" id="backupMsg"></p>
+</div></details>
+<div class="filters">
+  <input type="search" id="q" placeholder="Search song or artist">
+  <select id="dec"><option value="">All decades</option><option value="1960">60s</option><option value="1970">70s</option><option value="1980">80s</option><option value="1990">90s</option><option value="2000">2000s</option><option value="2010">2010s</option><option value="2020">2020s</option></select>
+  <select id="show"><option value="">All songs</option><option value="missing">No link yet</option><option value="linked">Has a link</option></select>
+</div>
+<div id="list"></div>
+<button id="more">Show more</button>
+</main>
+<script src="songs.js"></script>
+<script src="db.js"></script>
+<script src="editor.js"></script>
+<script src="finder.js"></script>
+</body>
+</html>
