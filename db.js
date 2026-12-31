@@ -8,7 +8,7 @@ const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 const same=(a,b)=>norm(a.t)===norm(b.t)&&norm(a.a)===norm(b.a);
 const key=s=>s.a+' - '+s.t;
 const allSongs=()=>{const e=read('edits',{});return BASE.map(s=>({...s,...e[s.id]})).concat(read('custom',[])).map(s=>({...s,d:Math.floor(s.y/10)*10}))};
-const linkFor=(s,links=read('links',{}))=>links[key(s)]||(BASE[s.id]&&BUILTIN[BASE[s.id].t]?{v:BUILTIN[BASE[s.id].t],s:0}:null);
+const linkFor=(s,links=read('links',{}))=>{if(links[key(s)])return links[key(s)];const b=BASE[s.id],v=b&&(LINKS[key(b)]||BUILTIN[b.t]);return v?{v,s:0}:null};
 const videoId=u=>(u.trim().match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})(?![\w-])/)||[])[1];
 const LEVELS=['Easy','Medium','Hard'];
 // returns an error message, or '' once saved. old is the song being edited, if any
