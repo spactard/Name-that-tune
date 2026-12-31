@@ -929,7 +929,202 @@ Angel of My Dreams|JADE|2024|Which girl group was she in?|Little Mix|Medium
 Backbone|Chase & Status and Stormzy|2024|Which part of London is Stormzy from?|Croydon (South London)|Medium
 Stargazing|Myles Smith|2024|Which English town is he from?|Luton|Hard
 Sports Car|Tate McRae|2025|Which country is she from?|Canada|Medium
-Born Again|Lisa ft. Doja Cat and RAYE|2025|Which K-pop group is Lisa in?|BLACKPINK|Medium`;
+Born Again|Lisa ft. Doja Cat and RAYE|2025|Which K-pop group is Lisa in?|BLACKPINK|Medium
+Day Tripper|The Beatles|1965|Which song shared its double A-side?|We Can Work It Out|Medium
+Ticket to Ride|The Beatles|1965|Which film is it from?|Help!|Medium
+Penny Lane|The Beatles|1967|Which city is the street in?|Liverpool|Easy
+Lady Madonna|The Beatles|1968|Which instrument drives the song?|Piano|Easy
+Under My Thumb|The Rolling Stones|1966|Which album is it on?|Aftermath|Hard
+19th Nervous Breakdown|The Rolling Stones|1966|Who was the band's manager at the time?|Andrew Loog Oldham|Hard
+All Day and All of the Night|The Kinks|1964|Which part of London are the band from?|Muswell Hill|Medium
+Sunny Afternoon|The Kinks|1966|Who has taken all the singer's dough?|The taxman|Medium
+Substitute|The Who|1966|Who was the band's drummer?|Keith Moon|Easy
+Don't Let Me Be Misunderstood|The Animals|1965|Which singer recorded it first?|Nina Simone|Medium
+We Gotta Get Out of This Place|The Animals|1965|Which city were the band from?|Newcastle|Medium
+Sloop John B|The Beach Boys|1966|Where does the folk song originally come from?|The Bahamas|Hard
+I Get Around|The Beach Boys|1964|What relation were Brian, Dennis and Carl?|Brothers|Easy
+God Only Knows|The Beach Boys|1966|Which member sang lead?|Carl Wilson|Medium
+Turn! Turn! Turn!|The Byrds|1965|Which book of the Bible supplies the words?|Ecclesiastes|Medium
+Mr. Soul|Buffalo Springfield|1967|Which Canadian wrote it?|Neil Young|Medium
+The Boxer|Simon & Garfunkel|1969|Which instrument is Paul Simon's main one?|Guitar|Easy
+Blowin' in the Wind|Bob Dylan|1963|Which trio had the big hit with it?|Peter, Paul and Mary|Medium
+Subterranean Homesick Blues|Bob Dylan|1965|What does he do with cards in the famous film clip?|Drops them one by one|Medium
+Hazy Shade of Winter|Simon & Garfunkel|1966|Which girl group had an 80s hit cover?|The Bangles|Medium
+You've Lost That Lovin' Feelin'|The Righteous Brothers|1964|Which 1986 film has pilots singing it?|Top Gun|Easy
+River Deep, Mountain High|Ike & Tina Turner|1966|Who produced it?|Phil Spector|Medium
+Ain't No Mountain High Enough|Marvin Gaye and Tammi Terrell|1967|Which songwriting couple wrote it?|Ashford & Simpson|Medium
+It's the Same Old Song|Four Tops|1965|Which label were they on?|Motown|Easy
+The Way You Do the Things You Do|The Temptations|1964|Who wrote and produced it?|Smokey Robinson|Medium
+Nowhere to Run|Martha and the Vandellas|1965|Which city's car plant features in the film clip?|Detroit|Medium
+Signed, Sealed, Delivered I'm Yours|Stevie Wonder|1970|Which instrument is he best known for, alongside harmonica?|Keyboards|Easy
+Wonderful World|Sam Cooke|1960|Which jeans brand used it in the 1980s?|Levi's|Medium
+Spanish Harlem|Ben E. King|1960|Which group had he sung with?|The Drifters|Medium
+Save the Last Dance for Me|The Drifters|1960|Who co-wrote it, despite using a wheelchair?|Doc Pomus|Hard
+Up on the Roof|The Drifters|1962|Who co-wrote it with Gerry Goffin?|Carole King|Medium
+Will You Love Me Tomorrow|The Shirelles|1960|Who wrote the music?|Carole King|Medium
+Please Mr. Postman|The Marvelettes|1961|Which band covered it on their second album?|The Beatles|Easy
+I Only Want to Be with You|Dusty Springfield|1963|Which TV show first featured it on air in 1964?|Top of the Pops|Hard
+You Don't Have to Say You Love Me|Dusty Springfield|1966|What language was the original song in?|Italian|Medium
+Shakin' All Over|Johnny Kidd & the Pirates|1960|What did Kidd wear over one eye?|An eyepatch|Medium
+I'm into Something Good|Herman's Hermits|1964|Who was the singer?|Peter Noone|Hard
+Gimme Some Lovin'|The Spencer Davis Group|1966|Which instrument did Winwood play on it?|Organ|Medium
+With a Girl Like You|The Troggs|1966|Who was the singer?|Reg Presley|Hard
+Flowers in the Rain|The Move|1967|Which new radio station did it open?|BBC Radio 1|Medium
+Massachusetts|Bee Gees|1967|Which country did the brothers grow up in after Britain?|Australia|Medium
+Let's Spend the Night Together|The Rolling Stones|1967|Which US TV host asked for a lyric change?|Ed Sullivan|Medium
+Crossroads|Cream|1968|Which bluesman wrote the original?|Robert Johnson|Medium
+Magic Carpet Ride|Steppenwolf|1968|Which country did the singer move to as a child from Germany?|Canada|Hard
+Dazed and Confused|Led Zeppelin|1969|What did the guitarist use to play it in concert?|A violin bow|Medium
+Green River|Creedence Clearwater Revival|1969|Which US state is the band from?|California|Medium
+Something in the Air|Thunderclap Newman|1969|Which rock guitarist produced it?|Pete Townshend|Hard
+Where Do You Go To (My Lovely)?|Peter Sarstedt|1969|Which city's left bank is mentioned?|Paris|Medium
+Tie a Yellow Ribbon Round the Ole Oak Tree|Dawn|1973|Who was the lead singer?|Tony Orlando|Hard
+Somebody to Love|Queen|1976|Which music style inspired the choir sound?|Gospel|Medium
+Fat Bottomed Girls|Queen|1978|Who wrote it?|Brian May|Medium
+Jive Talkin'|Bee Gees|1975|What sound inspired the rhythm?|Car wheels crossing a bridge|Hard
+You Should Be Dancing|Bee Gees|1976|Which brother sings falsetto lead?|Barry Gibb|Medium
+More Than a Woman|Tavares|1977|Which group wrote it?|Bee Gees|Easy
+Best of My Love|The Emotions|1977|Which band's leader co-wrote it?|Earth, Wind & Fire|Medium
+You Sexy Thing|Hot Chocolate|1975|Which 1997 British film revived it?|The Full Monty|Easy
+Born to Be Alive|Patrick Hernandez|1978|Which future superstar auditioned to dance for him?|Madonna|Hard
+Contact|Edwin Starr|1978|What was his earlier protest hit?|War|Medium
+Sir Duke|Stevie Wonder|1976|Which bandleader is it a tribute to?|Duke Ellington|Easy
+Love Train|The O'Jays|1972|Which city's soul sound are they linked with?|Philadelphia|Medium
+Band of Gold|Freda Payne|1970|What is a band of gold?|A wedding ring|Easy
+Walk on the Wild Side|Lou Reed|1972|Which David co-produced it?|David Bowie|Medium
+Changes|David Bowie|1971|Which album is it on?|Hunky Dory|Medium
+Young Americans|David Bowie|1975|Which soul singer then unknown sang backing?|Luther Vandross|Hard
+Sound and Vision|David Bowie|1977|Which city's trilogy is the album part of?|Berlin|Medium
+Tiny Dancer|Elton John|1971|Which film has a famous singalong to it on a bus?|Almost Famous|Medium
+Goodbye Yellow Brick Road|Elton John|1973|Which film does the title nod to?|The Wizard of Oz|Easy
+Saturday Night's Alright for Fighting|Elton John|1973|Which instrument does Elton play?|Piano|Easy
+Mama Weer All Crazee Now|Slade|1972|Which Midlands area were they from?|The Black Country (Wolverhampton/Walsall)|Medium
+Metal Guru|T. Rex|1972|Which Smiths song is often said to echo it?|Panic|Hard
+Solid Gold Easy Action|T. Rex|1972|Who was the frontman?|Marc Bolan|Easy
+Devil Gate Drive|Suzi Quatro|1974|Which instrument does she play?|Bass guitar|Medium
+Roll Away the Stone|Mott the Hoople|1973|Who was the singer?|Ian Hunter|Hard
+Street Life|Roxy Music|1973|Who was the frontman?|Bryan Ferry|Easy
+Pretty Vacant|Sex Pistols|1977|Who was the singer?|Johnny Rotten (John Lydon)|Easy
+White Riot|The Clash|1977|Name the singer and rhythm guitarist|Joe Strummer|Medium
+Blitzkrieg Bop|Ramones|1976|What surname did all the members use?|Ramone|Easy
+What Do I Get?|Buzzcocks|1978|Who was the singer?|Pete Shelley|Hard
+Peaches|The Stranglers|1977|What instrument starts the riff?|Bass guitar|Medium
+No More Heroes|The Stranglers|1977|Which town did the band form in?|Guildford|Hard
+Hanging on the Telephone|Blondie|1978|Who was the singer?|Debbie Harry|Easy
+Sunday Girl|Blondie|1979|Which European language did she also sing a version in?|French|Medium
+Picture This|Blondie|1978|Which city did the band form in?|New York|Medium
+Milk and Alcohol|Dr. Feelgood|1979|Which Essex island were they from?|Canvey Island|Hard
+Lucky Number|Lene Lovich|1979|Which record label released it?|Stiff|Hard
+Up the Junction|Squeeze|1979|Who later hosted a music TV show and played piano?|Jools Holland|Medium
+Cool for Cats|Squeeze|1979|Who sings lead?|Chris Difford|Hard
+Is She Really Going Out with Him?|Joe Jackson|1978|Which animals are walking with girls at the start?|Gorillas|Medium
+Dance Away|Roxy Music|1979|Which album is it on?|Manifesto|Hard
+Silly Love Songs|Wings|1976|Which instrument does McCartney show off?|Bass guitar|Medium
+Spirit in the Night|Manfred Mann's Earth Band|1975|Who wrote it?|Bruce Springsteen|Hard
+Born to Run|Bruce Springsteen|1975|What is his nickname?|The Boss|Easy
+Rikki Don't Lose That Number|Steely Dan|1974|Which instrument-playing jazzman's riff does the intro borrow?|Horace Silver|Hard
+China Grove|The Doobie Brothers|1973|Which US state is China Grove in?|Texas|Medium
+Show Me the Way|Peter Frampton|1975|What gadget makes his guitar talk?|A talk box|Medium
+School|Supertramp|1974|Which album is it from?|Crime of the Century|Hard
+The Logical Song|Supertramp|1979|Which album is it on?|Breakfast in America|Medium
+Don't Bring Me Down|Electric Light Orchestra|1979|Who leads the band?|Jeff Lynne|Medium
+Livin' Thing|Electric Light Orchestra|1976|Which Birmingham band did they grow out of?|The Move|Hard
+Rapture|Blondie|1980|What vocal style does Harry use in the middle?|Rapping|Easy
+Antmusic|Adam and the Ants|1980|What stripe did Adam paint across his face?|White|Medium
+Girls on Film|Duran Duran|1981|Which city did the band form in?|Birmingham|Medium
+The Reflex|Duran Duran|1984|Who remixed it into a hit?|Nile Rodgers|Hard
+True|Spandau Ballet|1983|Which London band member wrote it?|Gary Kemp|Medium
+Poison Arrow|ABC|1982|Who is the singer?|Martin Fry|Medium
+The Look of Love|ABC|1982|Which city are they from?|Sheffield|Medium
+Love Plus One|Haircut One Hundred|1982|Who was the singer?|Nick Heyward|Hard
+Wherever I Lay My Hat|Paul Young|1983|Which soul singer recorded it first?|Marvin Gaye|Medium
+Golden Brown|The Stranglers|1981|Which keyboard instrument opens it?|Harpsichord|Medium
+Going Underground|The Jam|1980|Which chart position did it enter at?|Number one|Medium
+The Lovecats|The Cure|1983|Which animals are in the title?|Cats|Easy
+How Soon Is Now?|The Smiths|1984|Which TV series about witches used a cover as its theme?|Charmed|Medium
+Bizarre Love Triangle|New Order|1986|Which city are they from?|Manchester|Easy
+Enjoy the Silence|Depeche Mode|1990|What does the singer dress as in the video?|A king|Medium
+People Are People|Depeche Mode|1984|Which town is the band from?|Basildon|Medium
+Don't Go|Yazoo|1982|Which band had Vince Clarke left?|Depeche Mode|Medium
+A Little Respect|Erasure|1988|Who is the singer?|Andy Bell|Medium
+Smalltown Boy|Bronski Beat|1984|Who was the singer?|Jimmy Somerville|Medium
+Alive and Kicking|Simple Minds|1985|Which city are they from?|Glasgow|Medium
+Where the Streets Have No Name|U2|1987|On what did they film the video?|A rooftop in Los Angeles|Medium
+In a Big Country|Big Country|1983|Which instrument do the guitars imitate?|Bagpipes|Medium
+Dancing with Myself|Billy Idol|1980|Which punk band had he fronted?|Generation X|Hard
+White Wedding|Billy Idol|1982|What colour is his famous hair?|Peroxide blond|Easy
+Rebel Yell|Billy Idol|1983|What drink's label gave him the title?|Bourbon|Hard
+I Love Rock 'n' Roll|Joan Jett & the Blackhearts|1981|Which all-girl band was she in before?|The Runaways|Medium
+Hit Me with Your Best Shot|Pat Benatar|1980|What training did she have before rock?|Classical voice|Hard
+Jessie's Girl|Rick Springfield|1981|Which country is he from?|Australia|Medium
+Centerfold|The J. Geils Band|1981|What does the singer find his old crush in?|A magazine|Easy
+Down Under|Men at Work|1981|What sandwich spread is mentioned?|Vegemite|Easy
+Who Can It Be Now?|Men at Work|1981|Which instrument carries the hook?|Saxophone|Medium
+Need You Tonight|INXS|1987|Who was the singer?|Michael Hutchence|Medium
+Don't Dream It's Over|Crowded House|1986|Which earlier band had Neil Finn been in?|Split Enz|Medium
+Beds Are Burning|Midnight Oil|1987|Which country are they from?|Australia|Easy
+Summer of '69|Bryan Adams|1985|What did he buy at the five and dime?|His first real six-string|Easy
+Run to You|Bryan Adams|1984|Which country is he from?|Canada|Easy
+Dancing in the Dark|Bruce Springsteen|1984|Which future sitcom star dances in the video?|Courteney Cox|Easy
+I'm on Fire|Bruce Springsteen|1984|Which album is it on?|Born in the U.S.A.|Medium
+Small Town|John Mellencamp|1985|Which US state is he from?|Indiana|Hard
+The Heart of Rock & Roll|Huey Lewis and the News|1983|Which city did the band form around?|San Francisco|Hard
+Rosanna|Toto|1982|Which actress's name is often linked to the title?|Rosanna Arquette|Medium
+Owner of a Lonely Heart|Yes|1983|Who produced it?|Trevor Horn|Hard
+Invisible Touch|Genesis|1986|Who sings lead?|Phil Collins|Easy
+Land of Confusion|Genesis|1986|Which TV puppet show made the video's puppets?|Spitting Image|Medium
+Big Time|Peter Gabriel|1986|Which band did he once front?|Genesis|Easy
+Wishing Well|Terence Trent D'Arby|1987|Which city was he born in?|New York|Hard
+Sign Your Name|Terence Trent D'Arby|1988|In which country did he serve in the army?|Germany|Hard
+Buffalo Stance|Neneh Cherry|1988|Which country was she born in?|Sweden|Medium
+Back to Life|Soul II Soul|1989|Who was the band's founder?|Jazzie B|Hard
+It Takes Two|Rob Base and DJ E-Z Rock|1988|Which New York area were they from?|Harlem|Hard
+Walk the Dinosaur|Was (Not Was)|1987|Which 1990s live-action film about cavemen used it?|The Flintstones|Hard
+Groove Is in the Heart|Deee-Lite|1990|Which city was the group based in?|New York|Medium
+Right Here, Right Now|Jesus Jones|1990|What world events is it about?|The fall of communism in Europe|Hard
+Kinky Afro|Happy Mondays|1990|Which city are they from?|Manchester|Easy
+The One and Only|Chesney Hawkes|1991|Which pop star's songwriting wrote it?|Nik Kershaw|Medium
+I'm Too Sexy|Right Said Fred|1991|What relation are the two Fairbrass members?|Brothers|Medium
+Would I Lie to You?|Charles & Eddie|1992|How many of them were there?|Two|Easy
+Runaway Train|Soul Asylum|1992|What did the video show to help people?|Photos of missing children|Medium
+Two Princes|Spin Doctors|1991|Which city did they form in?|New York|Medium
+What's Up?|4 Non Blondes|1993|Who wrote and sang it?|Linda Perry|Medium
+Mr. Jones|Counting Crows|1993|Who is the singer?|Adam Duritz|Hard
+Loser|Beck|1993|In which language is part of the chorus?|Spanish|Medium
+Today|The Smashing Pumpkins|1993|What vehicle is in the video?|An ice cream van|Medium
+Are You Gonna Go My Way|Lenny Kravitz|1993|Whose guitar style is it often compared to?|Jimi Hendrix|Medium
+Cryin'|Aerosmith|1993|Which actress stars in the video?|Alicia Silverstone|Medium
+I'd Do Anything for Love|Meat Loaf|1993|Who wrote it?|Jim Steinman|Medium
+Sweets for My Sweet|C.J. Lewis|1994|Which Liverpool band had the 60s UK hit?|The Searchers|Hard
+Cigarettes & Alcohol|Oasis|1994|What relation are Liam and Noel?|Brothers|Easy
+Live Forever|Oasis|1994|Who wrote it?|Noel Gallagher|Easy
+Girls & Boys|Blur|1994|Who is the singer?|Damon Albarn|Easy
+Country House|Blur|1995|Which artist directed the video?|Damien Hirst|Medium
+Caught by the Fuzz|Supergrass|1994|What is the fuzz?|The police|Easy
+Babies|Pulp|1992|Which city are they from?|Sheffield|Medium
+Waking Up|Elastica|1995|Who was the singer?|Justine Frischmann|Medium
+Stay (I Missed You)|Lisa Loeb|1994|Which film featured it?|Reality Bites|Medium
+Only Wanna Be with You|Hootie & the Blowfish|1995|Who is the singer?|Darius Rucker|Medium
+Lump|The Presidents of the United States of America|1995|Which city are they from?|Seattle|Hard
+Stupid Girl|Garbage|1996|Who is the singer?|Shirley Manson|Medium
+Novocaine for the Soul|Eels|1996|What initial does the frontman go by?|E|Hard
+Breakfast at Tiffany's|Deep Blue Something|1995|Which actress starred in the film?|Audrey Hepburn|Easy
+Good Enough|Dodgy|1996|What instrument did the frontman play?|Bass guitar|Hard
+The Riverboat Song|Ocean Colour Scene|1996|Which TV show used it to walk guests on?|TFI Friday|Hard
+Trash|Suede|1996|Who is the singer?|Brett Anderson|Medium
+You're Gorgeous|Babybird|1996|What job does the person in the song do to others?|Takes photographs|Hard
+Lifted|Lighthouse Family|1995|Which city did the duo form in?|Newcastle|Hard
+Don't Look Back in Anger|Oasis|1996|Which member sang lead?|Noel Gallagher|Easy
+Gettin' Jiggy wit It|Will Smith|1998|Which city is he from?|Philadelphia|Medium
+Mo Money Mo Problems|The Notorious B.I.G. ft. Puff Daddy and Mase|1997|Which Diana Ross hit does it sample?|I'm Coming Out|Medium
+Brimful of Asha|Cornershop|1997|Who remixed it to number one?|Fatboy Slim (Norman Cook)|Medium
+The Rockafeller Skank|Fatboy Slim|1998|Which Brighton man is Fatboy Slim?|Norman Cook|Easy
+Flat Beat|Mr. Oizo|1999|What was the yellow puppet called?|Flat Eric|Medium
+9PM (Till I Come)|ATB|1998|Which country is ATB from?|Germany|Hard
+If You Had My Love|Jennifer Lopez|1999|What is her nickname?|J.Lo|Easy
+Bailamos|Enrique Iglesias|1999|What does the title mean?|We dance|Medium
+Smooth|Santana ft. Rob Thomas|1999|What instrument does Santana play?|Guitar|Easy
+Beautiful Stranger|Madonna|1999|Which spy comedy film was it for?|Austin Powers: The Spy Who Shagged Me|Medium`;
 // built-in YouTube video IDs, by title
 const BUILTIN={
  "Brown Eyed Girl": "UfmkgQRmmeE",
