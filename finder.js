@@ -20,7 +20,13 @@ $('find').onclick=async()=>{
   const k=$('apiKey').value.trim(),msg=t=>$('findMsg').textContent=t;
   if(!k){msg('Paste your API key first.');return}
   write('apiKey',k);finding=true;$('find').textContent='Stop';
-  const todo=allSongs().filter(s=>!linkFor(s));
+  // decades with the fewest linked songs go first, so none gets left behind
+  const have={},todo=[],waiting={};
+  for(const s of allSongs())if(linkFor(s))have[s.d]=(have[s.d]||0)+1;else(waiting[s.d]??=[]).push(s);
+  for(let left=Object.values(waiting).flat().length;left--;){
+    const d=Object.keys(waiting).filter(d=>waiting[d].length).sort((a,b)=>(have[a]||0)-(have[b]||0)||b-a)[0];
+    todo.push(waiting[d].shift());have[d]=(have[d]||0)+1;
+  }
   let found=0,done=0,end='Finished.';
   for(const s of todo){
     if(!finding){end='Stopped.';break}

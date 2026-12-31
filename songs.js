@@ -766,7 +766,170 @@ Aperture|Harry Styles|2026|What did Harry Styles say the title “Aperture” re
 Woman|Little Simz|2021|How did Little Simz describe the message behind “Woman” featuring Cleo Sol?|A love letter / celebration of women around the world.|Hard
 Turn On The Lights again..|Fred again.. & Swedish House Mafia ft. Future|2022|Which rapper provides the vocals on “Turn On The Lights again..” by Fred again.. and Swedish House Mafia?|Future.|Hard
 Strangers|Kenya Grace|2023|Where did Kenya Grace write her breakthrough single “Strangers”?|In her bedroom in Chandler’s Ford, England.|Hard
-i like the way you kiss me|Artemas|2024|Which Oxfordshire-born singer, songwriter and producer released ‘i like the way you kiss me’?|Artemas.|Hard`;
+i like the way you kiss me|Artemas|2024|Which Oxfordshire-born singer, songwriter and producer released ‘i like the way you kiss me’?|Artemas.|Hard
+In the End|Linkin Park|2000|Which member does the rapping?|Mike Shinoda|Medium
+Kryptonite|3 Doors Down|2000|Which comic-book hero is linked to the title substance?|Superman|Easy
+Beautiful Day|U2|2000|Who is the lead singer?|Bono|Easy
+Trouble|Coldplay|2000|Which album is it on?|Parachutes|Medium
+Teenage Dirtbag|Wheatus|2000|Which heavy metal band does the song mention?|Iron Maiden|Easy
+Stan|Eminem ft. Dido|2000|Which Dido song does it sample?|Thank You|Easy
+Ms. Jackson|OutKast|2000|Whose mother is Ms. Jackson said to be based on?|Erykah Badu's|Hard
+Drops of Jupiter|Train|2001|Which country are Train from?|United States|Easy
+How You Remind Me|Nickelback|2001|Which country are they from?|Canada|Medium
+Chop Suey!|System of a Down|2001|Which heritage do the band members share?|Armenian|Hard
+Family Affair|Mary J. Blige|2001|Who produced it?|Dr. Dre|Medium
+Thank You|Dido|2000|Which Gwyneth Paltrow film featured it?|Sliding Doors|Hard
+A Thousand Miles|Vanessa Carlton|2002|What instrument does she play in the video?|Piano|Easy
+The Middle|Jimmy Eat World|2001|Which US state are they from?|Arizona|Hard
+Hero|Enrique Iglesias|2001|Who is his famous singer father?|Julio Iglesias|Easy
+There You'll Be|Faith Hill|2001|Which war film is it from?|Pearl Harbor|Hard
+The Ketchup Song (Aserejé)|Las Ketchup|2002|Which country are they from?|Spain|Medium
+Cleanin' Out My Closet|Eminem|2002|Which album is it on?|The Eminem Show|Medium
+Dirrty|Christina Aguilera ft. Redman|2002|Which album is it on?|Stripped|Medium
+Like I Love You|Justin Timberlake|2002|Which production duo made it?|The Neptunes|Medium
+By the Way|Red Hot Chili Peppers|2002|Who is the bass player?|Flea|Medium
+No One Knows|Queens of the Stone Age|2002|Which Nirvana drummer played on the album?|Dave Grohl|Medium
+The Zephyr Song|Red Hot Chili Peppers|2002|Which US state are they from?|California|Easy
+Where Is the Love?|The Black Eyed Peas|2003|Which singer guested on the chorus?|Justin Timberlake|Medium
+Leave Right Now|Will Young|2003|Which TV talent show did he win?|Pop Idol|Easy
+Year 3000|Busted|2002|Which band later had a US hit with it?|Jonas Brothers|Medium
+Obviously|McFly|2004|Which film inspired the band's name?|Back to the Future|Hard
+Frontin'|Pharrell ft. Jay-Z|2003|Which production duo was Pharrell half of?|The Neptunes|Medium
+Fit but You Know It|The Streets|2004|What is the frontman's name?|Mike Skinner|Medium
+Somebody Told Me|The Killers|2004|What is the name of their debut album?|Hot Fuss|Medium
+Can't Stand Me Now|The Libertines|2004|Name one of the two frontmen|Pete Doherty or Carl Barât|Medium
+Vertigo|U2|2004|In which language does the singer famously count in?|Spanish|Medium
+Everybody's Changing|Keane|2003|Which instrument replaces guitar at the heart of their sound?|Piano|Easy
+Comfortably Numb|Scissor Sisters|2004|Which band made the original?|Pink Floyd|Easy
+These Words|Natasha Bedingfield|2004|Who is her pop singer brother?|Daniel Bedingfield|Easy
+Wake Me Up When September Ends|Green Day|2004|Whom does the song mourn?|The singer's father|Hard
+Laura|Scissor Sisters|2003|Which city did the band form in?|New York|Medium
+Oh My Gosh|Basement Jaxx|2005|Which London area are they associated with?|Brixton|Hard
+Speed of Sound|Coldplay|2005|Which album is it on?|X&Y|Medium
+Precious|Depeche Mode|2005|Which album is it on?|Playing the Angel|Hard
+Sugar, We're Goin Down|Fall Out Boy|2005|Which US city area are they from?|Chicago|Medium
+When You Were Young|The Killers|2006|Which album is it on?|Sam's Town|Medium
+Smile|Lily Allen|2006|Who is her actor and comedian father?|Keith Allen|Medium
+Patience|Take That|2006|How many members were in the band at this point?|Four|Easy
+From the Ritz to the Rubble|Arctic Monkeys|2006|What does the singer complain about?|Nightclub bouncers|Medium
+The Sweet Escape|Gwen Stefani ft. Akon|2006|Which band did she front?|No Doubt|Easy
+No One|Alicia Keys|2007|Which instrument is she known for playing?|Piano|Easy
+Tranquilize|The Killers ft. Lou Reed|2007|Which band was Lou Reed in?|The Velvet Underground|Medium
+Dance wiv Me|Dizzee Rascal ft. Calvin Harris and Chrome|2008|Which prize did Dizzee win in 2003?|Mercury Prize|Medium
+Black and Gold|Sam Sparro|2008|Which country is he from?|Australia|Hard
+American Boy|Estelle ft. Kanye West|2008|Which city is Estelle from?|London|Easy
+Chasing Pavements|Adele|2008|What is the debut album called?|19|Easy
+Disturbia|Rihanna|2008|Which then boyfriend co-wrote it?|Chris Brown|Medium
+Electric Feel|MGMT|2007|Which album is it on?|Oracular Spectacular|Hard
+Heartbreaker|Will.i.am ft. Cheryl Cole|2008|Which girl group was Cheryl in?|Girls Aloud|Easy
+Fight for This Love|Cheryl|2009|On which TV show was she a judge then?|The X Factor|Easy
+Bulletproof|La Roux|2009|Which hair feature was the singer famous for?|A red quiff|Medium
+Empire State of Mind|Jay-Z ft. Alicia Keys|2009|Which city is it about?|New York|Easy
+Meet Me Halfway|The Black Eyed Peas|2009|Which album is it on?|The E.N.D.|Hard
+Forget You|CeeLo Green|2010|Which duo was he half of?|Gnarls Barkley|Medium
+Pass Out|Tinie Tempah|2010|Which city is he from?|London|Easy
+Written in the Stars|Tinie Tempah ft. Eric Turner|2010|Which UK chart album is it from?|Disc-Overy|Hard
+Airplanes|B.o.B ft. Hayley Williams|2010|Which band does Williams front?|Paramore|Medium
+Love the Way You Lie|Eminem ft. Rihanna|2010|Which Transformers actress stars in the video?|Megan Fox|Medium
+The Cave|Mumford & Sons|2009|Which album is it on?|Sigh No More|Medium
+Dog Days Are Over|Florence + the Machine|2010|What is the singer's surname?|Welch|Medium
+Give Me Everything|Pitbull ft. Ne-Yo, Afrojack and Nayer|2011|What is Pitbull's nickname, after a world?|Mr. Worldwide|Medium
+Edge of Glory|Lady Gaga|2011|Which E Street Band saxophonist plays on it?|Clarence Clemons|Hard
+Paradise|Coldplay|2011|What animal costume features in the video?|An elephant|Medium
+One More Night|Maroon 5|2012|Which album is it on?|Overexposed|Hard
+Good Time|Owl City and Carly Rae Jepsen|2012|What was Jepsen's big hit that year?|Call Me Maybe|Easy
+Some Nights|fun.|2012|Which member went on to be a top producer?|Jack Antonoff|Hard
+Skyfall|Adele|2012|Who played Bond in that film?|Daniel Craig|Easy
+I Knew You Were Trouble|Taylor Swift|2012|Which animal became an internet joke from the video remix?|A goat|Medium
+Mirrors|Justin Timberlake|2013|Whose marriage inspired it?|His grandparents'|Hard
+Just Give Me a Reason|P!nk ft. Nate Ruess|2012|Which band did Ruess front?|fun.|Medium
+Demons|Imagine Dragons|2012|Which city did the band form around?|Las Vegas|Medium
+Waves (Robin Schulz Remix)|Mr. Probz|2014|Which country is he from?|The Netherlands|Hard
+Wrecking Ball|Miley Cyrus|2013|Which Disney character did she play?|Hannah Montana|Easy
+Best Song Ever|One Direction|2013|Which film of theirs came out that year?|This Is Us|Medium
+Story of My Life|One Direction|2013|What features in the video alongside the band?|Family photos|Medium
+Burn|Ellie Goulding|2013|Which royal wedding did she sing at?|William and Kate's|Medium
+Love Me Like You Do|Ellie Goulding|2015|Which film is it from?|Fifty Shades of Grey|Easy
+Am I Wrong|Nico & Vinz|2013|Which country are they from?|Norway|Hard
+Ain't It Fun|Paramore|2013|What is the singer's name?|Hayley Williams|Medium
+Money on My Mind|Sam Smith|2014|Which album is it on?|In the Lonely Hour|Medium
+Ghost|Ella Henderson|2014|Which talent show was she on?|The X Factor|Medium
+Take Me Home|Jess Glynne|2015|Which city is she from?|London|Easy
+Hold My Hand|Jess Glynne|2015|Which band's Rather Be did she sing on?|Clean Bandit|Easy
+King|Years & Years|2015|Who was the frontman, also an actor?|Olly Alexander|Medium
+Black Beatles|Rae Sremmurd ft. Gucci Mane|2016|Which viral challenge used it?|The Mannequin Challenge|Hard
+Cake by the Ocean|DNCE|2015|Which Jonas brother fronted DNCE?|Joe Jonas|Medium
+Stitches|Shawn Mendes|2015|Which app first made him known?|Vine|Hard
+What Do You Mean?|Justin Bieber|2015|Which sound can be heard ticking?|A clock|Medium
+Hotline Bling|Drake|2015|What was mocked in the video?|His dancing|Medium
+The Hills|The Weeknd|2015|What is his real first name?|Abel|Hard
+Writing's on the Wall|Sam Smith|2015|Which Bond film is it from?|Spectre|Medium
+7 Years|Lukas Graham|2015|Which country are they from?|Denmark|Medium
+Me, Myself & I|G-Eazy and Bebe Rexha|2015|Which US state is G-Eazy from?|California|Hard
+This Girl|Kungs vs. Cookin' on 3 Burners|2016|Which country is Kungs from?|France|Hard
+Rockabye|Clean Bandit ft. Sean Paul and Anne-Marie|2016|Which country is Sean Paul from?|Jamaica|Easy
+Human|Rag'n'Bone Man|2016|Which award did he win in 2017?|A Brit Award|Medium
+Solo|Clean Bandit ft. Demi Lovato|2018|Which children's TV show did Lovato appear on?|Barney & Friends|Hard
+In My Blood|Shawn Mendes|2018|Which country is he from?|Canada|Easy
+Anywhere|Rita Ora|2017|In which country was she born?|Kosovo|Medium
+Ciao Adios|Anne-Marie|2017|Which martial art was she a champion in?|Karate|Hard
+Feel It Still|Portugal. The Man|2017|Which Motown classic does its melody recall?|Please Mr. Postman|Medium
+Rise|Jonas Blue ft. Jack & Jack|2018|Which Tracy Chapman song did Jonas Blue cover to break through?|Fast Car|Medium
+Breathin|Ariana Grande|2018|Which album is it on?|Sweetener|Medium
+Breaking Me|Topic and A7S|2019|Which country is Topic from?|Germany|Hard
+Nothing Breaks Like a Heart|Mark Ronson ft. Miley Cyrus|2018|Who is Cyrus's country singer godmother?|Dolly Parton|Medium
+Rockstar|DaBaby ft. Roddy Ricch|2020|Which US state is DaBaby associated with?|North Carolina|Hard
+Midnight Sky|Miley Cyrus|2020|Which Stevie Nicks song was it mashed up with?|Edge of Seventeen|Medium
+Before You Go|Lewis Capaldi|2019|Which country is he from?|Scotland|Easy
+Rover|S1mba ft. DTG|2020|Which country was S1mba born in?|Zimbabwe|Hard
+Secrets|Regard and RAYE|2020|Which school did RAYE attend?|BRIT School|Medium
+Sweet Melody|Little Mix|2020|Which member left soon after?|Jesy Nelson|Medium
+Kings & Queens|Ava Max|2020|Which album is it on?|Heaven & Hell|Medium
+My Head & My Heart|Ava Max|2020|Which 1999 dance hit does it rework?|Around the World (ATC)|Hard
+Sunday Best|Surfaces|2019|Which US state are they from?|Texas|Hard
+Put Your Records On|Ritt Momney|2020|Who sang the original?|Corinne Bailey Rae|Medium
+Dreamland|Glass Animals|2020|Which city did the band form in?|Oxford|Medium
+Willow|Taylor Swift|2020|Which album is it on?|Evermore|Medium
+Cardigan|Taylor Swift|2020|Which album is it on?|Folklore|Medium
+34+35|Ariana Grande|2020|What is the answer to the sum?|69|Easy
+Astronaut in the Ocean|Masked Wolf|2019|Which country is he from?|Australia|Hard
+Heartbreak Anthem|Galantis, David Guetta and Little Mix|2021|Which country is Guetta from?|France|Easy
+Don't Play|Anne-Marie, KSI and Digital Farm Animals|2021|What first made KSI famous?|YouTube|Easy
+Bed|Joel Corry, RAYE and David Guetta|2021|Which of the three is French?|David Guetta|Easy
+Let's Go Home Together|Ella Henderson and Tom Grennan|2021|Which talent show was Henderson on?|The X Factor|Medium
+Little Bit of Love|Tom Grennan|2021|Which English town is he from?|Bedford|Hard
+Pepas|Farruko|2021|Which territory is Farruko from?|Puerto Rico|Medium
+Glimpse of Us|Joji|2022|What name did he use as a YouTube comic?|Filthy Frank|Hard
+Bad Memories|MEDUZA ft. James Carter|2021|Which country are Meduza from?|Italy|Hard
+Crazy What Love Can Do|David Guetta, Becky Hill and Ella Henderson|2022|Which talent show did Becky Hill appear on?|The Voice|Medium
+Hold Me Closer|Elton John and Britney Spears|2022|Which Elton classic does it mainly rework?|Tiny Dancer|Medium
+Ferrari|James Hype and Miggy Dela Rosa|2022|Which country's car maker is in the title?|Italy|Easy
+Sunroof|Nicky Youre and dazy|2021|Which part of a car is it named after?|The sunroof|Easy
+Big Energy|Latto|2022|Which 1981 hit does it sample?|Genius of Love|Hard
+First Class|Jack Harlow|2022|Which Fergie hit does it sample?|Glamorous|Medium
+In the Stars|Benson Boone|2022|Which TV talent show did he briefly appear on?|American Idol|Medium
+Lift Me Up|Rihanna|2022|Which film is it from?|Black Panther: Wakanda Forever|Medium
+Lavender Haze|Taylor Swift|2022|Which album is it on?|Midnights|Medium
+Creepin'|Metro Boomin, The Weeknd and 21 Savage|2022|What is Metro Boomin's main job?|Record producer|Easy
+Ceilings|Lizzy McAlpine|2022|Which app made it take off?|TikTok|Easy
+Dial Drunk|Noah Kahan|2023|Which US state is he from?|Vermont|Hard
+Lil Boo Thang|Paul Russell|2023|Which 1970s hit does it sample?|Best of My Love|Hard
+My Love Mine All Mine|Mitski|2023|In which country was she born?|Japan|Hard
+Is It Over Now?|Taylor Swift|2023|Which re-recorded album is it on?|1989 (Taylor's Version)|Medium
+Lovin On Me|Jack Harlow|2023|Which US state is he from?|Kentucky|Hard
+Yes, And?|Ariana Grande|2024|Which Madonna hit does its style recall?|Vogue|Medium
+Training Season|Dua Lipa|2024|Which album is it on?|Radical Optimism|Medium
+We Can't Be Friends (Wait for Your Love)|Ariana Grande|2024|Which 2004 film inspired the video?|Eternal Sunshine of the Spotless Mind|Hard
+Fortnight|Taylor Swift ft. Post Malone|2024|Which album is it on?|The Tortured Poets Department|Medium
+Lunch|Billie Eilish|2024|Which album is it on?|Hit Me Hard and Soft|Medium
+360|Charli xcx|2024|What is the album called?|Brat|Easy
+Guess|Charli xcx ft. Billie Eilish|2024|Which colour was Brat's cover?|Green|Easy
+Somedays|Sonny Fodera, Jazzy and D.O.D|2024|Which country is Jazzy from?|Ireland|Hard
+Angel of My Dreams|JADE|2024|Which girl group was she in?|Little Mix|Medium
+Backbone|Chase & Status and Stormzy|2024|Which part of London is Stormzy from?|Croydon (South London)|Medium
+Stargazing|Myles Smith|2024|Which English town is he from?|Luton|Hard
+Sports Car|Tate McRae|2025|Which country is she from?|Canada|Medium
+Born Again|Lisa ft. Doja Cat and RAYE|2025|Which K-pop group is Lisa in?|BLACKPINK|Medium`;
 // built-in YouTube video IDs, by title
 const BUILTIN={
  "Brown Eyed Girl": "UfmkgQRmmeE",
