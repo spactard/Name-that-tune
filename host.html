@@ -29,6 +29,25 @@ input[type=text],textarea{font:inherit;width:100%;padding:10px;border-radius:10p
 .tv #left,.tv #scoring p{display:none}.tv #decades{gap:4px}.tv #videoBox{width:80%;justify-self:center}.tv #skip,.tv #peek{font-size:12px;padding:4px}.tv #cover{font-size:16px}
 #moves button{font-size:13px}
 .tv h2{font-size:18px}.tv .card{padding:8px;gap:6px}.tv button{padding:7px}.tv #clock{font-size:40px;line-height:1}
+#moves button{display:grid;gap:2px;justify-items:center;line-height:1.1}
+#moves b{font-size:22px}#moves small{font-size:11px;font-weight:600;opacity:.8}
+.tv{background:linear-gradient(180deg,#221d36,#121019)}
+.tv #turn{font-size:18px;font-weight:800;text-align:center}
+.tv main>section:first-of-type{background:linear-gradient(135deg,#4a4375,#2c2745);border-color:#8f84c9}
+.tv #decades::before,.tv #card::before,.tv #scoring::before{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe27a}
+.tv #decades::before{content:"1 · Pick a decade"}
+.tv #card::before{content:"2 · Play the song"}
+.tv #scoring::before{content:"3 · Score"}
+.tv .card{border-radius:18px;background:#1f1b30;box-shadow:0 6px 18px #0006}
+.tv #decades button{border-radius:99px;border:0;box-shadow:0 3px 0 #0008}
+.tv #decades button.turn{border:3px solid #fff;box-shadow:0 0 14px #ffe27a}
+.tv #clock{display:none}.tv #videoBox{width:64%}.tv #card{gap:5px}.tv #card::before{margin-bottom:-2px}
+.tv #play{flex:1 1 100%;font-size:18px;padding:9px;border:0;border-radius:99px;background:linear-gradient(90deg,#ff7ab6,#a48bff);box-shadow:0 4px 0 #0007}
+.tv #cover{background:repeating-radial-gradient(circle,#2f2950 0 6px,#282343 7px 12px)}
+.tv #moves button{border:0;box-shadow:0 3px 0 #0008;color:#14121d}
+.tv #moves button:nth-child(1){background:#c9c5da}.tv #moves button:nth-child(2){background:#ffd66b}
+.tv #moves button:nth-child(3){background:#8ee39a}.tv #moves button:nth-child(4){background:#6fe0d6}
+.tv #setup{display:none}
 </style>
 </head>
 <body>

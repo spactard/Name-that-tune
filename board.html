@@ -82,12 +82,74 @@ body[data-theme=ocean]{--bg:#04202c;--panel:#0a3342;--tile:#0f4254;--ink:#effcff
 .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:9;animation:fall 3.5s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+/* new look for the round-the-square board */
+.ring{background:radial-gradient(ellipse at 40% 45%,color-mix(in srgb,var(--here) 55%,var(--bg)),var(--bg) 70%)}
+.ring #board{gap:1.1vh .8vw}
+.ring .sq{border:0;border-radius:16px;justify-content:center;box-shadow:0 5px 0 #0007,inset 0 0 0 2px #ffffff55}
+.ring .duo{background:linear-gradient(135deg,var(--a) 0 49.3%,#fff 49.3% 50.7%,var(--b) 50.7%)}
+.ring .duo .pills{position:absolute;inset:0;display:block;pointer-events:none}
+.ring .duo .pill{position:absolute;background:none!important;padding:0;font-size:clamp(11px,1.15vw,22px);font-weight:900}
+.ring .duo .pill:first-child{top:5px;left:8px}
+.ring .duo .pill:last-child{bottom:5px;right:8px}
+.ring .num{color:#fff;background:#0009;border-radius:99px;padding:0 5px;top:4px;left:auto;right:4px;font-size:10px}
+.ring .next{top:auto;right:auto;bottom:4px;left:4px;color:#fff;background:#14121d;border-radius:99px;padding:0 5px;font-size:11px}
+.ring .tokens{position:absolute;inset:0;z-index:2;gap:0;padding:0 6px}
+.ring .tok{width:clamp(28px,2.7vw,52px);border:3px solid #fff;box-shadow:0 4px 8px #000a;margin:0 -4px;font-size:clamp(13px,1.3vw,24px)}
+.ring .many .tok{width:clamp(20px,1.8vw,34px);margin:1px -1px;border-width:2px;font-size:clamp(10px,.9vw,16px)}
+.ring .free{background:linear-gradient(160deg,#fff3b0,#ffc43d);color:#3a2600}
+.ring .free .label,.ring .start .label{color:#3a2600}
+.ring .start{background:linear-gradient(160deg,#c9ffd9,#3fd07a)}
+.ring .finish{background:repeating-conic-gradient(#fff 0 25%,#1b1b1b 0 50%) 0 0/22px 22px}
+.ring .finish .label{background:#14121d;color:#fff;border-radius:8px;padding:2px 6px}
+.ring .finish .num{display:none}
+.ring .sq.here{outline:5px solid #fff;box-shadow:0 0 30px 6px var(--gold);transform:scale(1.08);z-index:3}
+.ring .mid{border:0;border-radius:30px;background:radial-gradient(ellipse at top,var(--here),var(--panel) 70%);box-shadow:inset 0 0 0 2px var(--edge),0 10px 30px #0008}
+.ring .free .label,.ring .start .label{position:absolute;bottom:5px;left:0;right:0;text-align:center}
+.record{--size:clamp(130px,30vh,340px);position:relative;width:var(--size);height:var(--size);flex:none}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--label) 0 29%,transparent 29.5%),conic-gradient(#0000 0 8%,#ffffff2e 13%,#0000 19% 58%,#ffffff2e 63%,#0000 69%),repeating-radial-gradient(circle,#111 0 3px,#262626 4px 5px);box-shadow:0 12px 30px #000a}
+.spin .disc{animation:turn 1.8s linear infinite}
+.spin .disc::after{content:"";position:absolute;left:49%;top:23%;width:2%;height:5%;background:#14121d;border-radius:9px}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#14121d;font-weight:900;font-size:calc(var(--size)*.19)}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin .disc{animation:none}}
+.ring .mid{position:relative;overflow:hidden}
+.ring .mid>:not(.notes){position:relative;z-index:1}
+.notes{position:absolute;inset:0;pointer-events:none}
+.notes span{position:absolute;line-height:1;opacity:.22;animation:float 7s ease-in-out infinite}
+body[data-theme=cream] .notes span{opacity:.5;filter:brightness(.6)}
+@keyframes float{50%{transform:translateY(-14px) rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.notes span{animation:none}}
+.who{display:flex;gap:8px;align-items:center}
+.pick{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid #fff;font-size:26px;padding:0}
+.tok{text-shadow:none}
+.counter{display:flex;flex-direction:column;align-items:center;max-width:50%;min-width:0}
+.counter .tag{position:relative;margin-top:-5px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:0 5px;font-size:clamp(9px,.8vw,15px);font-weight:800;line-height:1.4}
+.counter.turn{z-index:1;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.ring .tok{font-size:clamp(15px,1.55vw,30px)}
+.ring .counter{max-width:56%}
+.ring .counter .tok{width:clamp(34px,3.1vw,60px);margin:0;font-size:clamp(19px,1.8vw,34px)}
+.ring .many .counter .tok{width:clamp(25px,2.1vw,40px);font-size:clamp(13px,1.1vw,21px)}
+.ring .many .counter{max-width:33%}
+.ring .pair{flex-wrap:nowrap;padding:0 2px;gap:2px}.ring .pair .counter{max-width:50%}.ring .pair .counter .tok{width:clamp(30px,2.6vw,50px);font-size:clamp(16px,1.5vw,28px)}
+.ring .many .tag{display:none}
+.ring .many .tok{font-size:clamp(11px,1vw,19px)}
+.pl .tok{width:clamp(30px,2.8vw,52px);font-size:clamp(16px,1.5vw,28px)}
+#turn .tok{width:1.9em;font-size:1em}
+@media (prefers-reduced-motion:reduce){.counter.turn{animation:none}}
+.tok svg{width:86%;height:86%}
+.pick{display:flex;align-items:center;justify-content:center}
+.pick svg{width:82%;height:82%}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px;border-radius:14px;background:var(--panel);border:2px solid var(--edge)}
+.opt{aspect-ratio:1;padding:0;font-size:28px;display:flex;align-items:center;justify-content:center}
+.opt svg{width:84%;height:84%}
+.opt:disabled{opacity:.25}
 </style>
 </head>
 <body>
 <form id="setup">
   <h2>Who's playing?</h2>
-  <p class="mute">Enter 2 to 6 players or teams.</p>
+  <p class="mute">Enter 2 to 6 teams or players. Tap a symbol to choose a different one.</p>
   <div id="names" style="display:grid;gap:8px"></div>
   <button style="background:#a48bff;color:#14121d">Start game</button>
 </form>
@@ -127,13 +189,31 @@ load();
 // follow scoring done in the host window
 addEventListener('storage',e=>{if(e.key==='board'){load();draw()}});
 const save=()=>{try{localStorage.setItem('board',JSON.stringify({S,hist}))}catch(e){}};
-for(let i=0;i<6;i++){const n=el('input');n.placeholder='Player '+(i+1)+(i>1?' (optional)':'');n.maxLength=14;n.required=i<2;$('names').append(n)}
+const chosen=[...START],picks=[];
+const grid=el('div','grid');grid.hidden=true;let open=-1;
+function choose(i){
+  if(open===i){grid.hidden=true;open=-1;return}
+  open=i;grid.hidden=false;picks[i].parentNode.after(grid);
+  grid.replaceChildren(...ICONS.map(id=>{
+    const o=showIcon(el('button','opt'),id),owner=chosen.indexOf(id);
+    o.type='button';o.title=NAMES[id];o.setAttribute('aria-label',NAMES[id]);
+    if(owner===i)o.style.background=P[i];else if(owner>=0&&$('names').querySelectorAll('input')[owner].value.trim())o.disabled=true;
+    o.onclick=()=>{const other=chosen.indexOf(id);if(other>=0){chosen[other]=chosen[i];showIcon(picks[other],chosen[other])}chosen[i]=id;showIcon(picks[i],id);grid.hidden=true;open=-1};
+    return o;
+  }));
+}
+for(let i=0;i<6;i++){
+  const row=el('div','who'),b=showIcon(el('button','pick'),chosen[i]),n=el('input');
+  b.type='button';b.style.background=P[i];b.setAttribute('aria-label','Choose icon for team '+(i+1));b.onclick=()=>choose(i);picks.push(b);
+  n.placeholder='Team '+(i+1)+(i>1?' (optional)':'');n.maxLength=14;n.required=i<2;
+  row.append(b,n);$('names').append(row);
+}
 $('setup').onsubmit=e=>{e.preventDefault();
-  const n=[...$('names').children].map(i=>i.value.trim()).filter(Boolean);
+  const n=[...$('names').querySelectorAll('.who')].map((r,i)=>({name:r.lastChild.value.trim(),icon:chosen[i]})).filter(x=>x.name);
   if(n.length<2)return;
-  S={turn:0,winner:null,players:n.map(name=>({name,pos:0}))};hist=[];save();draw();
+  S={turn:0,winner:null,players:n.map(x=>({...x,pos:0}))};hist=[];save();draw();
 };
-function token(i){const t=el('span','tok',S.players[i].name[0].toUpperCase());t.style.background=P[i];t.title=S.players[i].name;return t}
+function token(i){const t=showIcon(el('span','tok'),iconOf(S.players[i],i));t.style.background=P[i];t.title=S.players[i].name;return t}
 function act(player,n,endTurn){
   hist.push(JSON.stringify(S));
   const p=S.players[player];p.pos=Math.min(LAST,p.pos+n);
@@ -142,13 +222,23 @@ function act(player,n,endTurn){
   save();draw();
 }
 const stage=el('div');stage.id='stage';
+const notes=el('div','notes');notes.setAttribute('aria-hidden','true');
+[['♪',7,12,54],['♫',84,9,64],['♩',14,45,40],['♬',88,40,46],['♫',6,76,48],['♪',80,72,58],['♩',27,88,34],['♪',67,90,38],['♬',24,7,30],['♪',70,24,28]]
+.forEach(([ch,x,y,size],i)=>{const n=el('span','',ch);n.style.cssText='left:'+x+'%;top:'+y+'%;font-size:'+size+'px;color:'+C[i%7]+';animation-delay:'+(-i*.7)+'s';notes.append(n)});
+const record=el('div','record');record.innerHTML='<div class="disc"></div><div class="face">♪</div>';
 function drawStage(){
   let v=null;try{v=JSON.parse(localStorage.getItem('stage'))}catch(e){}
+  const live=v&&S&&S.winner===null,face=record.lastChild;
+  record.classList.toggle('spin',!!(live&&v.label==='Listen'));
+  record.hidden=!!(live&&(v.song||v.q));
+  record.style.setProperty('--label',live?C[v.d]:'#ffe27a');
+  face.textContent=live&&v.clock?v.clock:'♪';
   if(!v||!S||S.winner!==null){stage.replaceChildren();$('game').classList.remove('live');return}
   $('game').classList.add('live');
   const chip=el('span','chip',D[v.d]);chip.style.background=C[v.d];
   const kids=[chip];
-  if(v.clock)kids.push(el('div','slabel',v.label),el('div','big',v.clock));
+  if(v.clock)kids.push(el('div','slabel',v.label));
+  if(v.clock&&record.hidden)kids.push(el('div','big',v.clock));
   if(v.song)kids.push(el('div','stitle',v.song.t),el('div','sartist',v.song.a+' · '+v.song.y));
   else if(!v.clock)kids.push(el('div','stitle','♪ Mystery song ♪'));
   if(v.q)kids.push(el('div','sq-q',v.q));
@@ -173,7 +263,9 @@ function draw(){
     q.append(el('span','num',i||''));
     if(!w&&i===cur.pos)q.classList.add('here');
     if(!w&&i>cur.pos&&i<=cur.pos+3)q.append(el('span','next','+'+(i-cur.pos)));
-    const t=el('div','tokens');S.players.forEach((p,j)=>{if(p.pos===i)t.append(token(j))});q.append(t);
+    const t=el('div','tokens');const here=S.players.filter(p=>p.pos===i).length;if(here>2)t.classList.add('many');if(here===2)t.classList.add('pair');S.players.forEach((p,j)=>{if(p.pos===i){const c=el('span','counter'),tag=el('span','tag',p.name);tag.style.background=P[j];if(!w&&j===S.turn)c.classList.add('turn');c.append(token(j),tag);t.append(c)}});q.append(t);
+    if(sq){q.classList.add('duo');q.style.setProperty('--a',C[sq[0]]);q.style.setProperty('--b',C[sq[1]]);}
+    if(i===LAST)q.classList.add('finish');if(i===0)q.classList.add('start');
     if(sq){const ps=el('div','pills');sq.forEach(d=>{const h=el('span','pill',D[d]);h.style.background=C[d];ps.append(h)});q.append(ps)}
     else q.append(el('span','label special',i===0?'START':i===LAST?'🏁 FINISH':'★ FREE'));
     return q;
@@ -183,7 +275,7 @@ function draw(){
   board.style.gridTemplateColumns='repeat('+lay.cols+',minmax(0,1fr))';
   board.style.gridTemplateRows='repeat('+lay.rows+',minmax(0,1fr))';
   $('style').textContent='Design: '+lay.name;
-  if(lay.cls==='ring'){const mid=el('div','mid');mid.append($('turn'),$('choices'),stage);board.append(mid)}
+  if(lay.cls==='ring'){const mid=el('div','mid');mid.append(notes,$('turn'),record,$('choices'),stage);board.append(mid)}
   else document.querySelector('header').append($('turn'),$('choices'),stage);
   const head=w?[el('span','','🏆 '+S.players[S.winner].name+' wins!')]:[token(S.turn),el('span','',cur.name+"'s turn")];
   $('turn').replaceChildren(...head);
@@ -193,7 +285,7 @@ function draw(){
   $('scoring').hidden=w;
   $('moves').replaceChildren(...[0,1,2,3].map(n=>{const b=el('button','',String(n));b.onclick=()=>act(S.turn,n,true);return b}));
   $('steals').replaceChildren(...S.players.map((p,i)=>{const b=el('button','',p.name);b.style.background=P[i];b.hidden=i===S.turn;b.onclick=()=>act(i,1,false);return b}));
-  $('list').replaceChildren(...S.players.map((p,i)=>{const r=el('div','pl'+(i===S.turn&&!w?' now':''));r.append(token(i),el('span','',p.name),el('b','',p.pos?String(p.pos):'Start'));return r}));
+  $('list').replaceChildren(...S.players.map((p,i)=>{const r=el('div','pl'+(i===S.turn&&!w?' now':''));r.style.borderLeft='8px solid '+P[i];r.append(token(i),el('span','',p.name),el('b','',p.pos?String(p.pos):'Start'));return r}));
   $('undo').disabled=!hist.length;
   drawStage();
   if(w&&won!==S.winner)party();

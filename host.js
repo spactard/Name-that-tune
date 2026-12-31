@@ -19,8 +19,9 @@ function drawGame(){
     $('turn').textContent=p.name+"'s turn: "+(sq?D[sq[0]]+' or '+D[sq[1]]:'free choice');
   }
   if(S){
+    const move=(n,fn)=>{const b=document.createElement('button');b.innerHTML='<b>'+n+'</b><small>'+['missed','one right','both','+ trivia'][n]+'</small>';b.onclick=fn;return b};
     const btn=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b};
-    $('moves').replaceChildren(...(over?[]:[0,1,2,3].map(n=>btn(['0 · missed','1 · one right','2 · both','3 · + trivia'][n],()=>act(S.turn,n,true)))));
+    $('moves').replaceChildren(...(over?[]:[0,1,2,3].map(n=>move(n,()=>act(S.turn,n,true)))));
     $('steals').replaceChildren(...(over?[]:S.players.map((p,i)=>i===S.turn?null:btn('Steal: '+p.name,()=>act(i,1,false))).filter(Boolean)));
     $('undo').disabled=!hist.length;
   }
@@ -41,7 +42,7 @@ $('undo').onclick=()=>{const {hist}=state();if(hist.length){const S=JSON.parse(h
 $('start').onclick=()=>{
   const n=$('names').value.split(',').map(x=>x.trim().slice(0,14)).filter(Boolean).slice(0,6);
   if(n.length<2){$('turn').textContent='Enter at least two names.';return}
-  write('board',{S:{turn:0,winner:null,players:n.map(name=>({name,pos:0}))},hist:[]});drawGame();
+  write('board',{S:{turn:0,winner:null,players:n.map((name,i)=>({name,icon:START[i],pos:0}))},hist:[]});drawGame();
 };
 addEventListener('storage',()=>{songs=allSongs();drawGame()});
 addEventListener('dbchange',()=>{songs=allSongs();drawGame()});
