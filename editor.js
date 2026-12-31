@@ -4,7 +4,7 @@ let limit=50;
 function form(song){
   const f=el('form'),l=song&&linkFor(song),fields={};
   const add=(name,label,value,tag='input')=>{const i=el(tag,{placeholder:label});i.setAttribute('aria-label',label);i.value=value??'';fields[name]=i;f.append(i);return i};
-  add('t','Song title',song?.t);add('a','Artist',song?.a);add('y','Year of release',song?.y).inputMode='numeric';
+  add('t','Song title',song?.t);add('a','Artist',song?.a).setAttribute('list','artists');add('y','Year of release',song?.y).inputMode='numeric';
   const lv=el('select');lv.setAttribute('aria-label','Difficulty');LEVELS.forEach(x=>lv.append(el('option',{textContent:x})));lv.value=song?.level||'Medium';fields.level=lv;f.append(lv);
   add('q','Trivia question',song?.q);add('ans','Answer',song?.ans);
   add('url','YouTube link',l?'https://youtu.be/'+l.v:'');
@@ -27,6 +27,8 @@ function form(song){
   return f;
 }
 function draw(){
+  let names=$('artists');if(!names){names=el('datalist',{id:'artists'});document.body.append(names)}
+  names.replaceChildren(...[...new Set(allSongs().map(s=>s.a))].sort().map(a=>el('option',{value:a})));
   const songs=allSongs(),links=read('links',{}),text=norm($('q').value),dec=$('dec').value,show=$('show').value;
   const found=songs.filter(s=>(!text||norm(s.t).includes(text)||norm(s.a).includes(text))&&(!dec||s.d===+dec)&&(!show||!!linkFor(s,links)===(show==='linked')));
   $('count').textContent=songs.length+' songs, '+songs.filter(s=>linkFor(s,links)).length+' with a YouTube link.';

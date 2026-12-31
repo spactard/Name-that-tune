@@ -25,7 +25,7 @@ function play(from,to,done){
     if(player.getPlayerState()===1&&player.getCurrentTime()>=to){stop();done&&done()}
   },50);
 }
-const lead=()=>cut.at-12;
+const lead=()=>cut.start??cut.at-12;
 
 function list(){
   const text=norm($('q').value),have=saved(),was=$('song').value;
@@ -35,19 +35,32 @@ function list(){
   $('song').value=was;
   const n=Object.keys(have).length;
   $('tabPlay').textContent='2 · Test round ('+n+')';
+  $('artists').replaceChildren(...[...new Set(linked().map(s=>s.a))].sort().map(a=>new Option(a)));
 }
 function choose(){
   song=linked().find(s=>key(s)===$('song').value)||null;
   stop();versions=[];$('lines').replaceChildren();$('other').hidden=true;$('msg').textContent='';
   if(!song){$('edit').hidden=true;return}
   const had=saved()[key(song)];
-  cut=had?{...had}:{at:null,end:null,line:''};
-  $('edit').hidden=false;$('cover').hidden=false;
+  cut=had?{...had}:{start:null,at:null,end:null,line:''};
+  $('edit').hidden=false;$('cover').hidden=true; // uncovered, so you can scrub it
+  showCut();
+}
+// times are typed as 65.5 or 1:05.5
+const stamp=t=>t==null?'':Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+function seconds(text){
+  const m=text.trim().replace(',','.').match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);
+  return m?(+m[1]||0)*60+ +m[2]:null;
+}
+function setTime(which,t){
+  cut[which]=t;
+  if(which==='at'&&t!=null){if(cut.end==null||cut.end<=t)cut.end=t+6;if(cut.start!=null&&cut.start>=t)cut.start=null}
   showCut();
 }
 function showCut(){
   $('line').value=cut.line;
-  $('times').textContent=cut.at==null?'No cut chosen yet. Tap a line, or mark it by hand.':'Clip stops at '+clock(cut.at)+' ('+cut.at.toFixed(2)+'s). Answer plays until '+clock(cut.end)+'.';
+  $('tStart').value=stamp(cut.start);$('tAt').value=stamp(cut.at);$('tEnd').value=stamp(cut.end);
+  $('times').textContent=cut.at==null?'No cut-off yet. Tap a line above, or set one here.':cut.start==null?'With no start time, the clip begins 12 seconds before the cut-off.':'';
   for(const id of ['test','testAnswer','save'])$(id).disabled=cut.at==null;
   document.querySelectorAll('[data-nudge]').forEach(b=>b.disabled=cut.at==null);
   $('remove').hidden=!saved()[key(song)];
@@ -62,7 +75,7 @@ function showLines(){
     b.onclick=()=>{
       $('lines').querySelectorAll('.on').forEach(o=>o.classList.remove('on'));b.classList.add('on');
       const next=all[i+1];
-      cut={at:l.at,end:next?next.at:l.at+6,line:l.text};showCut();
+      cut={start:cut.start!=null&&cut.start<l.at?cut.start:null,at:l.at,end:next?next.at:l.at+6,line:l.text};showCut();
       $('edit').scrollIntoView({behavior:'smooth'});
     };
     return b;
@@ -89,14 +102,20 @@ $('q').oninput=list;
 $('song').onchange=()=>{choose();if(song&&ready)player.cueVideoById(linkFor(song).v)};
 $('line').oninput=()=>{cut.line=$('line').value};
 document.querySelectorAll('[data-nudge]').forEach(b=>b.onclick=()=>{const d=+b.dataset.nudge;cut.at=Math.max(0,cut.at+d);cut.end=Math.max(cut.at+1,cut.end+d);showCut()});
+for(const [id,which] of [['tStart','start'],['tAt','at'],['tEnd','end']])$(id).onchange=()=>{
+  const text=$(id).value,t=seconds(text);
+  if(text.trim()&&t==null){showCut();$('times').textContent='Type a time like 65.5 or 1:05.5';return}
+  setTime(which,t);
+};
+document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{if(ready&&song){const t=Math.round(player.getCurrentTime()*10)/10;stop();setTime(b.dataset.now,t)}});
+setInterval(()=>{if(ready&&song&&mode==='set')$('now').textContent='Video time '+stamp(player.getCurrentTime()||0)},200);
 $('test').onclick=()=>play(lead(),cut.at);
 $('testAnswer').onclick=()=>play(cut.at,cut.end+.5);
-$('playAll').onclick=()=>{$('cover').hidden=true;play(0)};
-$('cutHere').onclick=()=>{if(!ready)return;cut.at=player.getCurrentTime();cut.end=cut.at+6;showCut()};
-$('endHere').onclick=()=>{if(!ready||cut.at==null)return;cut.end=Math.max(cut.at+1,player.getCurrentTime());stop();showCut()};
 $('save').onclick=()=>{
+  if(cut.start!=null&&cut.start>=cut.at){$('times').textContent='The clip must start before the cut-off.';return}
+  if(cut.end==null||cut.end<=cut.at)cut.end=cut.at+6;
   if(!cut.line.trim()){$('times').textContent='Type the missing line first.';return}
-  const all=saved();all[key(song)]={at:cut.at,end:cut.end,line:cut.line.trim()};
+  const all=saved();all[key(song)]={start:cut.start??null,at:cut.at,end:cut.end,line:cut.line.trim()};
   if(!store('lyrics',all)){$('times').textContent='This browser would not save.';return}
   stop();list();showCut();$('times').textContent='Saved. It is in your test round.';
 };
@@ -129,7 +148,7 @@ $('reveal').onclick=()=>{
 };
 function tab(to){
   mode=to;stop();song=current=null;
-  $('setup').hidden=to!=='set';$('round').hidden=$('playBar').hidden=to!=='play';$('edit').hidden=true;$('cover').hidden=false;
+  $('setup').hidden=to!=='set';$('round').hidden=$('playBar').hidden=to!=='play';$('edit').hidden=true;$('cover').hidden=false;$('videoBox').hidden=false;
   $('tabSet').className=to==='set'?'on':'';$('tabPlay').className=to==='play'?'on':'';
   if(to==='set'){$('song').value='';$('lines').replaceChildren();$('msg').textContent='';$('other').hidden=true;list()}
   else{$('prompt').textContent=ready2().length?'Ready?':'Set up a song or two first';$('title').textContent='';$('chip').hidden=$('answer').hidden=true;$('count').textContent=ready2().length+' songs ready'}
