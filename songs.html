@@ -37,6 +37,11 @@ form,.box{display:grid;gap:8px;margin-top:10px}
   <button class="primary" id="bulkGo">Add these songs</button>
   <p class="mute" id="bulkMsg"></p>
 </div></details>
+<details id="shareBox"><summary><b>Share across devices</b></summary><div class="box">
+  <p class="mute" id="syncMsg"></p>
+  <input type="password" id="code" placeholder="Your edit code">
+  <button class="primary" id="connect">Save code on this device</button>
+</div></details>
 <details><summary><b>Find missing links automatically</b></summary><div class="box">
   <p class="mute">Needs a free YouTube Data API key from <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a>: create a project, enable YouTube Data API v3, then create an API key under Credentials. The key stays in this browser. Google allows about 100 searches a day.</p>
   <input type="password" id="apiKey" placeholder="Paste your API key">
@@ -44,7 +49,7 @@ form,.box{display:grid;gap:8px;margin-top:10px}
   <p class="mute" id="findMsg"></p>
 </div></details>
 <details><summary><b>Back up or restore</b></summary><div class="box">
-  <p class="mute">Your changes are saved in this browser only. Download a backup after adding songs.</p>
+  <p class="mute">A backup is a spare copy of your links and songs.</p>
   <button id="export">Download backup</button>
   <label class="btn">Load a backup<input type="file" id="import" accept=".json" hidden></label>
   <p class="mute" id="backupMsg"></p>

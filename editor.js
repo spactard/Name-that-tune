@@ -62,4 +62,9 @@ $('import').onchange=async e=>{
   e.target.value='';
 };
 addEventListener('storage',draw);
+// do not redraw while a song is open for editing
+addEventListener('dbchange',()=>{if(!document.querySelector('#list details[open]'))draw()});
+addEventListener('syncstatus',()=>$('syncMsg').textContent=syncStatus);
+$('code').value=read('editCode','');
+$('connect').onclick=()=>{store('editCode',$('code').value.trim());sync()};
 draw();

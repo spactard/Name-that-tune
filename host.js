@@ -44,6 +44,7 @@ $('start').onclick=()=>{
   write('board',{S:{turn:0,winner:null,players:n.map(name=>({name,pos:0}))},hist:[]});drawGame();
 };
 addEventListener('storage',()=>{songs=allSongs();drawGame()});
+addEventListener('dbchange',()=>{songs=allSongs();drawGame()});
 
 // YouTube player
 window.onYouTubeIframeAPIReady=()=>{
