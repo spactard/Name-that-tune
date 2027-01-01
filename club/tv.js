@@ -1,0 +1,86 @@
+let room=read('clubHost',null),state=null,shown='',note='',busy=false,ends=0,buzzed=0,game=read('clubGame',0);
+const button=(text,onclick,primary)=>el('button',{className:primary?'primary':'',onclick},text);
+async function create(){
+  if(busy)return;busy=true;
+  const r=await api({action:'create'});busy=false;
+  if(r.error)note=r.error;else{note='';room=r;store('clubHost',r)}
+  await poll();draw();
+}
+function leave(){room=null;state=null;note='';store('clubHost',null);draw()}
+async function act(action,more={}){
+  if(busy)return;busy=true;
+  const r=await api({action,code:room.code,key:room.key,...more});
+  note=r.error||'';busy=false;await poll();draw();
+}
+const advance=()=>act('advance',{from:state.phase,n:state.n});
+const sound=()=>button(sfx.muted?'🔇 Sound off':'🔊 Sound on',()=>{sfx.toggle();shown='';draw()});
+async function poll(){
+  if(!room)return;
+  const s=await api({action:'state',code:room.code});
+  if(s.offline)return;
+  if(s.error){leave();note=s.error;return draw()}
+  ends=s.deadline?s.deadline-s.now+Date.now():0;delete s.now;
+  if(state){
+    if(s.phase!==state.phase||s.n!==state.n){const n={ask:'round',offer:'cards',reveal:'reveal',end:'win'}[s.phase];if(n)sfx.play(n)}
+    else if(s.players.length>state.players.length)sfx.play('join');
+    else if(s.players.filter(p=>p.done).length>state.players.filter(p=>p.done).length)sfx.play('pop');
+  }
+  state=s;draw();
+  if(state.phase!=='ask'&&state.phase!=='offer')return;
+  const late=Date.now()>=ends+800;
+  if(late&&buzzed!==state.deadline){buzzed=state.deadline;sfx.play('buzzer')}
+  if(late||state.players.length&&state.players.every(p=>p.done))await advance();
+}
+function qr(text){
+  const q=new QR.QRCode(-1,QR.level.M);
+  for(let size=2;size<12;size++){q.typeNumber=size;q.dataList=[];q.dataCache=null;q.addData(text);try{q.make();break}catch(e){}}
+  const n=q.getModuleCount(),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+  svg.setAttribute('viewBox','0 0 '+n+' '+n);svg.setAttribute('class','qr');path.setAttribute('d',d);svg.append(path);
+  return svg;
+}
+const timer=()=>ends?el('div',{className:'row'},clock(ends,n=>{if(n>0&&n<=5)sfx.play('tick');if(!n)setTimeout(poll,900)})):null;
+const corner=()=>el('div',{className:'corner'},sound(),button('✖ End game',()=>{if(confirm('End this game and go back to the start?')){store('clubHost',null);location.reload()}}));
+
+function screen(){
+  if(!room||!state)return[el('h1',{},'One in a Hundred'),el('p',{},'Put this screen on the TV, then everyone joins on their phone.'),el('div',{className:'row'},button('Create a room',create,true))];
+  const P=state.players,standing=P.filter(p=>!p.out&&!p.cashed);
+  if(state.phase==='lobby'){
+    const pick=el('select',{ariaLabel:'Which set of questions'},[0,1,2].map(i=>el('option',{value:i},'Question set '+(i+1))));
+    pick.value=game;pick.onchange=()=>{game=+pick.value;store('clubGame',game)};
+    return[el('h1',{},'One in a Hundred'),
+      el('div',{className:'lobby'},qr(location.origin+'/club/play.html?c='+room.code),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host+'/club'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
+      el('div',{className:'row'},P.length?P.map(p=>chip(P,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),
+      el('div',{className:'row'},pick,P.length?button('Start game',()=>act('start',{game}),true):null,sound(),button('Close this room',leave))];
+  }
+  const head=el('div',{className:'row'},tag('Question '+state.n+' of '+state.total),tag('Pot '+money(state.pot)),tag(standing.length+' still in'));
+  const ticks=el('div',{className:'row'},P.map(p=>{const c=chip(P,p,(p.done?'✓ ':'')+p.name,p.done);if(p.out||p.cashed)c.classList.add('out');return c}));
+  if(state.phase==='offer')return[head,el('h2',{},'Take £1,000 and run?'),el('p',{},'Anyone still holding their pass can leave now with the money.'),timer(),ticks,corner()];
+  const q=state.question;
+  if(state.phase==='ask')return[head,el('h2',{className:'pct'},'The '+state.pct+'% question'),questionBox(q),
+    q.options?el('div',{className:'opts'},q.options.map(o=>el('div',{className:'card'},o))):null,timer(),ticks,corner()];
+  if(state.phase==='reveal'){
+    const right=state.results.filter(r=>r.ok).length;
+    return[head,questionBox(q),el('div',{},el('div',{className:'answer'},state.answer)),el('p',{},state.why),
+      el('h2',{},right+' of '+P.length+' got it'),
+      el('div',{className:'row'},state.results.map(r=>{
+        const p=P.find(p=>p.id===r.id),c=chip(P,p,p.name+': '+(r.passed?'passed':(r.ok?'✓ ':'✗ ')+(r.value??'no answer')));
+        const b=el('button',{className:c.className+(r.passed?'':r.ok?' done':' wrong'),title:'Tap to overrule',onclick:()=>act('overrule',{id:r.id})},...c.childNodes);
+        if(!r.alive)b.classList.add('out');return b})),
+      el('p',{className:'mute'},'Close enough? Tap a name to change the ruling.'),
+      el('div',{className:'row'},button(state.n===state.total?'Final results':'Next question',advance,true)),corner()];
+  }
+  const winners=P.filter(p=>p.winner);
+  return[el('h1',{},winners.length?'🏆 '+winners.map(p=>p.name).join(' & ')+'!':'Nobody beat the 1%'),
+    el('p',{},'Pot: '+money(state.pot)),
+    el('div',{className:'stack'},[...P].sort((a,b)=>b.prize-a.prize||b.right-a.right).map(p=>el('div',{},chip(P,p,p.name+' · '+money(p.prize)+' · '+p.right+' of '+state.total+' right'+(p.out?' · out at Q'+p.out:p.cashed?' · took the money':''))))),
+    el('div',{className:'row'},button('Play again',advance,true),sound(),button('Close this room',leave))];
+}
+function draw(){
+  const now=JSON.stringify([state,note,!!room]);
+  if(now===shown)return;shown=now;
+  entering(state?state.phase+state.n:'',!!state&&state.phase==='end');
+  $('app').replaceChildren(...screen().filter(Boolean),el('p',{className:'mute'},note));
+}
+draw();poll();
+(function tick(){setTimeout(async()=>{if(!document.hidden&&!busy)await poll();tick()},1500)})();
