@@ -11,22 +11,49 @@ async function redis(commands) {
   return out.map(x => x.result);
 }
 const random = (n = 10) => [...require('crypto').randomBytes(n)].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
-const shuffle = (list, seed) => {
+const shuffle = list => {
   const out = list.slice();
-  let x = seed >>> 0 || 1;
   for (let i = out.length - 1; i > 0; i--) {
-    x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
-    const j = x % (i + 1);
+    const j = require('crypto').randomInt(i + 1);
     [out[i], out[j]] = [out[j], out[i]];
   }
   return out;
 };
-const deck = m => shuffle(m.spice === 'mild' ? cards.mild : m.spice === 'filthy' ? cards.filthy : cards.mild.concat(cards.filthy), m.seed);
+const hash = flat => {
+  const out = {};
+  for (let i = 0; i < (flat || []).length; i += 2) out[flat[i]] = JSON.parse(flat[i + 1]);
+  return out;
+};
+// built-in captions, with your own additions and removals laid over the top
+async function library() {
+  const [flat] = await redis([['HGETALL', 'ntt:memecards']]);
+  const all = new Map([...cards.mild.map(t => [t, 'mild']), ...cards.filthy.map(t => [t, 'filthy'])].map(([t, spice]) => [t, { text: t, spice, on: true }]));
+  for (const [text, c] of Object.entries(hash(flat))) all.set(text, { text, spice: c.spice, on: c.on });
+  return [...all.values()];
+}
+const pool = async spice => shuffle((await library()).filter(c => c.on && (spice === 'mixed' || c.spice === spice)).map(c => c.text));
 
-async function memes() {
-  const r = await fetch('https://api.imgflip.com/get_memes');
-  const j = await r.json();
+async function imgflip() {
+  const j = await (await fetch('https://api.imgflip.com/get_memes')).json();
   return j.data.memes.map(m => ({ url: m.url, name: m.name }));
+}
+async function memegen() {
+  const j = await (await fetch('https://api.memegen.link/templates/')).json();
+  return j.map(m => ({ url: m.blank, name: m.name }));
+}
+const plain = name => String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
+// your own pictures first, then both free services, without repeats or anything you have hidden
+async function pictures() {
+  const [mine, hidden] = (await redis([['HGETALL', 'ntt:mememine'], ['HGETALL', 'ntt:memehide']])).map(hash);
+  const found = await Promise.allSettled([imgflip(), memegen()]);
+  const urls = new Set(), names = new Set(Object.values(hidden).map(plain)), out = [];
+  const add = (p, own) => {
+    if (!p.url || hidden[p.url] || urls.has(p.url) || (!own && names.has(plain(p.name)))) return;
+    urls.add(p.url); names.add(plain(p.name)); out.push({ url: p.url, name: p.name });
+  };
+  Object.entries(mine).forEach(([url, name]) => add({ url, name }, true));
+  found.forEach(f => f.status === 'fulfilled' && f.value.forEach(p => add(p)));
+  return { list: out, hidden: Object.entries(hidden).map(([url, name]) => ({ url, name })), mine: Object.entries(mine).map(([url, name]) => ({ url, name })) };
 }
 async function load(code) {
   const [flat] = await redis([['HGETALL', 'ntt:m:' + code]]);
@@ -36,11 +63,20 @@ async function load(code) {
   return all;
 }
 const put = (code, field, value, command = 'HSET') => [command, 'ntt:m:' + code, field, JSON.stringify(value)];
-// draw n unused cards from the shuffled deck (the counter is atomic, so two phones never get the same one)
+// take n cards off the top of the shuffled deck (atomic, so two phones never get the same one)
 async function draw(code, meta, n) {
-  const [end] = await redis([['HINCRBY', 'ntt:m:' + code, 'drawn', n]]);
-  const d = deck(meta);
-  return Array.from({ length: n }, (_, i) => d[(end - n + i) % d.length]);
+  const key = 'ntt:m:' + code + ':deck';
+  let [got] = await redis([['LPOP', key, n]]);
+  got = got || [];
+  if (got.length < n) { // run out: shuffle a fresh one
+    const [, , more] = await redis([['RPUSH', key, ...await pool(meta.spice)], ['EXPIRE', key, TTL], ['LPOP', key, n - got.length]]);
+    got = got.concat(more);
+  }
+  return got;
+}
+async function picture(code, m) {
+  const [item] = await redis([['LINDEX', 'ntt:m:' + code + ':pics', m.picture++ % m.pictures]]);
+  return JSON.parse(item);
 }
 const players = all => Object.keys(all).filter(k => k.startsWith('p:')).map(k => ({ id: k.slice(2), ...all[k] })).sort((a, b) => a.at - b.at);
 const entries = (all, round) => Object.keys(all).filter(k => k.startsWith('s:' + round + ':')).map(k => ({ pid: k.split(':')[2], ...all[k] })).sort((a, b) => a.tok < b.tok ? -1 : 1);
@@ -59,7 +95,7 @@ function view(all, me) {
   };
   if (m.phase === 'pick') out.entries = subs.map(s => ({ tok: s.tok, text: s.text, mine: !!me && s.pid === me }));
   if (m.phase === 'result' || m.phase === 'end') out.entries = subs.map(s => ({
-    tok: s.tok, text: s.text, name: (all['p:' + s.pid] || {}).name, votes: Object.values(v).filter(t => t === s.tok).length, points: (m.gained || {})[s.pid] || 0, judged: m.choice === s.tok
+    tok: s.tok, text: s.text, name: s.pid === 'house' ? 'The house' : (all['p:' + s.pid] || {}).name, votes: Object.values(v).filter(t => t === s.tok).length, points: (m.gained || {})[s.pid] || 0, judged: m.choice === s.tok
   }));
   if (me) {
     const p = all['p:' + me];
@@ -90,17 +126,16 @@ async function next(code, all) {
   m.choice = null;
   m.gained = {};
   m.judge = m.mode === 'vote' ? null : list[(m.round - 1) % list.length].id;
-  const pictures = all.memes;
-  m.meme = pictures[m.picture++ % pictures.length];
+  m.meme = await picture(code, m);
 }
 
 const actions = {
   async create() {
-    let pictures;
-    try { pictures = await memes(); } catch (e) { return { error: 'Could not fetch the meme pictures. Try again in a minute.' }; }
-    const code = random(4).toUpperCase(), key = random(16), seed = require('crypto').randomBytes(4).readUInt32LE(0);
-    const meta = { key, seed, phase: 'lobby', mode: 'judge', spice: 'mixed', rounds: 10, round: 0, picture: 0, scores: {}, judge: null };
-    await redis([put(code, 'meta', meta), put(code, 'memes', shuffle(pictures, seed)), ['EXPIRE', 'ntt:m:' + code, TTL]]);
+    const { list } = await pictures();
+    if (!list.length) return { error: 'Could not fetch the meme pictures. Try again in a minute.' };
+    const code = random(4).toUpperCase(), key = random(16), pics = 'ntt:m:' + code + ':pics';
+    const meta = { key, phase: 'lobby', mode: 'judge', spice: 'mixed', rounds: 10, round: 0, picture: 0, pictures: list.length, scores: {}, judge: null };
+    await redis([put(code, 'meta', meta), ['RPUSH', pics, ...shuffle(list).map(p => JSON.stringify(p))], ['EXPIRE', pics, TTL], ['EXPIRE', 'ntt:m:' + code, TTL]]);
     return { code, key };
   },
   async join({ code, name }, all) {
@@ -120,14 +155,17 @@ const actions = {
     if (id && (!p || p.secret !== secret)) return { error: 'gone' };
     return view(all, p ? id : null);
   },
-  async start({ code, key, mode, spice, rounds }, all) {
+  async start({ code, key, mode, spice, rounds, test }, all) {
     const m = all.meta, list = players(all);
     if (key !== m.key) return { error: 'Not the host.' };
-    if (list.length < 3) return { error: 'You need at least 3 players.' };
+    if (list.length < (test ? 2 : 3)) return { error: 'You need at least 3 players.' };
+    // a two-player trial: a random card from "the house" joins each round so there is something to beat
+    m.test = !!test && list.length === 2;
     m.mode = ['judge', 'vote', 'both'].includes(mode) ? mode : 'judge';
     m.spice = ['mild', 'filthy', 'mixed'].includes(spice) ? spice : 'mixed';
     m.rounds = Math.min(30, Math.max(1, +rounds || 10));
     m.round = 0; m.scores = {};
+    await redis([['DEL', 'ntt:m:' + code + ':deck']]);
     // forget the answers from any earlier game in this room
     const old = Object.keys(all).filter(k => /^[svj]:/.test(k));
     const commands = old.length ? [['HDEL', 'ntt:m:' + code, ...old]] : [];
@@ -147,6 +185,7 @@ const actions = {
     if (m.phase !== from || m.round !== round) return { ok: true };
     if (from === 'play') {
       if (!entries(all, m.round).length) return { error: 'Nobody has played a card yet.' };
+      if (m.test) await redis([put(code, 's:' + m.round + ':house', { text: (await draw(code, m, 1))[0], tok: random(8) })]);
       m.phase = 'pick';
     } else if (from === 'pick') { score(all); m.phase = 'result'; }
     else if (from === 'result') await next(code, all);
@@ -157,7 +196,7 @@ const actions = {
   async picture({ code, key }, all) {
     const m = all.meta;
     if (key !== m.key || m.phase !== 'play') return { error: 'Not now.' };
-    m.meme = all.memes[m.picture++ % all.memes.length];
+    m.meme = await picture(code, m);
     await redis([put(code, 'meta', m)]);
     return { ok: true };
   },
@@ -180,6 +219,37 @@ const actions = {
     await redis([put(code, 'p:' + id, p)]);
     return { ok: true };
   },
+  // "never show this again": gone from this game and every future one
+  async hide({ code, key, url }, all) {
+    const m = all.meta;
+    if (key !== m.key || !m.meme || m.meme.url !== url) return { error: 'Not now.' };
+    const pics = 'ntt:m:' + code + ':pics';
+    const [, , left] = await redis([['HSET', 'ntt:memehide', url, JSON.stringify(m.meme.name)], ['LREM', pics, 0, JSON.stringify(m.meme)], ['LLEN', pics]]);
+    if (!left) return { error: 'That was the last picture.' };
+    m.pictures = left;
+    if (m.phase === 'play') m.meme = await picture(code, m);
+    await redis([put(code, 'meta', m)]);
+    return { ok: true };
+  },
+  async library() {
+    const { list, hidden, mine } = await pictures();
+    return { cards: await library(), pictures: list.length, hidden, mine };
+  },
+  async cards({ changes }) {
+    const set = (Array.isArray(changes) ? changes : []).slice(0, 2000)
+      .map(c => ({ text: String(c.text || '').replace(/\s+/g, ' ').trim(), spice: c.spice === 'mild' ? 'mild' : 'filthy', on: c.on !== false }))
+      .filter(c => c.text && c.text.length <= 140);
+    if (set.length) await redis(set.map(c => ['HSET', 'ntt:memecards', c.text, JSON.stringify({ spice: c.spice, on: c.on })]));
+    return { saved: set.length };
+  },
+  async addPicture({ url, name }) {
+    url = String(url || '').trim(); name = String(name || '').trim().slice(0, 60) || 'My meme';
+    if (!/^https:\/\/\S{4,600}$/.test(url)) return { error: 'The link needs to start with https://' };
+    await redis([['HSET', 'ntt:mememine', url, JSON.stringify(name)], ['HDEL', 'ntt:memehide', url]]);
+    return { ok: true };
+  },
+  async removePicture({ url }) { await redis([['HDEL', 'ntt:mememine', String(url)]]); return { ok: true }; },
+  async unhide({ url }) { await redis([['HDEL', 'ntt:memehide', String(url)]]); return { ok: true }; },
   // the judge's choice, or an ordinary vote
   async choose({ code, id, secret, tok, as }, all) {
     const m = all.meta, p = all['p:' + id];
@@ -198,12 +268,16 @@ module.exports = async (req, res) => {
   res.setHeader('cache-control', 'no-store');
   if (!(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL)) return res.status(501).json({ error: 'The online database is not set up.' });
   try {
-    if (req.method === 'GET') return res.status(200).json({ pictures: (await memes()).length, mild: cards.mild.length, filthy: cards.filthy.length });
+    if (req.method === 'GET') return res.status(200).json({ pictures: (await pictures()).list.length, mild: cards.mild.length, filthy: cards.filthy.length });
     const body = req.body || {}, action = Object.hasOwn(actions, body.action) && actions[body.action];
     if (!action) return res.status(400).json({ error: 'Unknown action.' });
     body.code = String(body.code || '').toUpperCase().slice(0, 4);
+    // anything that changes the saved collection needs the same edit code as the song database
+    if (['hide', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
+      if (!process.env.EDIT_CODE || req.headers['x-edit-code'] !== encodeURIComponent(process.env.EDIT_CODE)) return res.status(200).json({ error: 'wrong-code' });
+    }
     let all = null;
-    if (body.action !== 'create') {
+    if (!['create', 'library', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
       all = await load(body.code);
       if (!all || !all.meta) return res.status(200).json({ error: 'No room with that code.' });
       all.meta.choice = all['j:' + all.meta.round] || null;

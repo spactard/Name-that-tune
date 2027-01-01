@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meme Night: captions and pictures</title><link rel="stylesheet" href="/memes/style.css">
+<style>textarea,select{font:inherit;color:#fff;border-radius:14px;border:2px solid #5b4d8f;background:#241d42;padding:12px;width:100%}.box{border:2px solid #5b4d8f;border-radius:16px;padding:14px}input{font-size:16px}.thumb{display:flex;gap:10px;align-items:center;text-align:left}.thumb img{width:64px;height:64px;object-fit:cover;border-radius:8px}.thumb span{flex:1}</style></head>
+<body><main class="phone stack" style="max-width:640px">
+<h1>Captions &amp; pictures</h1>
+<p class="mute" id="count">Loading…</p>
+<p id="msg" role="status"></p>
+<section class="box stack"><h2>Quick add captions</h2>
+<textarea id="lines" rows="4" placeholder="One caption per line"></textarea>
+<select id="spice" aria-label="Spice level"><option value="filthy">Filthy</option><option value="mild">Mild</option></select>
+<button class="primary" id="add">Add captions</button></section>
+<section class="box stack"><h2>Spreadsheet</h2>
+<button id="download">⬇ Download captions (Excel)</button>
+<p class="mute">Add rows at the bottom, set Spice to Mild or Filthy, or put No under Use to drop one. Then upload it here. A blank Spice counts as Filthy.</p>
+<input type="file" id="sheet" accept=".xlsx,.csv" aria-label="Upload captions spreadsheet"></section>
+<section class="box stack"><h2>Add a picture</h2>
+<input id="url" placeholder="https:// link to the picture itself" aria-label="Picture link">
+<input id="name" placeholder="Name (optional)" aria-label="Picture name" maxlength="60">
+<img class="meme" id="preview" alt="" hidden referrerpolicy="no-referrer">
+<button id="addPicture" disabled>Add picture</button>
+<div class="stack" id="mine"></div></section>
+<section class="box stack"><h2>Hidden pictures</h2><div class="stack" id="hidden"></div></section>
+<p class="mute">Changes apply to the next room you create.</p>
+</main>
+<script src="/memes/common.js"></script>
+<script src="/sheet.js"></script>
+<script src="/export.js"></script>
+<script src="/memes/cards.js"></script>
+<script src="/nav.js"></script>
+</body></html>

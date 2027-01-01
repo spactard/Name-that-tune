@@ -1,8 +1,10 @@
 // menu bar shared by every page; it can be hidden and stays hidden until opened again
 (()=>{
   if(window!==window.top)return; // not inside the panels of the one-screen page
-  const PAGES=[['index.html','🏠 Home'],['tv.html','🎮 Game'],['board.html','📺 Board'],['host.html','🎤 Host'],['songs.html','🎵 Songs admin'],['lyrics.html','✏️ Lyrics test']];
-  const here=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+  const PAGES=[['index.html','🏠 Home'],['tv.html','🎮 Game'],['board.html','📺 Board'],['host.html','🎤 Host'],['songs.html','🎵 Songs admin'],['lyrics.html','✏️ Lyrics test'],['memes/index.html','😂 Meme Night']];
+  const inMemes=location.pathname.includes('/memes');
+  const file=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+  const here=inMemes?'memes/index':file;
   const style=document.createElement('style');
   style.textContent=`#navbar{position:fixed;top:0;left:0;right:0;height:42px;z-index:20;display:flex;align-items:center;gap:4px;padding:0 8px;overflow-x:auto;background:#0b0914;border-bottom:2px solid #a48bff;font:700 14px system-ui,sans-serif}
 #navbar a,#navbar button,#navtab{flex:none;color:#f6f3ff;text-decoration:none;font:inherit;background:none;border:0;border-radius:99px;padding:5px 11px;cursor:pointer;white-space:nowrap}
@@ -17,7 +19,7 @@ body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:54px}`;
   let over=null;
   const mark=id=>bar.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.page===id));
   for(const [href,label] of PAGES){
-    const a=document.createElement('a'),id=href.replace('.html','');a.href=href;a.textContent=label;a.dataset.page=id;bar.append(a);
+    const a=document.createElement('a'),id=href.replace('.html','');a.href=(inMemes?'../':'')+href;a.textContent=label;a.dataset.page=id;bar.append(a);
     // during a game the song admin opens on top, so the current song is not lost
     if(here==='tv'&&(id==='songs'||id==='tv'))a.onclick=e=>{
       e.preventDefault();
