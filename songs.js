@@ -415,7 +415,7 @@ Children|Robert Miles|1995|Did it have any lyrics?|No, it is instrumental|Easy
 Music Sounds Better with You|Stardust|1998|Which Daft Punk member was involved?|Thomas Bangalter|Hard
 Gypsy Woman (She's Homeless)|Crystal Waters|1991|What genre of dance music is it?|House|Easy
 Show Me Love|Robin S.|1993|Which Beyoncé song of 2022 borrowed from it?|Break My Soul|Medium
-Finally|CeCe Peniston|1991|Which 1994 road movie featured it?|The Adventures of Priscilla, Queen of the Desert|Medium
+Finally|CeCe Peniston|1991|Which 1994 road trip film featured it?|The Adventures of Priscilla, Queen of the Desert|Medium
 Vogue|Madonna|1990|What is voguing?|A dance style based on model poses|Easy
 Gangsta's Paradise|Coolio|1995|Which Stevie Wonder song is sampled in “Gangsta’s Paradise”?|“Pastime Paradise.”|Easy
 Jump Around|House of Pain|1992|What heritage did the group play up?|Irish|Medium
@@ -610,7 +610,7 @@ Dance the Night|Dua Lipa|2023|Who asked Dua Lipa to make ‘Dance the Night’ a
 I'm Just Ken|Ryan Gosling|2023|Which film is it from?|Barbie|Easy
 Kyoto|Phoebe Bridgers|2020|Which supergroup is she a member of?|boygenius|Hard
 Water|Tyla|2023|Which country is she from?|South Africa|Medium
-Calm Down|Rema and Selena Gomez|2022|What musical idea did Tame Impala’s Kevin Parker bring to the early writing of Dua Lipa’s ‘Houdini’?|A bass line that he had come up with weeks before the writing session.|Medium
+Calm Down|Rema and Selena Gomez|2022|Which country is Rema from?|Nigeria.|Medium
 Made You Look|Meghan Trainor|2022|Which app's dance trend boosted it?|TikTok|Easy
 Unholy|Sam Smith and Kim Petras|2022|Which Los Angeles club inspired the setting of Sam Smith and Kim Petras’s ‘Unholy’?|The Body Shop on the Sunset Strip.|Medium
 Running|Tate McRae|2024|Which country is she from?|Canada|Medium

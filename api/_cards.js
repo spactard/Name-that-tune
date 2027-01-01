@@ -149,7 +149,7 @@ Me pretending that was my best work
 When the fluffy handcuffs key is nowhere to be found
 "Talk dirty to me" and all I've got is the bins
 When your smart speaker asks you to repeat that
-The morning after, trying to find your other pant leg
+The morning after, hunting for your other sock
 Sexy dance ends in a pulled hamstring
 When the chafing starts on day one of the holiday
 Googling whether that's supposed to be that colour
