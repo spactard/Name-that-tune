@@ -1,0 +1,87 @@
+// the big screen creates the room and is the only thing that moves the game on
+let room=read('memeHost',null),state=null,shown='',note='',busy=false;
+const opts=read('memeOpts',{mode:'judge',spice:'mixed',rounds:10});
+
+async function create(){
+  if(busy)return;busy=true;note='Setting up…';draw();
+  const r=await api({action:'create'});busy=false;
+  if(r.error){note=r.error}else{note='';room=r;store('memeHost',r)}
+  poll();draw();
+}
+function leave(){room=null;state=null;note='';store('memeHost',null);draw()}
+async function act(action,more={}){
+  const r=await api({action,code:room.code,key:room.key,...more});
+  note=r.error||'';await poll();draw();
+}
+const advance=()=>act('advance',{from:state.phase,round:state.round});
+async function poll(){
+  if(!room)return;
+  const s=await api({action:'state',code:room.code});
+  if(s.offline)return;
+  if(s.error){leave();note=s.error;return draw()}
+  state=s;draw();
+  // move on by itself once everyone has done their bit
+  const waiting=state.players.filter(p=>state.mode==='vote'||p.id!==state.judge);
+  const judged=state.mode==='vote'||state.players.find(p=>p.id===state.judge)?.done;
+  const finished=state.phase==='play'?waiting.length&&waiting.every(p=>p.done)
+    :state.phase==='pick'?judged&&(state.mode==='judge'||waiting.every(p=>p.done)):false;
+  if(finished&&!busy){busy=true;await advance();busy=false}
+}
+function qr(text){
+  const q=new QR.QRCode(-1,QR.level.M);
+  // pick the smallest size that fits the address
+  for(let size=2;size<12;size++){q.typeNumber=size;q.dataList=[];q.dataCache=null;q.addData(text);try{q.make();break}catch(e){}}
+  const n=q.getModuleCount(),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+  svg.setAttribute('viewBox','0 0 '+n+' '+n);svg.setAttribute('class','qr');path.setAttribute('d',d);svg.append(path);
+  return svg;
+}
+function choice(key,label,list){
+  const s=el('select',{id:key,ariaLabel:label},list.map(([v,t])=>el('option',{value:v},t)));
+  s.value=opts[key];s.onchange=()=>{opts[key]=s.value;store('memeOpts',opts)};
+  return s;
+}
+const button=(text,onclick,primary,disabled)=>el('button',{className:primary?'primary':'',onclick,disabled:!!disabled},text);
+const scores=()=>el('div',{className:'row'},[...state.players].sort((a,b)=>b.score-a.score).map(p=>el('span',{className:'chip'},p.name+' · '+p.score)));
+
+function screen(){
+  if(!room||!state)return[el('h1',{},'Meme Night'),el('p',{className:'mute'},'Put this screen on the TV, then everyone joins on their phone.'),
+    el('div',{className:'row'},button('Create a room',create,true,busy))];
+  const name=id=>state.players.find(p=>p.id===id)?.name||'';
+  const head=t=>[el('h2',{},t),el('p',{className:'mute'},'Round '+state.round+' of '+state.rounds+(state.judge?' · '+name(state.judge)+' is the judge':'')+' · Room '+room.code)];
+  if(state.phase==='lobby'){
+    const join=location.origin+'/memes/play.html?c='+room.code;
+    return[el('h1',{},'Meme Night'),el('p',{},'Scan to join, or go to '+location.host+'/memes and enter'),el('div',{className:'code'},room.code),
+      el('div',{},qr(join)),
+      el('div',{className:'row'},state.players.map(p=>el('span',{className:'chip done'},p.name))),
+      el('div',{className:'row'},
+        choice('mode','Judging',[['judge','Judge picks'],['vote','Everyone votes'],['both','Judge + crowd']]),
+        choice('spice','Spice',[['mild','Mild'],['mixed','Mixed'],['filthy','Filthy']]),
+        choice('rounds','Rounds',[['6','6 rounds'],['10','10 rounds'],['15','15 rounds'],['20','20 rounds']]),
+        button(state.players.length<3?'Need '+(3-state.players.length)+' more':'Start game',()=>act('start',opts),true,state.players.length<3)),
+      el('div',{className:'row'},button('Close this room',leave))];
+  }
+  const ticks=el('div',{className:'row'},state.players.filter(p=>state.mode==='vote'||state.phase!=='play'||p.id!==state.judge).map(p=>el('span',{className:'chip'+(p.done?' done':'')},(p.done?'✓ ':'')+p.name)));
+  if(state.phase==='play')return[...head('Play your funniest card'),el('div',{},picture(state.meme,'big')),ticks,
+    el('div',{className:'row'},button('Show the cards now',advance),button('Change the picture',()=>act('picture')))];
+  if(state.phase==='pick'){
+    const title=state.mode==='vote'?'Vote on your phone':state.mode==='judge'?name(state.judge)+', pick the winner':name(state.judge)+' picks, everyone else votes';
+    return[...head(title),el('div',{className:'split'},picture(state.meme),el('div',{className:'cards'},state.entries.map(e=>el('div',{className:'card'},e.text)))),
+      ticks,el('div',{className:'row'},button('Reveal the winner now',advance))];
+  }
+  if(state.phase==='result'){
+    const list=[...state.entries].sort((a,b)=>b.points-a.points||b.votes-a.votes);
+    return[...head('And the winner is…'),el('div',{className:'split'},picture(state.meme),el('div',{className:'cards'},list.map(e=>el('div',{className:'card'+(e.points?' on':'')},e.text,
+        el('small',{},e.name+(e.judged?' · 👑 judge’s pick':'')+(state.mode!=='judge'?' · '+e.votes+' vote'+(e.votes===1?'':'s'):'')+(e.points?' · +'+e.points:'')))))),
+      scores(),el('div',{className:'row'},button(state.round>=state.rounds?'Final scores':'Next round',advance,true))];
+  }
+  const ranked=[...state.players].sort((a,b)=>b.score-a.score),top=ranked[0]?.score;
+  return[el('h1',{},'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!'),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave))];
+}
+function draw(){
+  const now=JSON.stringify([state,note,busy&&!room,!!room]);
+  if(now===shown)return;shown=now;
+  $('app').replaceChildren(...screen(),el('p',{className:'mute'},note));
+}
+draw();poll();
+(function tick(){setTimeout(async()=>{if(!document.hidden&&!busy)await poll();tick()},2000)})();
