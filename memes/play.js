@@ -1,6 +1,6 @@
 // one player's phone
 const asked=(new URLSearchParams(location.search).get('c')||'').toUpperCase();
-let me=read('memePlayer',null),state=null,shown='',note='',picked=null,busy=false,typed={code:asked,name:read('memeName','')};
+let me=read('memePlayer',null),state=null,shown='',note='',picked=null,busy=false,ends=0,typed={code:asked,name:read('memeName','')};
 if(me&&asked&&me.code!==asked)me=null;
 
 async function join(e){
@@ -12,6 +12,7 @@ async function join(e){
 async function act(action,more){
   if(busy)return;busy=true;
   const r=await api({action,code:me.code,id:me.id,secret:me.secret,...more});
+  if(!r.error)sfx.play('pop');
   note=r.error||'';picked=null;await poll();busy=false;draw();
 }
 function leave(){me=null;state=null;picked=null;store('memePlayer',null);draw()}
@@ -21,10 +22,13 @@ async function poll(){
   if(s.offline)return;
   if(s.error){note=s.error==='gone'?'Please join again.':s.error;return leave()}
   if(state&&(s.phase!==state.phase||s.round!==state.round)){picked=null;note=''}
+  ends=s.deadline?s.deadline-s.now+Date.now():0;delete s.now;
+  if(state&&(s.phase!==state.phase||s.round!==state.round)&&s.phase==='play'){sfx.play('round');navigator.vibrate?.(120)}
   state=s;draw();
 }
 const button=(text,onclick,primary,disabled)=>el('button',{className:primary?'primary':'',onclick,disabled:!!disabled},text);
 const card=(text,key,can)=>el('button',{className:'card'+(picked===key?' on':''),disabled:can===false,onclick:()=>{picked=key;draw()}},text);
+const timer=()=>ends?el('div',{className:'row'},clock(ends,n=>{if(n>0&&n<=5)navigator.vibrate?.(40)})):null;
 const wait=(title,text)=>[el('h2',{},title),el('p',{className:'mute'},text||'Watch the big screen.')];
 
 function screen(){
@@ -42,14 +46,14 @@ function screen(){
   if(state.phase==='play'){
     if(mine.isJudge)return[top,...wait('You’re the judge 👑','Sit back while the others pick their cards.'),picture(state.meme)];
     if(mine.played)return[top,...wait('Card played ✓'),el('div',{className:'card'},mine.played)];
-    return[top,picture(state.meme),el('p',{},'Tap a card, then play it.'),
+    return[top,timer(),picture(state.meme),el('p',{},'Tap a card, then play it.'),
       ...mine.hand.map((text,i)=>el('div',{className:'stack'},card(text,text),
         picked===text&&el('div',{className:'row'},button('Play this card',()=>act('play',{card:text}),true),button('Swap it ('+mine.swaps+' left)',()=>act('swap',{card:text}),false,!mine.swaps))))];
   }
   const judgeOnly=state.mode==='judge'&&!mine.isJudge,done=mine.isJudge?state.players.find(p=>p.id===mine.id)?.done:mine.voted;
   if(judgeOnly)return[top,...wait('The judge is deciding…')];
   if(done)return[top,...wait(mine.isJudge?'Winner chosen ✓':'Vote in ✓')];
-  return[top,el('h2',{},mine.isJudge?'👑 Pick the winner':'Vote for your favourite'),picture(state.meme),
+  return[top,el('h2',{},mine.isJudge?'👑 Pick the winner':'Vote for your favourite'),timer(),picture(state.meme),
     ...state.entries.map(e=>el('div',{className:'stack'},card(e.mine?e.text+' (yours)':e.text,e.tok,!e.mine),
       picked===e.tok&&button(mine.isJudge?'This one wins':'Vote for this',()=>act('choose',{tok:e.tok}),true)))];
 }
@@ -58,7 +62,7 @@ function draw(){
   if(now===shown)return;shown=now;
   const y=scrollY;
   entering(state?state.phase+state.round:'',!!state&&state.phase==='result'&&state.entries.some(e=>e.name===state.me.name&&e.points));
-  $('app').replaceChildren(...screen(),el('p',{className:'mute'},note));
+  $('app').replaceChildren(...screen().filter(Boolean),el('p',{className:'mute'},note));
   scrollTo(0,y);
 }
 draw();poll();

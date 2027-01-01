@@ -1,6 +1,7 @@
 // the big screen creates the room and is the only thing that moves the game on
 let room=read('memeHost',null),state=null,shown='',note='',busy=false;
-const opts=read('memeOpts',{mode:'judge',spice:'mixed',rounds:10});
+const opts={mode:'judge',spice:'mixed',rounds:10,timer:45,...read('memeOpts',{})};
+let ends=0,buzzed=0; // this screen's idea of when the countdown finishes
 
 async function create(){
   if(busy)return;busy=true;note='Setting up…';draw();
@@ -24,14 +25,30 @@ async function poll(){
   const s=await api({action:'state',code:room.code});
   if(s.offline)return;
   if(s.error){leave();note=s.error;return draw()}
+  ends=s.deadline?s.deadline-s.now+Date.now():0;delete s.now;
+  noises(state,s);
   state=s;draw();
   // move on by itself once everyone has done their bit
   const waiting=state.players.filter(p=>state.mode==='vote'||p.id!==state.judge);
   const judged=state.mode==='vote'||state.players.find(p=>p.id===state.judge)?.done;
   const finished=state.phase==='play'?waiting.length&&waiting.every(p=>p.done)
     :state.phase==='pick'?judged&&(state.mode==='judge'||waiting.every(p=>p.done)):false;
-  if(finished&&!busy){busy=true;await advance();busy=false}
+  // time up: move on with whatever is in, but never skip a judge who has not picked
+  const late=ends&&Date.now()>=ends;
+  if(late&&buzzed!==state.deadline){buzzed=state.deadline;sfx.play('buzzer')}
+  const timedOut=late&&(state.phase==='play'?state.players.some(p=>p.done):state.phase==='pick'&&judged);
+  if((finished||timedOut)&&!busy){busy=true;await advance();busy=false}
 }
+function noises(was,now){
+  if(!was)return;
+  const done=s=>s.players.filter(p=>p.done).length;
+  if(now.phase!==was.phase||now.round!==was.round){
+    const name={play:'round',pick:'cards',result:'reveal',end:'win'}[now.phase];if(name)sfx.play(name);
+  }else if(now.players.length>was.players.length)sfx.play('join');
+  else if(done(now)>done(was))sfx.play('pop');
+}
+const sound=()=>button(sfx.muted?'🔇 Sound off':'🔊 Sound on',()=>{sfx.toggle();shown='';draw()});
+const timer=()=>ends?el('div',{className:'row'},clock(ends,n=>{if(n>0&&n<=5)sfx.play('tick');if(!n)poll()})):null;
 function qr(text){
   const q=new QR.QRCode(-1,QR.level.M);
   // pick the smallest size that fits the address
@@ -48,7 +65,7 @@ function choice(key,label,list){
 }
 const button=(text,onclick,primary,disabled)=>el('button',{className:primary?'primary':'',onclick,disabled:!!disabled},text);
 const scores=()=>el('div',{className:'row'},[...state.players].sort((a,b)=>b.score-a.score).map(p=>chip(state.players,p,p.name+' · '+p.score)));
-const quit=()=>el('div',{className:'corner'},button('✖ End game',()=>{if(confirm('End the game now and show the final scores?'))act('finish')}));
+const quit=()=>el('div',{className:'corner'},sound(),button('✖ End game',()=>{if(confirm('End the game now and show the final scores?'))act('finish')}));
 
 function screen(){
   if(!room||!state)return[el('h1',{},'Meme Night'),el('p',{className:'mute'},'Put this screen on the TV, then everyone joins on their phone.'),
@@ -63,17 +80,18 @@ function screen(){
       el('div',{className:'row'},
         choice('mode','Judging',[['judge','Judge picks'],['vote','Everyone votes'],['both','Judge + crowd']]),
         choice('spice','Spice',[['mild','Mild'],['mixed','Mixed'],['filthy','Filthy']]),
+        choice('timer','Timer',[['0','No timer'],['30','30 seconds'],['45','45 seconds'],['60','60 seconds'],['90','90 seconds']]),
         choice('rounds','Rounds',[['6','6 rounds'],['10','10 rounds'],['15','15 rounds'],['20','20 rounds']]),
         button(state.players.length<3?'Need '+(3-state.players.length)+' more':'Start game',()=>act('start',opts),true,state.players.length<3),
         state.players.length===2&&button('Start 2-player test',()=>act('start',{...opts,test:true}))),
-      el('div',{className:'row'},button('Close this room',leave))];
+      el('div',{className:'row'},sound(),button('Close this room',leave))];
   }
   const ticks=el('div',{className:'row'},state.players.filter(p=>state.mode==='vote'||state.phase!=='play'||p.id!==state.judge).map(p=>chip(state.players,p,(p.done?'✓ ':'')+p.name,p.done)));
-  if(state.phase==='play')return[...head('Play your funniest card'),el('div',{},picture(state.meme,'big')),ticks,
+  if(state.phase==='play')return[...head('Play your funniest card'),timer(),el('div',{},picture(state.meme,'big')),ticks,
     el('div',{className:'row'},button('Show the cards now',advance),button('Change the picture',()=>act('picture')),button('🚫 Never show this again',never)),quit()];
   if(state.phase==='pick'){
     const title=state.mode==='vote'?'Vote on your phone':state.mode==='judge'?name(state.judge)+', pick the winner':name(state.judge)+' picks, everyone else votes';
-    return[...head(title),el('div',{className:'split'},picture(state.meme),el('div',{className:'cards'},state.entries.map(e=>el('div',{className:'card'},e.text)))),
+    return[...head(title),timer(),el('div',{className:'split'},picture(state.meme),el('div',{className:'cards'},state.entries.map(e=>el('div',{className:'card'},e.text)))),
       ticks,el('div',{className:'row'},button('Reveal the winner now',advance)),quit()];
   }
   if(state.phase==='result'){
@@ -89,7 +107,7 @@ function draw(){
   const now=JSON.stringify([state,note,busy&&!room,!!room]);
   if(now===shown)return;shown=now;
   entering(state?state.phase+state.round:'',state&&(state.phase==='result'||state.phase==='end'));
-  $('app').replaceChildren(...screen(),el('p',{className:'mute'},note));
+  $('app').replaceChildren(...screen().filter(Boolean),el('p',{className:'mute'},note));
 }
 draw();poll();
 (function tick(){setTimeout(async()=>{if(!document.hidden&&!busy)await poll();tick()},2000)})();

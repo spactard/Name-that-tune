@@ -58,3 +58,8 @@ button.card:hover:not(:disabled){box-shadow:0 8px 0 var(--ink)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-width:800px){.tv .split{grid-template-columns:1fr}.tv .split .meme{max-height:36vh}.corner{position:static}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.confetti{display:none}}
+.clock{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--green);color:var(--ink);border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-family:'Lilita One',system-ui,sans-serif;font-size:30px}
+.tv .clock{width:92px;height:92px;font-size:44px}
+.clock.low{background:var(--pink);color:#fff;animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+.corner{display:flex;gap:10px}

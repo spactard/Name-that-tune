@@ -88,6 +88,8 @@ function view(all, me) {
   const judging = m.mode !== 'vote', voting = m.mode !== 'judge';
   const out = {
     phase: m.phase, mode: m.mode, round, rounds: m.rounds, meme: m.meme, judge: m.judge,
+    // the server's clock travels with the deadline, so phones with the wrong time still count correctly
+    deadline: m.phase === 'play' || m.phase === 'pick' ? m.deadline || 0 : 0, now: Date.now(),
     players: list.map(p => ({
       id: p.id, name: p.name, score: m.scores[p.id] || 0,
       done: m.phase === 'play' ? subs.some(s => s.pid === p.id) : m.phase === 'pick' ? (p.id === m.judge ? !!m.choice : !!v[p.id]) : false
@@ -118,6 +120,7 @@ function score(all) {
   m.gained = gained;
 }
 
+const deadline = m => m.timer ? Date.now() + m.timer * 1000 : 0;
 async function next(code, all) {
   const m = all.meta, list = players(all);
   if (m.round >= m.rounds) { m.phase = 'end'; return; }
@@ -127,6 +130,7 @@ async function next(code, all) {
   m.gained = {};
   m.judge = m.mode === 'vote' ? null : list[(m.round - 1) % list.length].id;
   m.meme = await picture(code, m);
+  m.deadline = deadline(m);
 }
 
 const actions = {
@@ -155,7 +159,7 @@ const actions = {
     if (id && (!p || p.secret !== secret)) return { error: 'gone' };
     return view(all, p ? id : null);
   },
-  async start({ code, key, mode, spice, rounds, test }, all) {
+  async start({ code, key, mode, spice, rounds, test, timer }, all) {
     const m = all.meta, list = players(all);
     if (key !== m.key) return { error: 'Not the host.' };
     if (list.length < (test ? 2 : 3)) return { error: 'You need at least 3 players.' };
@@ -164,6 +168,7 @@ const actions = {
     m.mode = ['judge', 'vote', 'both'].includes(mode) ? mode : 'judge';
     m.spice = ['mild', 'filthy', 'mixed'].includes(spice) ? spice : 'mixed';
     m.rounds = Math.min(30, Math.max(1, +rounds || 10));
+    m.timer = [0, 30, 45, 60, 90].includes(+timer) ? +timer : 45;
     m.round = 0; m.scores = {};
     await redis([['DEL', 'ntt:m:' + code + ':deck']]);
     // forget the answers from any earlier game in this room
@@ -187,6 +192,7 @@ const actions = {
       if (!entries(all, m.round).length) return { error: 'Nobody has played a card yet.' };
       if (m.test) await redis([put(code, 's:' + m.round + ':house', { text: (await draw(code, m, 1))[0], tok: random(8) })]);
       m.phase = 'pick';
+      m.deadline = deadline(m);
     } else if (from === 'pick') { score(all); m.phase = 'result'; }
     else if (from === 'result') await next(code, all);
     else if (from === 'end') { m.phase = 'lobby'; m.round = 0; m.scores = {}; }
@@ -205,6 +211,7 @@ const actions = {
     const m = all.meta;
     if (key !== m.key || m.phase !== 'play') return { error: 'Not now.' };
     m.meme = await picture(code, m);
+    m.deadline = deadline(m);
     await redis([put(code, 'meta', m)]);
     return { ok: true };
   },
@@ -238,6 +245,12 @@ const actions = {
     if (m.phase === 'play') m.meme = await picture(code, m);
     await redis([put(code, 'meta', m)]);
     return { ok: true };
+  },
+  // pictures and captions for trying the game alone; no room needed
+  async practice({ spice }) {
+    const { list } = await pictures();
+    if (!list.length) return { error: 'Could not fetch the meme pictures. Try again in a minute.' };
+    return { pictures: shuffle(list).slice(0, 40), cards: await pool(['mild', 'filthy'].includes(spice) ? spice : 'mixed') };
   },
   async library() {
     const { list, hidden, mine } = await pictures();
@@ -285,7 +298,7 @@ module.exports = async (req, res) => {
       if (!process.env.EDIT_CODE || req.headers['x-edit-code'] !== encodeURIComponent(process.env.EDIT_CODE)) return res.status(200).json({ error: 'wrong-code' });
     }
     let all = null;
-    if (!['create', 'library', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
+    if (!['create', 'practice', 'library', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
       all = await load(body.code);
       if (!all || !all.meta) return res.status(200).json({ error: 'No room with that code.' });
       all.meta.choice = all['j:' + all.meta.round] || null;
