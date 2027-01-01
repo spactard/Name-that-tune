@@ -75,7 +75,7 @@ function screen(){
   if(state.phase==='lobby'){
     const join=location.origin+'/memes/play.html?c='+room.code;
     return[el('h1',{},'Meme Night'),
-      el('div',{className:'lobby'},qr(join),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host+'/memes'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
+      el('div',{className:'lobby'},qr(join),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host.replace(/^www\./,'')+'/join'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
       el('div',{className:'row'},state.players.length?state.players.map(p=>chip(state.players,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),
       el('div',{className:'row'},
         choice('mode','Judging',[['judge','Judge picks'],['vote','Everyone votes'],['both','Judge + crowd']]),

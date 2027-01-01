@@ -49,7 +49,7 @@ function screen(){
     const pick=el('select',{ariaLabel:'Which set of questions'},[0,1,2].map(i=>el('option',{value:i},'Question set '+(i+1))));
     pick.value=game;pick.onchange=()=>{game=+pick.value;store('clubGame',game)};
     return[el('h1',{},'One in a Hundred'),
-      el('div',{className:'lobby'},qr(location.origin+'/club/play.html?c='+room.code),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host+'/club'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
+      el('div',{className:'lobby'},qr(location.origin+'/club/play.html?c='+room.code),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host.replace(/^www\./,'')+'/join'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
       el('div',{className:'row'},P.length?P.map(p=>chip(P,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),
       el('div',{className:'row'},pick,P.length?button('Start game',()=>act('start',{game}),true):null,sound(),button('Close this room',leave))];
   }
