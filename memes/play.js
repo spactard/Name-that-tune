@@ -32,7 +32,7 @@ function screen(){
     const field=(key,placeholder,max)=>el('input',{id:key,value:typed[key],placeholder,maxLength:max,autocomplete:'off',required:true,oninput:e=>{typed[key]=e.target.value}});
     return[el('h1',{},'Meme Night'),el('form',{className:'stack',onsubmit:join},field('code','Room code',4),field('name','Your name',14),el('button',{className:'primary'},'Join'))];
   }
-  const mine=state.me,top=el('p',{className:'mute'},mine.name+' · '+(state.players.find(p=>p.id===mine.id)?.score||0)+' points');
+  const mine=state.me,self=state.players.find(p=>p.id===mine.id),top=el('div',{},chip(state.players,self,mine.name+' · '+self.score+(self.score===1?' point':' points')));
   if(state.phase==='lobby')return[top,...wait('You’re in!','Waiting for the game to start.'),el('div',{className:'row'},button('Leave',leave))];
   if(state.phase==='end')return[top,...wait('Game over','Final scores are on the big screen.')];
   if(state.phase==='result'){
@@ -57,6 +57,7 @@ function draw(){
   const now=JSON.stringify([state,note,picked,!!me]);
   if(now===shown)return;shown=now;
   const y=scrollY;
+  entering(state?state.phase+state.round:'',!!state&&state.phase==='result'&&state.entries.some(e=>e.name===state.me.name&&e.points));
   $('app').replaceChildren(...screen(),el('p',{className:'mute'},note));
   scrollTo(0,y);
 }

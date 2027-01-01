@@ -21,4 +21,18 @@ function el(tag,props,...kids){
   e.append(...kids.flat().filter(k=>k!==null&&k!==false&&k!==undefined));
   return e;
 }
+// each player gets their own colour, by the order they joined
+const COLOURS=['#ff3d8b','#27d3ea','#ffd23f','#8be04e','#ff8a3d','#b78bff','#ff6b6b','#4dd6a8'];
+const chip=(players,p,text,done)=>el('span',{className:'chip'+(done?' done':'')},
+  el('b',{style:'--c:'+COLOURS[players.findIndex(x=>x.id===p.id)%COLOURS.length]},[...p.name][0].toUpperCase()),text);
+function confetti(){
+  const box=el('div',{className:'confetti'},Array.from({length:90},(_,i)=>el('i',{style:'left:'+Math.random()*100+'%;background:'+COLOURS[i%COLOURS.length]+';animation-duration:'+(2+Math.random()*2.5)+'s;animation-delay:'+Math.random()*.8+'s'})));
+  document.body.append(box);setTimeout(()=>box.remove(),6000);
+}
+// bounce things in only when the screen changes
+let stage='';
+function entering(now,party){
+  const fresh=now!==stage;stage=now;
+  if(fresh){$('app').classList.add('enter');if(party)confetti()}else $('app').classList.remove('enter');
+}
 const picture=(meme,extra='')=>el('img',{className:'meme '+extra,src:meme.url,alt:meme.name,referrerPolicy:'no-referrer'});

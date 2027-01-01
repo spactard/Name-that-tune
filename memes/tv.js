@@ -47,18 +47,19 @@ function choice(key,label,list){
   return s;
 }
 const button=(text,onclick,primary,disabled)=>el('button',{className:primary?'primary':'',onclick,disabled:!!disabled},text);
-const scores=()=>el('div',{className:'row'},[...state.players].sort((a,b)=>b.score-a.score).map(p=>el('span',{className:'chip'},p.name+' · '+p.score)));
+const scores=()=>el('div',{className:'row'},[...state.players].sort((a,b)=>b.score-a.score).map(p=>chip(state.players,p,p.name+' · '+p.score)));
+const quit=()=>el('div',{className:'corner'},button('✖ End game',()=>{if(confirm('End the game now and show the final scores?'))act('finish')}));
 
 function screen(){
   if(!room||!state)return[el('h1',{},'Meme Night'),el('p',{className:'mute'},'Put this screen on the TV, then everyone joins on their phone.'),
     el('div',{className:'row'},button('Create a room',create,true,busy))];
   const name=id=>state.players.find(p=>p.id===id)?.name||'';
-  const head=t=>[el('h2',{},t),el('p',{className:'mute'},'Round '+state.round+' of '+state.rounds+(state.judge?' · '+name(state.judge)+' is the judge':'')+' · Room '+room.code)];
+  const head=t=>[el('div',{},el('span',{className:'tag'},'Round '+state.round+' of '+state.rounds+(state.judge?' · '+name(state.judge)+' is judging':'')+' · Room '+room.code)),el('h2',{},t)];
   if(state.phase==='lobby'){
     const join=location.origin+'/memes/play.html?c='+room.code;
-    return[el('h1',{},'Meme Night'),el('p',{},'Scan to join, or go to '+location.host+'/memes and enter'),el('div',{className:'code'},room.code),
-      el('div',{},qr(join)),
-      el('div',{className:'row'},state.players.map(p=>el('span',{className:'chip done'},p.name))),
+    return[el('h1',{},'Meme Night'),
+      el('div',{className:'lobby'},qr(join),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host+'/memes'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
+      el('div',{className:'row'},state.players.length?state.players.map(p=>chip(state.players,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),
       el('div',{className:'row'},
         choice('mode','Judging',[['judge','Judge picks'],['vote','Everyone votes'],['both','Judge + crowd']]),
         choice('spice','Spice',[['mild','Mild'],['mixed','Mixed'],['filthy','Filthy']]),
@@ -67,26 +68,27 @@ function screen(){
         state.players.length===2&&button('Start 2-player test',()=>act('start',{...opts,test:true}))),
       el('div',{className:'row'},button('Close this room',leave))];
   }
-  const ticks=el('div',{className:'row'},state.players.filter(p=>state.mode==='vote'||state.phase!=='play'||p.id!==state.judge).map(p=>el('span',{className:'chip'+(p.done?' done':'')},(p.done?'✓ ':'')+p.name)));
+  const ticks=el('div',{className:'row'},state.players.filter(p=>state.mode==='vote'||state.phase!=='play'||p.id!==state.judge).map(p=>chip(state.players,p,(p.done?'✓ ':'')+p.name,p.done)));
   if(state.phase==='play')return[...head('Play your funniest card'),el('div',{},picture(state.meme,'big')),ticks,
-    el('div',{className:'row'},button('Show the cards now',advance),button('Change the picture',()=>act('picture')),button('🚫 Never show this again',never))];
+    el('div',{className:'row'},button('Show the cards now',advance),button('Change the picture',()=>act('picture')),button('🚫 Never show this again',never)),quit()];
   if(state.phase==='pick'){
     const title=state.mode==='vote'?'Vote on your phone':state.mode==='judge'?name(state.judge)+', pick the winner':name(state.judge)+' picks, everyone else votes';
     return[...head(title),el('div',{className:'split'},picture(state.meme),el('div',{className:'cards'},state.entries.map(e=>el('div',{className:'card'},e.text)))),
-      ticks,el('div',{className:'row'},button('Reveal the winner now',advance))];
+      ticks,el('div',{className:'row'},button('Reveal the winner now',advance)),quit()];
   }
   if(state.phase==='result'){
     const list=[...state.entries].sort((a,b)=>b.points-a.points||b.votes-a.votes);
     return[...head('And the winner is…'),el('div',{className:'split'},picture(state.meme),el('div',{className:'cards'},list.map(e=>el('div',{className:'card'+(e.points?' on':'')},e.text,
         el('small',{},e.name+(e.judged?' · 👑 judge’s pick':'')+(state.mode!=='judge'?' · '+e.votes+' vote'+(e.votes===1?'':'s'):'')+(e.points?' · +'+e.points:'')))))),
-      scores(),el('div',{className:'row'},button(state.round>=state.rounds?'Final scores':'Next round',advance,true),button('🚫 Never show this picture again',never))];
+      scores(),el('div',{className:'row'},button(state.round>=state.rounds?'Final scores':'Next round',advance,true),button('🚫 Never show this picture again',never)),quit()];
   }
   const ranked=[...state.players].sort((a,b)=>b.score-a.score),top=ranked[0]?.score;
-  return[el('h1',{},'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!'),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave))];
+  return[el('h1',{},top?'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!':'Game over'),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave))];
 }
 function draw(){
   const now=JSON.stringify([state,note,busy&&!room,!!room]);
   if(now===shown)return;shown=now;
+  entering(state?state.phase+state.round:'',state&&(state.phase==='result'||state.phase==='end'));
   $('app').replaceChildren(...screen(),el('p',{className:'mute'},note));
 }
 draw();poll();

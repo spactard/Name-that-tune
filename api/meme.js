@@ -193,6 +193,14 @@ const actions = {
     await redis([put(code, 'meta', m)]);
     return { ok: true };
   },
+  // stop early and show the scores as they stand
+  async finish({ code, key }, all) {
+    const m = all.meta;
+    if (key !== m.key || m.phase === 'lobby') return { error: 'Not now.' };
+    m.phase = 'end';
+    await redis([put(code, 'meta', m)]);
+    return { ok: true };
+  },
   async picture({ code, key }, all) {
     const m = all.meta;
     if (key !== m.key || m.phase !== 'play') return { error: 'Not now.' };
