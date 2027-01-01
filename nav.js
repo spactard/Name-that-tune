@@ -3,7 +3,7 @@
   if(window!==window.top)return; // not inside the panels of the one-screen page
   // each game lists its own pages; add new games or projects here
   const GAMES=[
-    {label:'🎵 Tunes',name:'Name That Tune',pages:[['tv','🎮 Play the game'],['songs','🎵 Songs'],['board','📺 Board'],['host','🎤 Host'],['lyrics','✏️ Lyrics test'],['tune','ℹ️ How to play']]},
+    {label:'🎵 Tunes',name:'Name That Tune',pages:[['tune','▶ Play'],['tv','🎮 Game board (with host)'],['songs','🎵 Songs'],['board','📺 Board only'],['host','🎤 Host only'],['lyrics','✏️ Lyrics test']]},
     {label:'😂 Memes',name:'Meme Night',pages:[['memes/index','▶ Start'],['memes/practice','🧪 Solo test'],['memes/cards','🗂️ Captions and pictures']]},
     {label:'🧠 1 in 100',name:'One in a Hundred',pages:[['club/index','▶ Start']]}
   ];
