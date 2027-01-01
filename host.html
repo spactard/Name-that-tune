@@ -51,6 +51,7 @@ input[type=text],textarea{font:inherit;width:100%;padding:10px;border-radius:10p
 .tv #setup{display:none}
 #reveal,.tv #reveal{margin-top:16px}#showA{margin-top:10px}
 #watch{border-color:#ff5a5a}
+#startRow span{flex:1 1 auto}#startRow button,.tv #startRow button{flex:0 0 auto;padding:3px 9px;font-size:12px}
 @media (max-height:740px){.tv #videoBox{width:44%}.tv #cover{font-size:11px;text-align:center}.tv .card{padding:6px;gap:4px}.tv main{gap:5px}.tv button{padding:5px}.tv #play{padding:7px}}
 </style>
 </head>
@@ -76,6 +77,7 @@ input[type=text],textarea{font:inherit;width:100%;padding:10px;border-radius:10p
   <p class="mute" id="msg"></p>
   <div id="clock">15</div>
   <div class="row"><button class="primary" id="play">Play 15 seconds</button><button id="think">15s thinking time</button></div>
+  <div class="row" id="startRow" hidden><span class="mute" id="startAt"></span><button data-shift="-2">−2s</button><button data-shift="2">+2s</button><button data-shift="10">+10s</button></div>
   <button id="reveal" hidden>Reveal song</button>
   <a class="btn" id="watch" target="_blank" rel="noopener" hidden>▶ Watch on YouTube</a>
   <button id="skip">Skip this song</button>

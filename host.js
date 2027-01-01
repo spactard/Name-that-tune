@@ -117,15 +117,25 @@ function pick(d){
 }
 function showLink(){
   const l=link(song);
+  $('startRow').hidden=!l;
+  if(l)$('startAt').textContent='Clip starts at '+Math.floor((l.s||0)/60)+':'+String((l.s||0)%60).padStart(2,'0');
   $('msg').textContent=l?'':'No link yet. Add one below.';
   $('url').value=l?'https://youtu.be/'+l.v:'';$('from').value=l?l.s||0:0;
   $('search').href='https://www.youtube.com/results?search_query='+encodeURIComponent(song.a+' '+song.t+' official audio');
 }
+// move where this song's clip begins, and remember it
+document.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{
+  const l=song&&link(song);if(!l)return;
+  const from=Math.max(0,(l.s||0)+ +b.dataset.shift),again=playing;
+  const links=read('links',{});links[key(song)]={v:l.v,s:from};write('links',links);
+  stop();showLink();
+  if(again)$('play').click();else cue();
+});
 $('saveLink').onclick=()=>{
   const v=videoId($('url').value);
   if(!v){$('msg').textContent='That does not look like a YouTube video link.';return}
   const links=read('links',{});links[key(song)]={v,s:Math.max(0,parseInt($('from').value,10)||0)};write('links',links);
-  stop();cue();drawGame();$('msg').textContent='Saved.';
+  stop();cue();drawGame();showLink();$('msg').textContent='Saved.';
 };
 $('showQ').onclick=()=>{$('q').hidden=$('showA').hidden=false;$('showQ').hidden=true};
 $('showA').onclick=()=>{$('a').hidden=false;$('showA').hidden=true};

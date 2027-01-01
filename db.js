@@ -1,7 +1,7 @@
 // song database: built-in songs plus your own changes, saved in this browser
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const SHARED=['links','custom','edits'];
+const SHARED=['links','custom','edits','lyrics'];
 const write=(k,v)=>{if(SHARED.includes(k))queue(k,v);return store(k,v)};
 const BASE=RAW.split('\n').map((l,i)=>{const [t,a,y,q,ans,lv]=l.split('|');const n=i%20;return{id:i,t,a,y:+y,q,ans,level:lv||(n<9?'Easy':n<18?'Medium':'Hard')}});
 const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^\p{L}\p{N}]/gu,'');
@@ -35,13 +35,14 @@ function removeSong(s){
   write('custom',read('custom',[]).filter(x=>x.id!==s.id));
   const links=read('links',{});delete links[key(s)];write('links',links);
 }
-function backup(){return{links:read('links',{}),custom:read('custom',[]),edits:read('edits',{})}}
+function backup(){return{links:read('links',{}),custom:read('custom',[]),edits:read('edits',{}),lyrics:read('lyrics',{})}}
 function restore(data){
   const d=data.links||data.custom||data.edits?data:{links:data}; // also loads the old links-only file
   const links=read('links',{});
   for(const [k,l] of Object.entries(d.links||{}))if(l&&/^[\w-]{11}$/.test(l.v))links[k]={v:l.v,s:+l.s||0};
   write('links',links);
   write('edits',{...read('edits',{}),...(d.edits||{})});
+  write('lyrics',{...read('lyrics',{}),...(d.lyrics||{})});
   const c=read('custom',[]);
   for(const s of d.custom||[])if(s&&s.t&&s.a&&+s.y&&!c.some(x=>x.id===s.id||same(x,s)))c.push(s);
   write('custom',c);
@@ -85,6 +86,14 @@ async function runSync(){
     store('pending',pending);store('syncInit',true);
     if(code&&Object.keys(pending).length)setTimeout(sync,0);
   }
+  // lyric cuts were once kept on one device only: send any of those up, once
+  if(online.lyrics&&!read('lyricsInit',false)){
+    const pending=read('pending',{}),mine=local('lyrics');
+    for(const id in mine)if(!(id in online.lyrics))pending['lyrics|'+id]=mine[id];
+    store('pending',pending);store('lyricsInit',true);
+    if(code&&Object.keys(pending).length)setTimeout(sync,0);
+  }
+  for(const k of SHARED)online[k]??=local(k);
   const pending=read('pending',{});
   for(const [key,v] of Object.entries(pending)){
     const cut=key.indexOf('|'),k=key.slice(0,cut),id=key.slice(cut+1);

@@ -1,5 +1,5 @@
 // Shared song database. Needs a Redis store from the Vercel Marketplace and an EDIT_CODE variable.
-const NAMES = ['links', 'custom', 'edits'];
+const NAMES = ['links', 'custom', 'edits', 'lyrics'];
 
 async function redis(commands) {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;

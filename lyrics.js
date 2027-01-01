@@ -116,10 +116,10 @@ $('save').onclick=()=>{
   if(cut.end==null||cut.end<=cut.at)cut.end=cut.at+6;
   if(!cut.line.trim()){$('times').textContent='Type the missing line first.';return}
   const all=saved();all[key(song)]={start:cut.start??null,at:cut.at,end:cut.end,line:cut.line.trim()};
-  if(!store('lyrics',all)){$('times').textContent='This browser would not save.';return}
+  if(!write('lyrics',all)){$('times').textContent='This browser would not save.';return}
   stop();list();showCut();$('times').textContent='Saved. It is in your test round.';
 };
-$('remove').onclick=()=>{const all=saved();delete all[key(song)];store('lyrics',all);list();showCut()};
+$('remove').onclick=()=>{const all=saved();delete all[key(song)];write('lyrics',all);list();showCut()};
 
 // test round
 const ready2=()=>linked().filter(s=>saved()[key(s)]);
@@ -155,4 +155,6 @@ function tab(to){
 }
 $('tabSet').onclick=()=>tab('set');$('tabPlay').onclick=()=>tab('play');
 addEventListener('dbchange',list);
+const showSync=()=>{$('sync').textContent=syncStatus};
+addEventListener('syncstatus',showSync);showSync();
 tab('set');
