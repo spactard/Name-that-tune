@@ -1,6 +1,6 @@
 // replaces the meme version of api() on these pages
 async function api(body){
-  try{const r=await fetch('/api/club',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return await r.json()}
+  try{const r=await fetch('/api/club',{method:'POST',headers:{'content-type':'application/json','x-edit-code':encodeURIComponent(read('editCode',''))},body:JSON.stringify(body)});return await r.json()}
   catch(e){return{error:'No connection. Trying again…',offline:true}}
 }
 function questionBox(q){

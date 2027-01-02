@@ -27,6 +27,9 @@ $('find').onclick=async()=>{
     const d=Object.keys(waiting).filter(d=>waiting[d].length).sort((a,b)=>(have[a]||0)-(have[b]||0)||b-a)[0];
     todo.push(waiting[d].shift());have[d]=(have[d]||0)+1;
   }
+  // songs YouTube could not match before go to the back, so they do not eat into new ones
+  const missed=read('notFound',{});
+  todo.sort((a,b)=>(missed[key(a)]||0)-(missed[key(b)]||0));
   let found=0,done=0,end='Finished.';
   for(const s of todo){
     if(!finding){end='Stopped.';break}
@@ -36,6 +39,7 @@ $('find').onclick=async()=>{
       if(!r.ok){const why=data.error?.errors?.[0]?.reason||'';const spent=/quota|rateLimit/i.test(why+data.error?.message);if(spent)store('quotaUntil',Date.now()+untilReset()*1000);end=spent?"Today's search limit is used up.":'YouTube refused: '+(data.error?.message||r.status);break}
       const v=best(s,data.items||[]);
       if(v){const links=read('links',{});links[key(s)]={v,s:0};write('links',links);found++}
+      else{missed[key(s)]=(missed[key(s)]||0)+1;store('notFound',missed)}
     }catch(e){end='Could not reach YouTube.';break}
     msg('Searched '+(++done)+' of '+todo.length+', found '+found+'…');
   }

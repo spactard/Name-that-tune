@@ -61,9 +61,11 @@ function screen(){
   if(state.phase==='lobby'){
     // this screen remembers which sets have been played, and starts on one that has not
     const played=read('clubPlayed',{});
-    if(!chosen&&played[game]){const next=[0,1,2].find(i=>!played[i]);if(next!==undefined)game=next}
-    const pick=el('div',{className:'row sets',role:'group',ariaLabel:'Which set of questions'},[0,1,2].map(i=>el('button',{className:i===game?'on':'',ariaPressed:String(i===game),onclick:()=>{game=i;chosen=true;store('clubGame',i);shown='';draw()}},
-      el('b',{},'Set '+(i+1)),el('small',{},played[i]?'Played '+played[i]:'Not played yet'))));
+    const sets=[...[0,1,2].map(i=>({id:i,name:'Set '+(i+1)})),...state.sets||[]];
+    if(!sets.some(x=>x.id===game))game=0;
+    if(!chosen&&played[game]){const next=sets.find(x=>!played[x.id]);if(next)game=next.id}
+    const pick=el('div',{className:'row sets',role:'group',ariaLabel:'Which set of questions'},sets.map(({id,name})=>el('button',{className:id===game?'on':'',ariaPressed:String(id===game),onclick:()=>{game=id;chosen=true;store('clubGame',id);shown='';draw()}},
+      el('b',{},name),el('small',{},played[id]?'Played '+played[id]:'Not played yet'))));
     return[el('h1',{},'One in a Hundred'),
       el('div',{className:'lobby'},qr(location.origin+'/club/play.html?c='+room.code),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host.replace(/^www\./,'')+'/join'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
       el('div',{className:'row'},P.length?P.map(p=>chip(P,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),

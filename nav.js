@@ -3,9 +3,9 @@
   if(window!==window.top)return; // not inside the panels of the one-screen page
   // each game lists its own pages; add new games or projects here
   const GAMES=[
-    {label:'Tunes',colour:'#ff7ab6',name:'Name That Tune',pages:[['tune','Play'],['tv','Game board (with host)'],['songs','Songs'],['board','Board only'],['host','Host only'],['lyrics','Lyrics test']]},
-    {label:'Memes',colour:'#ffd66b',name:'Meme Night',pages:[['memes/index','Start'],['memes/practice','Solo test'],['memes/cards','Captions and pictures']]},
-    {label:'Quiz',colour:'#7fc8ff',name:'One in a Hundred',pages:[['club/index','Start']]}
+    {label:'Tunes',colour:'#ff7ab6',name:'Name That Tune',pages:[['tune','Play'],['tv','Game board (with host)'],['songs','Settings'],['board','Board only'],['host','Host only'],['lyrics','Lyrics test']]},
+    {label:'Memes',colour:'#ffd66b',name:'Meme Night',pages:[['memes/index','Play'],['memes/practice','Solo test'],['memes/cards','Settings']]},
+    {label:'Quiz',colour:'#7fc8ff',name:'One in a Hundred',pages:[['club/index','Play'],['club/settings','Settings']]}
   ];
   const url=id=>'/'+(id.endsWith('/index')?id.slice(0,-5):id+'.html');
   let here=location.pathname.replace(/^\/|\.html$/g,'')||'index';
@@ -57,7 +57,7 @@ body.navoff:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:46px}`;
       // during a game the song admin opens on top, so the current song is not lost
       if(here==='tv'&&(id==='songs'||id==='tv'))a.onclick=e=>{
         e.preventDefault();
-        if(id==='songs'&&!over){over=make('iframe','navsongs');over.src='/songs.html';over.title='Songs admin';document.body.append(over)}
+        if(id==='songs'&&!over){over=make('iframe','navsongs');over.src='/songs.html';over.title='Settings';document.body.append(over)}
         if(over)over.style.display=id==='songs'?'':'none';
         mark(id);
       };

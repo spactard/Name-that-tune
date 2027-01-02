@@ -50,3 +50,7 @@ button.chip{font-size:16px;padding:5px 16px 5px 6px}
 .sets button{display:grid;gap:2px;min-width:170px}.sets small{font:500 13px system-ui,sans-serif;opacity:.8}
 .sets button.on{background:var(--yellow)!important;color:var(--ink)!important}
 @media (max-width:600px){.sets button{min-width:0;flex:1}}
+.question img{display:block;max-width:100%;max-height:40vh;margin:14px auto 0;border-radius:10px}
+.tv .pics .question img{max-height:56vh}
+.asking .question:has(img){flex:1 1 0;min-height:260px;display:flex;flex-direction:column;gap:8px}
+.asking .question img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;margin:0}

@@ -39,7 +39,7 @@ async function never(){
   if(!pictures.length)return finish();
   // same turn, new picture and a fresh countdown
   picked=played=null;late=false;end=seconds?Date.now()+seconds*1000:0;
-  note='Picture hidden. You can bring it back under Captions and pictures.';draw();scrollTo(0,0);
+  note='Picture hidden. You can bring it back in Meme Night settings.';draw();scrollTo(0,0);
 }
 const extras=()=>el('div',{className:'row'},button('🚫 Never show this picture again',never),button('✖ End game',finish),sound());
 const sound=()=>button(sfx.muted?'🔇 Sound off':'🔊 Sound on',()=>{sfx.toggle();draw()});

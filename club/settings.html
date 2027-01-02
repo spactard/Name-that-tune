@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icons/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0914"><meta name="apple-mobile-web-app-title" content="Bonspace">
+<title>One in a Hundred: settings</title><link rel="stylesheet" href="/memes/style.css"><link rel="stylesheet" href="/club/club.css">
+<style>input[type=text],textarea,select{font:inherit;color:#fff;border-radius:14px;border:2px solid #5b4d8f;background:#241d42;padding:12px;width:100%}.box{border:2px solid #5b4d8f;border-radius:16px;padding:14px}input{font-size:16px}.set{display:flex;gap:8px;align-items:center;flex-wrap:wrap;text-align:left}.set b{flex:1}.thumb{display:flex;gap:10px;align-items:center;text-align:left}.thumb img{width:64px;height:64px;object-fit:cover;border-radius:8px}.thumb span{flex:1}</style></head>
+<body class="blue"><main class="phone stack" style="max-width:640px">
+<h1>Settings</h1>
+<p>Your own question sets for One in a Hundred.</p>
+<p id="msg" role="status"></p>
+<section class="box stack"><h2>1. Get the template</h2>
+<button class="primary" id="download">⬇ Download blank set (Excel)</button>
+<p class="mute">15 rows, easiest first. Each row needs a Question and an Answer. The rest is optional: other accepted answers (split with ;), options A to D for multiple choice, why it is the answer, and an https:// link to a picture.</p></section>
+<section class="box stack"><h2>2. Upload your set</h2>
+<input type="text" id="name" placeholder="Name of the set, e.g. Christmas" aria-label="Name of the set" maxlength="30">
+<input type="file" id="sheet" accept=".xlsx,.csv" aria-label="Upload question spreadsheet">
+<p class="mute">Using a name you already have replaces that set.</p></section>
+<section class="box stack"><h2>Your sets</h2><div class="stack" id="sets"><p class="mute">Loading…</p></div></section>
+<p class="mute">Your sets appear next to Set 1 to 3 on the TV before a game starts. Saving asks for your edit code.</p>
+</main>
+<script src="/memes/common.js"></script>
+<script src="/club/api.js"></script>
+<script src="/sheet.js"></script>
+<script src="/export.js"></script>
+<script src="/club/settings.js"></script>
+<script src="/nav.js"></script>
+</body></html>

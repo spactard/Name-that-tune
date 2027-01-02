@@ -18,10 +18,40 @@ const correct = (question, value) => question.answers.some(a => tidy(a) === tidy
 const players = all => Object.keys(all).filter(k => k.startsWith('p:')).map(k => ({ id: k.slice(2), ...all[k] })).sort((a, b) => a.at - b.at);
 const status = (m, id) => m.st[id] || { out: 0, passed: false, right: 0 };
 const alive = s => !s.out;
+const questionNow = all => (all.set || games[all.meta.game])[all.meta.n - 1];
+
+// your own question sets: 15 questions each, easiest first
+const LIMIT = 20;
+const flat = list => { const out = {}; for (let i = 0; i < (list || []).length; i += 2) out[list[i]] = JSON.parse(list[i + 1]); return out; };
+const clean = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max + 1);
+function check(rows) {
+  if (!Array.isArray(rows) || rows.length !== PCT.length) return { error: 'A set needs exactly ' + PCT.length + ' questions. This one has ' + (Array.isArray(rows) ? rows.length : 0) + '.' };
+  const questions = [];
+  for (const [i, r] of rows.entries()) {
+    const no = 'Question ' + (i + 1) + ': ';
+    const text = clean(r.text, 400), why = clean(r.why, 300), picture = clean(r.picture, 600);
+    let options = (Array.isArray(r.options) ? r.options : []).map(o => clean(o, 40)).filter(Boolean).slice(0, 4);
+    let answers = [r.answer, ...(Array.isArray(r.others) ? r.others : [])].map(a => clean(a, 40)).filter(Boolean).slice(0, 10);
+    if (!text || !answers.length) return { error: no + 'it needs a question and an answer.' };
+    if (text.length > 400 || why.length > 300) return { error: no + 'the question or explanation is too long.' };
+    if ([...answers, ...options].some(a => a.length > 40)) return { error: no + 'answers and options can be 40 characters at most.' };
+    if (picture && (picture.length > 600 || !/^https:\/\/[^\s"'<>\\]+$/.test(picture))) return { error: no + 'the picture link needs to start with https://' };
+    if (options.length) {
+      if (options.length < 2) return { error: no + 'give at least two options, or none.' };
+      let right = options.find(o => tidy(o) === tidy(answers[0]));
+      // the answer can also be given as the letter of the option
+      if (!right && /^[a-d]$/i.test(answers[0])) right = options['abcd'.indexOf(answers[0].toLowerCase())];
+      if (!right) return { error: no + 'the answer is not one of the options.' };
+      answers = [right];
+    }
+    questions.push({ text, answers, why, options: options.length ? options : null, art: picture ? '<img src="' + picture.replace(/&/g, '&amp;') + '" alt="Picture for this question" referrerpolicy="no-referrer">' : null, picture });
+  }
+  return { questions };
+}
 
 // how each player did on the question in play, including any overruling by the host
 function results(all) {
-  const m = all.meta, question = games[m.game][m.n - 1];
+  const m = all.meta, question = questionNow(all);
   return players(all).map(p => {
     const value = all['a:' + m.run + ':' + m.n + ':' + p.id], s = status(m, p.id);
     const passed = value === '#pass';
@@ -63,7 +93,7 @@ function view(all, me) {
   const m = all.meta, list = players(all);
   const order = m.phase === 'end' ? places(m, list) : {};
   const out = {
-    phase: m.phase, n: m.n, total: PCT.length, pct: PCT[m.n - 1], game: m.game + 1,
+    phase: m.phase, n: m.n, total: PCT.length, pct: PCT[m.n - 1],
     deadline: m.phase === 'ask' ? m.deadline : 0, now: Date.now(),
     players: list.map(p => {
       const s = status(m, p.id);
@@ -75,7 +105,7 @@ function view(all, me) {
     })
   };
   if (m.phase === 'ask' || m.phase === 'reveal') {
-    const q = games[m.game][m.n - 1];
+    const q = questionNow(all);
     out.question = { text: q.text, show: q.show || null, art: q.art || null, options: q.options || null };
     if (m.phase === 'reveal') { out.answer = q.answers[0]; out.why = q.why; out.results = results(all); }
   }
@@ -90,6 +120,30 @@ function view(all, me) {
 }
 
 const actions = {
+  async sets() {
+    const [names] = await redis([['HGETALL', 'ntt:clubsetnames']]);
+    return { sets: Object.entries(flat(names)).map(([id, name]) => ({ id, name })) };
+  },
+  async getSet({ set }) {
+    const [saved, name] = await redis([['HGET', 'ntt:clubsets', String(set)], ['HGET', 'ntt:clubsetnames', String(set)]]);
+    return saved ? { name: JSON.parse(name), questions: JSON.parse(saved) } : { error: 'That set has been deleted.' };
+  },
+  async saveSet({ name, rows }) {
+    name = clean(name, 30).slice(0, 30);
+    if (!name) return { error: 'Give the set a name.' };
+    const { questions, error } = check(rows);
+    if (error) return { error };
+    const [names] = await redis([['HGETALL', 'ntt:clubsetnames']]);
+    const existing = Object.entries(flat(names)).find(([, n]) => n.toLowerCase() === name.toLowerCase());
+    if (!existing && Object.keys(flat(names)).length >= LIMIT) return { error: 'You have ' + LIMIT + ' sets already. Delete one first.' };
+    const id = existing ? existing[0] : 'u' + random(8);
+    await redis([['HSET', 'ntt:clubsets', id, JSON.stringify(questions)], ['HSET', 'ntt:clubsetnames', id, JSON.stringify(name)]]);
+    return { ok: true, replaced: !!existing };
+  },
+  async deleteSet({ set }) {
+    await redis([['HDEL', 'ntt:clubsets', String(set)], ['HDEL', 'ntt:clubsetnames', String(set)]]);
+    return { ok: true };
+  },
   async create() {
     const code = random(4).toUpperCase(), key = random(16);
     const meta = { key, phase: 'lobby', game: 0, n: 0, run: 0, st: {}, fix: {} };
@@ -109,15 +163,28 @@ const actions = {
   async state({ id, secret }, all) {
     const p = id && all['p:' + id];
     if (id && (!p || p.secret !== secret)) return { error: 'gone' };
-    return view(all, p ? id : null);
+    const out = view(all, p ? id : null);
+    if (out.phase === 'lobby') {
+      const [names] = await redis([['HGETALL', 'ntt:clubsetnames']]);
+      out.sets = Object.entries(flat(names)).map(([id, name]) => ({ id, name }));
+    }
+    return out;
   },
   async start({ code, key, game }, all) {
     const m = all.meta;
     if (key !== m.key) return { error: 'Not the host.' };
     if (!players(all).length) return { error: 'Nobody has joined yet.' };
-    Object.assign(m, { game: games[game] ? +game : 0, n: 1, run: m.run + 1, st: {} });
+    const own = String(game).startsWith('u');
+    let set = null;
+    if (own) {
+      const [saved] = await redis([['HGET', 'ntt:clubsets', String(game)]]);
+      if (!saved) return { error: 'That set has been deleted.' };
+      set = JSON.parse(saved);
+    }
+    Object.assign(m, { game: own ? String(game) : games[game] ? +game : 0, n: 1, run: m.run + 1, st: {} });
     ask(m);
-    await redis([put(code, 'meta', m)]);
+    // the room keeps its own copy, so changing a set cannot upset a game in progress
+    await redis([set ? put(code, 'set', set) : ['HDEL', 'ntt:c:' + code, 'set'], put(code, 'meta', m)]);
     return { ok: true };
   },
   // only the TV moves the game on
@@ -177,8 +244,12 @@ module.exports = async (req, res) => {
     const body = req.body || {}, action = Object.hasOwn(actions, body.action) && actions[body.action];
     if (!action) return res.status(400).json({ error: 'Unknown action.' });
     body.code = String(body.code || '').toUpperCase().slice(0, 4);
+    // changing or reading your own sets needs the same edit code as the song database
+    if (['getSet', 'saveSet', 'deleteSet'].includes(body.action)) {
+      if (!process.env.EDIT_CODE || req.headers['x-edit-code'] !== encodeURIComponent(process.env.EDIT_CODE)) return res.status(200).json({ error: 'wrong-code' });
+    }
     let all = null;
-    if (body.action !== 'create') {
+    if (!['create', 'sets', 'getSet', 'saveSet', 'deleteSet'].includes(body.action)) {
       const [flat] = await redis([['HGETALL', 'ntt:c:' + body.code]]);
       all = {};
       for (let i = 0; i < (flat || []).length; i += 2) all[flat[i]] = JSON.parse(flat[i + 1]);
