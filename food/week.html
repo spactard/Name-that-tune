@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icons/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0914"><meta name="apple-mobile-web-app-title" content="Bonspace">
+<title>This week’s dinners</title><link rel="stylesheet" href="/food/food.css"></head>
+<body data-page="week"><div class="cloth"></div><main>
+<h1>This week</h1><p class="sub">Tap 🔄 to swap one</p>
+<div class="box"><select id="days" aria-label="How many dinners"><option value="5">5 dinners</option><option value="7">7 dinners</option></select><div id="filters" style="display:grid;gap:10px"></div></div>
+<button class="btn" id="plan">Plan my week</button>
+<p id="msg" class="sub" role="status"></p>
+<div id="results" style="display:grid;gap:14px;grid-template-columns:minmax(0,1fr)"></div>
+<button class="btn alt" id="shop" hidden>Shopping list</button>
+<footer>Recipes from <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a> and the sites it links to.</footer>
+</main>
+<dialog id="recipe" aria-label="Recipe"></dialog>
+<script src="/food/food.js"></script>
+<script src="/nav.js"></script>
+<script src="/awake.js"></script>
+</body></html>

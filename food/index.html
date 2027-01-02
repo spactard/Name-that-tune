@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icons/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0914"><meta name="apple-mobile-web-app-title" content="Bonspace">
+<title>What's for tea?</title><link rel="stylesheet" href="/food/food.css"></head>
+<body data-page="search"><div class="cloth"></div><main>
+<span class="f" style="left:12px;top:8px" aria-hidden="true">🍅</span><span class="f" style="right:14px;top:22px" aria-hidden="true">🧄</span>
+<h1>What’s for tea?</h1><p class="sub">Tell us what’s in, we’ll do the thinking</p>
+<div class="box"><span class="lab">In the fridge</span><div class="chips" id="in"></div>
+<form id="addForm" style="display:flex;gap:8px"><input type="text" id="add" placeholder="Add an ingredient…" aria-label="Add an ingredient" enterkeyhint="enter" maxlength="60"><button class="chip">Add</button></form>
+<div id="filters" style="display:grid;gap:10px"></div></div>
+<button class="btn" id="find">Find recipes</button>
+<p id="msg" class="sub" role="status"></p>
+<div id="results" style="display:grid;gap:14px;grid-template-columns:minmax(0,1fr)"></div>
+<footer>Recipes from <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a> and the sites it links to.</footer>
+</main>
+<dialog id="recipe" aria-label="Recipe"></dialog>
+<script src="/food/food.js"></script>
+<script src="/nav.js"></script>
+<script src="/awake.js"></script>
+</body></html>

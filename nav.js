@@ -5,11 +5,12 @@
   const GAMES=[
     {label:'Tunes',colour:'#ff7ab6',name:'Name That Tune',pages:[['tune','Play'],['tv','Game board (with host)'],['songs','Settings'],['board','Board only'],['host','Host only'],['lyrics','Lyrics test']]},
     {label:'Memes',colour:'#ffd66b',name:'Meme Night',pages:[['memes/index','Play'],['memes/practice','Solo test'],['memes/cards','Settings']]},
-    {label:'Quiz',colour:'#7fc8ff',name:'One in a Hundred',pages:[['club/index','Play'],['club/settings','Settings']]}
+    {label:'Quiz',colour:'#7fc8ff',name:'One in a Hundred',pages:[['club/index','Play'],['club/settings','Settings']]},
+    {label:'Food',colour:'#ff7a4d',name:'What’s for tea?',pages:[['food/index','Find recipes'],['food/week','This week'],['food/favourites','Favourites']]}
   ];
   const url=id=>'/'+(id.endsWith('/index')?id.slice(0,-5):id+'.html');
   let here=location.pathname.replace(/^\/|\.html$/g,'')||'index';
-  if(here==='memes'||here==='club')here+='/';
+  if(here==='memes'||here==='club'||here==='food')here+='/';
   if(here.endsWith('/'))here+='index';
   const section=GAMES.find(g=>g.pages.some(p=>p[0]===here));
   const style=document.createElement('style');
@@ -21,7 +22,8 @@
 #navbar .game{border-top:3px solid transparent;border-bottom:3px solid transparent}
 #navbar .game.on,#navbar .game[aria-expanded=true]{color:#fff;border-bottom-color:var(--c)}
 #navbar #navhide{color:#8f88b5;font-size:17px;padding:0 6px}
-@media (max-width:360px){#navbar{gap:11px;padding:0 4px 0 10px}#navbar a,#navbar button{font-size:13px}#navbar #navhome{font-size:16px}}
+@media (max-width:370px){#navbar{gap:7px!important;padding-left:6px!important}#navbar #navhome{font-size:14px!important}}
+@media (max-width:430px){#navbar{gap:11px;padding:0 4px 0 10px}#navbar a,#navbar button{font-size:13px}#navbar #navhome{font-size:16px}}
 .navmenu{position:fixed;top:49px;z-index:21;display:grid;min-width:240px;max-height:calc(100vh - 60px);overflow:auto;padding:6px 0;background:#17132b;border:1px solid #ffffff1f;border-top:3px solid var(--c);border-radius:0 0 14px 14px;box-shadow:0 18px 40px #000b;text-align:left}
 .navmenu a{color:#f6f3ff;text-decoration:none;font:600 15px NavText,system-ui,sans-serif;padding:11px 18px;white-space:nowrap;background:none;border:0;border-radius:0;box-shadow:none;transform:none;text-shadow:none}
 .navmenu a.on{color:var(--c)}
