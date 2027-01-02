@@ -8,11 +8,9 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#33275e,#15112a 55%,#0b0914) #0b0914;color:#f6f3ff;font:16px/1.45 'DM Sans',system-ui,sans-serif}
 main{max-width:1040px;margin:0 auto;padding:22px 20px 48px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font:400 30px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px}
-.join{border:1.5px solid #a48bff;border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
+.join{display:inline-block;margin:0 0 24px;border:1.5px solid #a48bff;border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
 .join:hover{background:#a48bff;color:#15112a}
-h1{font:400 clamp(54px,17vw,112px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:36px 0 28px}
+h1{font:400 clamp(54px,17vw,112px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:18px 0 22px}
 h1 em{display:block;font-style:normal;color:#ff7ab6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:20px 22px;border-radius:20px;color:#15112a;text-decoration:none;box-shadow:0 6px 0 #0007;transition:transform .15s}
@@ -24,8 +22,8 @@ h2{font:400 34px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:64p
 .card p{margin:0;font-size:15px;max-width:300px}
 </style></head>
 <body><main>
-<header><span class="logo">Bonspace</span><a class="join" href="/join.html">Join a game</a></header>
 <h1>Game night <em>starts here</em></h1>
+<a class="join" href="/join.html">Join a game</a>
 <div class="grid">
   <a class="card" href="/tune.html" style="background:#ff7ab6"><small>Music board game</small><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 23v10M15 17v22M22 10v36M29 19v18M36 6v44M43 14v28M50 22v12"/></svg><h2>Name That Tune</h2><p>Fifteen seconds of a song. Name the artist and title.</p></a>
   <a class="card" href="/memes/" style="background:#ffd66b"><small>Adults only</small><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="9" width="42" height="30" rx="4"/><path d="M18 39v9l10-9M16 20h24M16 28h15"/></svg><h2>Meme Night</h2><p>Your funniest caption, played from your phone.</p></a>

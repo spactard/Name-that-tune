@@ -3,9 +3,9 @@
   if(window!==window.top)return; // not inside the panels of the one-screen page
   // each game lists its own pages; add new games or projects here
   const GAMES=[
-    {label:'🎵 Tunes',name:'Name That Tune',pages:[['tune','▶ Play'],['tv','🎮 Game board (with host)'],['songs','🎵 Songs'],['board','📺 Board only'],['host','🎤 Host only'],['lyrics','✏️ Lyrics test']]},
-    {label:'😂 Memes',name:'Meme Night',pages:[['memes/index','▶ Start'],['memes/practice','🧪 Solo test'],['memes/cards','🗂️ Captions and pictures']]},
-    {label:'🧠 1 in 100',name:'One in a Hundred',pages:[['club/index','▶ Start']]}
+    {label:'Tunes',colour:'#ff7ab6',name:'Name That Tune',pages:[['tune','Play'],['tv','Game board (with host)'],['songs','Songs'],['board','Board only'],['host','Host only'],['lyrics','Lyrics test']]},
+    {label:'Memes',colour:'#ffd66b',name:'Meme Night',pages:[['memes/index','Start'],['memes/practice','Solo test'],['memes/cards','Captions and pictures']]},
+    {label:'Quiz',colour:'#7fc8ff',name:'One in a Hundred',pages:[['club/index','Start']]}
   ];
   const url=id=>'/'+(id.endsWith('/index')?id.slice(0,-5):id+'.html');
   let here=location.pathname.replace(/^\/|\.html$/g,'')||'index';
@@ -13,26 +13,30 @@
   if(here.endsWith('/'))here+='index';
   const section=GAMES.find(g=>g.pages.some(p=>p[0]===here));
   const style=document.createElement('style');
-  style.textContent=`#navbar{position:fixed;top:0;left:0;right:0;height:42px;z-index:20;display:flex;align-items:center;gap:4px;padding:0 8px;background:#0b0914;border-bottom:2px solid #a48bff;font:700 14px system-ui,sans-serif;text-shadow:none}
-#navbar a,#navbar button,#navtab{flex:none;width:auto;color:#f6f3ff;text-decoration:none;font:700 14px system-ui,sans-serif;letter-spacing:0;background:none;border:0;box-shadow:none;transform:none;border-radius:99px;padding:5px 10px;cursor:pointer;white-space:nowrap}
-#navbar a.on,#navmenu a.on{background:#a48bff;color:#14121d}
-#navbar .game{border:1px solid #4a4470;padding:5px 9px}#navbar .game.on{background:#a48bff;border-color:#a48bff;color:#14121d}
-#navbar #navhide{margin-left:auto;border:1px solid #4a4470}
-@media (max-width:360px){#navbar{gap:2px;padding:0 3px}#navbar a,#navbar button{font-size:11.5px;padding:4px 5px}#navbar .game{padding:4px 5px}}
-.navmenu{position:fixed;top:44px;z-index:21;display:grid;gap:4px;padding:8px;min-width:200px;background:#0b0914;border:2px solid #a48bff;border-radius:14px;box-shadow:0 10px 30px #000a;font:700 14px system-ui,sans-serif;text-align:left}
-.navmenu b{color:#b9b0da;font-size:12px;padding:2px 10px;text-shadow:none}
-.navmenu a{color:#f6f3ff;text-decoration:none;font:700 15px system-ui,sans-serif;padding:9px 10px;border-radius:99px;white-space:nowrap;background:none;border:0;box-shadow:none;transform:none;text-shadow:none}
-.navmenu a.on{background:#a48bff;color:#14121d}
-#navtab{position:fixed;top:4px;left:4px;z-index:20;background:#0b0914cc;border:1px solid #4a4470;font-size:16px}
+  style.textContent=`@font-face{font-family:'NavTitle';src:url(/fonts/anton.ttf);font-display:swap}
+@font-face{font-family:'NavText';src:url(/fonts/dmsans.ttf);font-weight:100 900;font-display:swap}
+#navbar{position:fixed;top:0;left:0;right:0;height:48px;z-index:20;display:flex;align-items:stretch;gap:18px;padding:0 10px 0 16px;background:#0e0b1bf2;border-bottom:1px solid #ffffff1a;text-shadow:none}
+#navbar a,#navbar button,#navtab{flex:none;display:flex;align-items:center;width:auto;margin:0;color:#bdb6da;text-decoration:none;font:700 14px NavText,system-ui,sans-serif;letter-spacing:0;text-transform:none;background:none;border:0;border-radius:0;box-shadow:none;transform:none;padding:0;cursor:pointer;white-space:nowrap}
+#navbar #navhome{margin-right:auto;color:#f6f3ff;font:400 19px NavTitle,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#navbar .game{border-top:3px solid transparent;border-bottom:3px solid transparent}
+#navbar .game.on,#navbar .game[aria-expanded=true]{color:#fff;border-bottom-color:var(--c)}
+#navbar #navhide{color:#8f88b5;font-size:17px;padding:0 6px}
+@media (max-width:360px){#navbar{gap:11px;padding:0 4px 0 10px}#navbar a,#navbar button{font-size:13px}#navbar #navhome{font-size:16px}}
+.navmenu{position:fixed;top:49px;z-index:21;display:grid;min-width:240px;max-height:calc(100vh - 60px);overflow:auto;padding:6px 0;background:#17132b;border:1px solid #ffffff1f;border-top:3px solid var(--c);border-radius:0 0 14px 14px;box-shadow:0 18px 40px #000b;text-align:left}
+.navmenu a{color:#f6f3ff;text-decoration:none;font:600 15px NavText,system-ui,sans-serif;padding:11px 18px;white-space:nowrap;background:none;border:0;border-radius:0;box-shadow:none;transform:none;text-shadow:none}
+.navmenu a.on{color:var(--c)}
+.navmenu a:hover{background:#ffffff12}
+#navtab{position:fixed;top:6px;left:6px;z-index:20;background:#0e0b1be6;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;color:#f6f3ff;font-size:16px}
 #navsongs{position:fixed;left:0;right:0;bottom:0;top:var(--nav,0px);width:100%;height:calc(100% - var(--nav,0px));border:0;background:#15131c;z-index:19}
 [hidden]#navbar,[hidden]#navtab,[hidden].navmenu{display:none}
-body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:54px}`;
+body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:60px}`;
   document.head.append(style);
   const make=(tag,id,text)=>{const e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;return e};
   const bar=make('nav','navbar'),tab=make('button','navtab','☰'),menus=[];
   tab.setAttribute('aria-label','Show menu');
   const link=(id,label,on)=>{const a=make('a','',label);a.href=url(id);a.dataset.page=id;if(on)a.className='on';return a};
-  bar.append(link('index','🏠',here==='index'));
+  bar.append(link('index','Bonspace',here==='index'));
+  bar.firstChild.id='navhome';
   bar.firstChild.setAttribute('aria-label','Bonspace home');
   const closeAll=()=>menus.forEach(([button,menu])=>{menu.hidden=true;button.setAttribute('aria-expanded','false')});
   addEventListener('click',closeAll);
@@ -42,10 +46,11 @@ body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:54px}`;
   for(const game of GAMES){
     const on=game===section;
     // a game with only one page needs no drop-down
-    if(game.pages.length===1){const a=link(game.pages[0][0],game.label,on);a.classList.add('game');bar.append(a);continue}
+    if(game.pages.length===1){const a=link(game.pages[0][0],game.label,on);a.classList.add('game');a.style.setProperty('--c',game.colour);bar.append(a);continue}
     const button=make('button','',game.label+' ▾'),menu=make('div');
     button.className='game'+(on?' on':'');button.setAttribute('aria-expanded','false');
-    menu.className='navmenu';menu.hidden=true;menu.append(make('b','',game.name));
+    menu.className='navmenu';menu.hidden=true;menu.setAttribute('aria-label',game.name);
+    button.style.setProperty('--c',game.colour);menu.style.setProperty('--c',game.colour);
     for(const [id,label] of game.pages){
       const a=link(id,label,id===here);menu.append(a);
       // during a game the song admin opens on top, so the current song is not lost
@@ -66,7 +71,7 @@ body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:54px}`;
   const hide=make('button','navhide','✕');hide.setAttribute('aria-label','Hide menu');bar.append(hide);
   const show=on=>{
     bar.hidden=!on;tab.hidden=on;closeAll();document.body.classList.toggle('hasnav',on);
-    document.documentElement.style.setProperty('--nav',on?'42px':'0px');
+    document.documentElement.style.setProperty('--nav',on?'48px':'0px');
     try{localStorage.setItem('nav',on?'':'hidden')}catch(e){}
   };
   hide.onclick=()=>show(false);tab.onclick=e=>{e.stopPropagation();show(true)};
