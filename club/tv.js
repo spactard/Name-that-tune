@@ -67,18 +67,20 @@ function screen(){
   const skip=()=>el('div',{className:'row'},button(waiting?'⏭ Skip the wait ('+waiting+' not answered)':'⏭ Show the answer',advance,!waiting));
   const ticks=el('div',{className:'row'},P.map(p=>{const c=chip(P,p,(p.done?'✓ ':'')+p.name,p.done);if(p.out)c.classList.add('out');return c}));
   const q=state.question;
-  if(state.phase==='ask')return[head,el('h2',{className:'pct'},'The '+state.pct+'% question'),questionBox(q),
-    q.options?el('div',{className:'opts'},q.options.map(o=>el('div',{className:'card'},o))):null,timer(),ticks,skip(),corner()];
+  // picture questions sit beside the answers so it all fits on the TV
+  const lay=(top,rest)=>q.art?[head,el('div',{className:'pics'},questionBox(q),el('div',{},...[top,...rest].filter(Boolean)))]:[head,top,questionBox(q),...rest];
+  if(state.phase==='ask')return lay(el('h2',{className:'pct'},'The '+state.pct+'% question'),[
+    q.options?el('div',{className:'opts'},q.options.map(o=>el('div',{className:'card'},o))):null,timer(),ticks,skip(),corner()]);
   if(state.phase==='reveal'){
     const right=state.results.filter(r=>r.ok).length;
-    return[head,questionBox(q),el('div',{},el('div',{className:'answer'},state.answer)),el('p',{},state.why),
+    return lay(null,[el('div',{},el('div',{className:'answer'},state.answer)),el('p',{},state.why),
       el('h2',{},right+' of '+P.length+' got it'),
       el('div',{className:'row'},state.results.map(r=>{
         const p=P.find(p=>p.id===r.id),c=chip(P,p,p.name+': '+(r.passed?'passed':(r.ok?'✓ ':'✗ ')+(r.value??'no answer')));
         const b=el('button',{className:c.className+(r.passed?'':r.ok?' done':' wrong'),title:'Tap to overrule',onclick:()=>act('overrule',{id:r.id})},...c.childNodes);
         if(!r.alive)b.classList.add('out');return b})),
       el('p',{className:'mute'},'Close enough? Tap a name to change the ruling.'),
-      el('div',{className:'row'},button(state.n===state.total?'Final results':'Next question',advance,true)),corner()];
+      el('div',{className:'row'},button(state.n===state.total?'Final results':'Next question',advance,true)),corner()]);
   }
   const winners=P.filter(p=>p.winner);
   return[el('h1',{},winners.length?'🏆 '+winners.map(p=>p.name).join(' & ')+'!':'Nobody beat the 1%'),

@@ -3,7 +3,7 @@
 :root{--ink:#17102e;--yellow:#ffd23f;--pink:#ff3d8b;--cyan:#27d3ea;--green:#8be04e;--purple:#5b2bd9}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Fredoka',system-ui,-apple-system,sans-serif;font-weight:500;color:#fff;min-height:100vh;overflow-x:hidden;
-  background:radial-gradient(#ffffff1f 2px,transparent 2.5px) 0 0/28px 28px,linear-gradient(160deg,#6d35f0,#3b1a9e 55%,#26106b) fixed}
+  background:radial-gradient(#ffffff1f 2px,transparent 2.5px) 0 0/28px 28px,linear-gradient(160deg,#6d35f0,#3b1a9e 55%,#26106b) fixed #3b1a9e}
 body::before{content:'';position:fixed;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;z-index:-1;pointer-events:none;
   background:repeating-conic-gradient(#ffffff0d 0 10deg,transparent 10deg 20deg);animation:spin 120s linear infinite}
 h1,h2,p{margin:0}
