@@ -6,7 +6,16 @@ async function create(){
   if(r.error)note=r.error;else{note='';room=r;store('clubHost',r)}
   await poll();draw();
 }
-function leave(){room=null;state=null;note='';store('clubHost',null);draw()}
+function leave(){room=null;state=null;note='';managing=false;store('clubHost',null);draw()}
+let managing=false;
+async function fresh(){
+  if(state&&state.phase!=='lobby'&&state.phase!=='end'&&!confirm('Scrap this game and start a new room with a new code? Everyone will need to join again.'))return;
+  leave();await create();
+}
+const newRoom=()=>button('🔄 New room and code',fresh);
+// for testing, or someone who has gone home: tap a name to remove them
+const manage=()=>button(managing?'Done removing':'👥 Remove players',()=>{managing=!managing;shown='';draw()});
+const removeList=()=>managing?el('div',{className:'row'},state.players.length?state.players.map(p=>button('✖ '+p.name,()=>act('kick',{pid:p.id}))):el('p',{},'Nobody to remove.')):null;
 async function act(action,more={}){
   if(busy)return;busy=true;
   const r=await api({action,code:room.code,key:room.key,...more});
@@ -21,12 +30,12 @@ async function poll(){
   if(s.error){leave();note=s.error;return draw()}
   ends=s.deadline?s.deadline-s.now+Date.now():0;delete s.now;
   if(state){
-    if(s.phase!==state.phase||s.n!==state.n){const n={ask:'round',offer:'cards',reveal:'reveal',end:'win'}[s.phase];if(n)sfx.play(n)}
+    if(s.phase!==state.phase||s.n!==state.n){const n={ask:'round',reveal:'reveal',end:'win'}[s.phase];if(n)sfx.play(n)}
     else if(s.players.length>state.players.length)sfx.play('join');
     else if(s.players.filter(p=>p.done).length>state.players.filter(p=>p.done).length)sfx.play('pop');
   }
   state=s;draw();
-  if(state.phase!=='ask'&&state.phase!=='offer')return;
+  if(state.phase!=='ask')return;
   const late=Date.now()>=ends+800;
   if(late&&buzzed!==state.deadline){buzzed=state.deadline;sfx.play('buzzer')}
   if(late||state.players.length&&state.players.every(p=>p.done))await advance();
@@ -40,25 +49,26 @@ function qr(text){
   return svg;
 }
 const timer=()=>ends?el('div',{className:'row'},clock(ends,n=>{if(n>0&&n<=5)sfx.play('tick');if(!n)setTimeout(poll,900)})):null;
-const corner=()=>el('div',{className:'corner'},sound(),button('✖ End game',()=>{if(confirm('End this game and go back to the start?')){store('clubHost',null);location.reload()}}));
+const corner=()=>el('div',{className:'stack'},removeList(),el('div',{className:'row'},manage(),newRoom(),sound()));
 
 function screen(){
   if(!room||!state)return[el('h1',{},'One in a Hundred'),el('p',{},'Put this screen on the TV, then everyone joins on their phone.'),el('div',{className:'row'},button('Create a room',create,true))];
-  const P=state.players,standing=P.filter(p=>!p.out&&!p.cashed);
+  const P=state.players,standing=P.filter(p=>!p.out);
   if(state.phase==='lobby'){
     const pick=el('select',{ariaLabel:'Which set of questions'},[0,1,2].map(i=>el('option',{value:i},'Question set '+(i+1))));
     pick.value=game;pick.onchange=()=>{game=+pick.value;store('clubGame',game)};
     return[el('h1',{},'One in a Hundred'),
       el('div',{className:'lobby'},qr(location.origin+'/club/play.html?c='+room.code),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host.replace(/^www\./,'')+'/join'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
       el('div',{className:'row'},P.length?P.map(p=>chip(P,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),
-      el('div',{className:'row'},pick,P.length?button('Start game',()=>act('start',{game}),true):null,sound(),button('Close this room',leave))];
+      el('div',{className:'row'},pick,P.length?button('Start game',()=>act('start',{game}),true):null),corner()];
   }
-  const head=el('div',{className:'row'},tag('Question '+state.n+' of '+state.total),tag('Pot '+money(state.pot)),tag(standing.length+' still in'));
-  const ticks=el('div',{className:'row'},P.map(p=>{const c=chip(P,p,(p.done?'✓ ':'')+p.name,p.done);if(p.out||p.cashed)c.classList.add('out');return c}));
-  if(state.phase==='offer')return[head,el('h2',{},'Take £1,000 and run?'),el('p',{},'Anyone still holding their pass can leave now with the money.'),timer(),ticks,corner()];
+  const head=el('div',{className:'row'},tag('Question '+state.n+' of '+state.total),tag(standing.length+' still in'));
+  const waiting=P.filter(p=>!p.done).length;
+  const skip=()=>el('div',{className:'row'},button(waiting?'⏭ Skip the wait ('+waiting+' not answered)':'⏭ Show the answer',advance,!waiting));
+  const ticks=el('div',{className:'row'},P.map(p=>{const c=chip(P,p,(p.done?'✓ ':'')+p.name,p.done);if(p.out)c.classList.add('out');return c}));
   const q=state.question;
   if(state.phase==='ask')return[head,el('h2',{className:'pct'},'The '+state.pct+'% question'),questionBox(q),
-    q.options?el('div',{className:'opts'},q.options.map(o=>el('div',{className:'card'},o))):null,timer(),ticks,corner()];
+    q.options?el('div',{className:'opts'},q.options.map(o=>el('div',{className:'card'},o))):null,timer(),ticks,skip(),corner()];
   if(state.phase==='reveal'){
     const right=state.results.filter(r=>r.ok).length;
     return[head,questionBox(q),el('div',{},el('div',{className:'answer'},state.answer)),el('p',{},state.why),
@@ -72,12 +82,11 @@ function screen(){
   }
   const winners=P.filter(p=>p.winner);
   return[el('h1',{},winners.length?'🏆 '+winners.map(p=>p.name).join(' & ')+'!':'Nobody beat the 1%'),
-    el('p',{},'Pot: '+money(state.pot)),
-    el('div',{className:'stack'},[...P].sort((a,b)=>b.prize-a.prize||b.right-a.right).map(p=>el('div',{},chip(P,p,p.name+' · '+money(p.prize)+' · '+p.right+' of '+state.total+' right'+(p.out?' · out at Q'+p.out:p.cashed?' · took the money':''))))),
-    el('div',{className:'row'},button('Play again',advance,true),sound(),button('Close this room',leave))];
+    leaderboard(P,state.total),
+    el('div',{className:'row'},button('Play again',advance,true)),corner()];
 }
 function draw(){
-  const now=JSON.stringify([state,note,!!room]);
+  const now=JSON.stringify([state,note,!!room,managing]);
   if(now===shown)return;shown=now;
   entering(state?state.phase+state.n:'',!!state&&state.phase==='end');
   $('app').replaceChildren(...screen().filter(Boolean),el('p',{className:'mute'},note));

@@ -15,11 +15,12 @@ async function act(action,more){
 }
 const send=value=>act('answer',{value,n:state.n});
 function leave(){me=null;state=null;store('clubPlayer',null);draw()}
+async function quit(){await api({action:'leave',code:me.code,id:me.id,secret:me.secret});leave()}
 async function poll(){
   if(!me)return;
   const s=await api({action:'state',code:me.code,id:me.id,secret:me.secret});
   if(s.offline)return;
-  if(s.error){note=s.error==='gone'?'Please join again.':s.error;return leave()}
+  if(s.error){note=s.error==='gone'?'You were removed. Join again to carry on.':s.error;return leave()}
   ends=s.deadline?s.deadline-s.now+Date.now():0;delete s.now;
   if(state&&(s.phase!==state.phase||s.n!==state.n)){note='';typed.answer='';if(s.phase==='ask')navigator.vibrate?.(120)}
   state=s;draw();
@@ -31,10 +32,9 @@ function screen(){
     return[el('h1',{},'One in a Hundred'),el('form',{className:'stack',onsubmit:join},field('code','Room code',4),field('name','Your name',14),el('button',{className:'primary'},'Join'))];
   }
   const mine=state.me,self=state.players.find(p=>p.id===mine.id);
-  const top=el('div',{className:'row'},chip(state.players,self,self.name),tag(self.cashed?'Took £1,000':self.out?'Out: playing for pride':self.passed?'Pass used':'£1,000 at stake'));
-  if(state.phase==='lobby')return[top,el('h2',{},'You’re in!'),el('p',{},'Waiting for the game to start.'),button('Leave',leave)];
-  if(state.phase==='end')return[top,el('h2',{},self.winner?'🏆 You beat the 1%!':'Game over'),el('p',{},'You win '+money(self.prize)+' and got '+self.right+' of '+state.total+' right.')];
-  if(state.phase==='offer')return[top,timer(),...mine.offered?[el('h2',{},'Take £1,000 and run?'),button('Take the money',()=>act('cash',{take:true})),button('Play on',()=>act('cash',{take:false}),true)]:[el('h2',{},'Waiting…')]];
+  const top=el('div',{className:'row'},chip(state.players,self,self.name),tag(self.out?'Out: playing for pride':self.passed?'Pass used':'Pass unused'));
+  if(state.phase==='lobby')return[top,el('h2',{},'You’re in!'),el('p',{},'Waiting for the game to start.'),button('Leave',quit)];
+  if(state.phase==='end')return[top,el('h2',{},self.winner?'🏆 You beat the 1%!':'Game over'),el('p',{},'You got '+self.right+' of '+state.total+' right.'),leaderboard(state.players,state.total,mine.id)];
   const q=state.question;
   if(state.phase==='reveal'){
     const r=state.results.find(r=>r.id===mine.id);
@@ -46,7 +46,7 @@ function screen(){
   if(q.options)form=el('div',{className:'stack'},q.options.map(o=>el('button',{className:'card',onclick:()=>send(o)},o)));
   else form=el('form',{className:'stack',onsubmit:e=>{e.preventDefault();send(typed.answer)}},
     el('input',{id:'answer',value:typed.answer,placeholder:'Your answer',maxLength:40,autocomplete:'off',ariaLabel:'Your answer',oninput:e=>{typed.answer=e.target.value}}),el('button',{className:'primary'},'Lock it in'));
-  return[top,timer(),head,questionBox(q),form,mine.canPass?el('button',{className:'danger',onclick:()=>send('#pass')},'Use my pass (costs £1,000)'):null];
+  return[top,timer(),head,questionBox(q),form,mine.canPass?el('button',{className:'danger',onclick:()=>send('#pass')},'Use my pass'):null];
 }
 function draw(){
   // while answering, only redraw when something that matters to this phone changes, so typing is not interrupted
