@@ -112,6 +112,26 @@ When you've told the same story to the same person twice
 When the alarm goes off and it's a bank holiday
 Me hiding the good snacks from my own family
 When the password must not be any of your previous ninety
+A lukewarm sausage roll
+An aggressively damp flannel
+One sock and a sense of dread
+A seagull with a grudge
+Twelve pints and a strong opinion
+A very small man with a very big van
+Passive-aggressive Post-it notes
+Crying in the Lidl middle aisle
+A hangover with its own heartbeat
+Karaoke nobody consented to
+A meal deal eaten in the car in silence
+Dancing like your hips are rented
+A soggy bottom
+Your mum's friend from Slimming World
+Bin day anxiety
+A bag for life full of bags for life
+The group chat's worst opinion
+Pretending to be asleep on the train
+A midlife crisis on a paddleboard
+Unearned confidence and a fake tan
 `);
 
 exports.filthy = lines(`
@@ -223,4 +243,123 @@ When the sofa has seen things and the guests sit on it
 "Can we turn the big light off?" for everyone's sake
 When the laughing gets going and the mood never comes back
 Bending over and hearing both your trousers and your dignity go
+A suspiciously sticky TV remote
+My browser history, read aloud at my funeral
+A fart with ambitions
+Aggressive eye contact during a banana
+A dildo in the dishwasher, top shelf
+Crying during sex, but in a fun way
+A thong that has given up
+Nan's surprisingly detailed sex advice
+A soggy biscuit of regret
+An erection at the worst possible time
+Sweaty balls on a leather sofa
+A wank and a little sleep
+The walk of shame in a banana costume
+A nipple that has its own postcode
+Shagging in a Travelodge like royalty
+An unsolicited dick pic with very poor lighting
+A vibrator with low battery
+The world's most disappointing orgasm
+Pubes in the soap
+A bush you could lose a Labrador in
+Dry humping with real commitment
+A hand job from someone wearing oven gloves
+Accidentally moaning at the physio
+A cheeky finger where nobody asked
+Dogging, but only for the fresh air
+A lube spill the size of Wales
+Three pumps and an apology
+A fanny fart that echoed
+The smell of a festival toilet on day three
+Skid marks of historic importance
+Arse sweat
+A kebab-flavoured snog
+Projectile vomiting Jägerbombs
+Shitting yourself with quiet dignity
+A wet fart in white jeans
+The morning-after poo that won't flush
+Tactical chunder
+Piss in a pint glass at a campsite
+Explosive diarrhoea on a first date
+A turd with no known owner
+Morning breath and unearned confidence
+Itchy bollocks in a job interview
+Thrush at the all-inclusive
+A rash that needs its own passport
+Toe sucking with no warning
+A foot fetish and a verruca
+Role-playing as a sexy traffic warden
+A sex swing from the Argos catalogue
+Furry handcuffs and a lost key
+Whips, chains and a Tesco Clubcard
+A safe word that is just "Greggs"
+Being spanked with a fish slice
+Tying someone up and then popping to the shops
+A gimp suit on a bank holiday
+Nipple clamps made from clothes pegs
+Wearing a strap-on to answer the door
+An inflatable partner with a slow puncture
+The vicar's enormous collection of butt plugs
+Anal beads mistaken for a necklace
+A tasteful nude in the work WhatsApp
+An OnlyFans that has made £3.20
+Sexting your landlord by mistake
+A swingers' party with disappointing snacks
+Keys in a bowl at the neighbourhood barbecue
+Your mum's very specific search history
+Your dad's secret leather trousers
+Auntie Carol after two bottles of rosé
+A stripper called Keith
+A Magic Mike routine by a man with sciatica
+Helicoptering your willy at a loved one
+Knob jokes at a wake
+Drawing a cock on something expensive
+A penis shaped like it's looking round a corner
+One enormous bollock
+Saggy tits doing their best
+Motorboating without permission from your back
+Crotchless pants and a strong breeze
+A merkin in a crosswind
+Edible body paint and a nut allergy
+Squirty cream used for crimes
+A cucumber that will never be eaten
+Putting the hoover attachment to private use
+Humping a warm pile of laundry
+Having a quick one during the adverts
+Faking it so well you win a BAFTA
+Keeping your socks on like an animal
+Calling out your own name in bed
+A sex playlist that includes the Countdown theme
+Stopping mid-shag to check the football score
+Tantric sex, if you've got a spare bank holiday
+Disappointing doggy style
+The reverse cowgirl and a trip to A&E
+A sixty-nine with a considerable height difference
+Getting stuck in a very compromising position
+Carpet burns on both knees and your forehead
+Love eggs on a bumpy bus
+A suspicious stain on the hotel headboard
+The distant slap of your neighbours going at it
+Morning wood and nowhere to put it
+Blue balls and a strongly worded complaint
+Chlamydia, but as a fun surprise
+Genital crabs with tiny little hats
+A Brazilian wax performed by an enemy
+Shaving your arse with a disposable razor
+Sitting on the toilet until your legs go numb
+A beer belly used as a sex cushion
+Soggy pants from laughing too hard
+Queefing the national anthem
+Gargling something you really shouldn't
+Swallowing your pride, among other things
+A sloppy snog from someone eating crisps
+Thirty seconds of heaven and an hour of admin
+Asking "is it in?" with genuine concern
+Nan winning at strip poker
+A lap dance from your accountant
+Streaking at a garden centre
+Getting your knob out to win an argument
+Mooning the Google Street View car
+A bin bag full of second-hand sex toys
 `);

@@ -87,3 +87,8 @@ body.plum,body.blue{font-family:Inter,system-ui,-apple-system,sans-serif}
 .enter .podium b{animation:rise .7s cubic-bezier(.2,1.3,.4,1) backwards;transform-origin:bottom}
 .enter .podium .p2 b{animation-delay:.3s}.enter .podium .p1 b{animation-delay:.6s}
 @keyframes rise{from{transform:scaleY(0)}}
+
+/* host buttons in the top corner, clear of the game buttons; names to remove list underneath */
+.corner.top{top:12px;bottom:auto;z-index:5;flex-direction:column;align-items:flex-end;gap:10px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:6px}
+.corner.top .row{flex-direction:column;align-items:flex-end}
+@media (max-width:800px){.corner.top{flex-direction:row;flex-wrap:wrap;justify-content:center;max-height:none}.corner.top .row{flex-direction:row}}

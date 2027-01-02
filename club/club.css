@@ -47,3 +47,6 @@ button.chip{font-size:16px;padding:5px 16px 5px 6px}
 .drop .chip:nth-child(even){transform:translateY(16px) rotate(9deg)}
 .enter .drop .chip{animation:tumble .9s 1.1s cubic-bezier(.5,0,.6,1.6) backwards}
 @keyframes tumble{from{transform:none;filter:none;opacity:1}}
+.sets button{display:grid;gap:2px;min-width:170px}.sets small{font:500 13px system-ui,sans-serif;opacity:.8}
+.sets button.on{background:var(--yellow)!important;color:var(--ink)!important}
+@media (max-width:600px){.sets button{min-width:0;flex:1}}

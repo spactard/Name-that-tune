@@ -133,7 +133,39 @@ async function next(code, all) {
   m.deadline = deadline(m);
 }
 
+// take a player out, mid-game too; the round carries on without them
+async function remove(code, all, pid) {
+  if (!all['p:' + pid]) return { ok: true };
+  const m = all.meta, drop = [];
+  const forget = field => { if (all[field] !== undefined) { drop.push(field); delete all[field]; } };
+  forget('p:' + pid);
+  forget('s:' + m.round + ':' + pid);
+  forget('v:' + m.round + ':' + pid);
+  const commands = [];
+  // if the judge goes, the job passes to someone else, who cannot also have a card in
+  if (m.judge === pid && (m.phase === 'play' || m.phase === 'pick')) {
+    const list = players(all);
+    m.judge = list.length ? list[(m.round - 1) % list.length].id : null;
+    forget('s:' + m.round + ':' + m.judge);
+    forget('v:' + m.round + ':' + m.judge);
+    forget('j:' + m.round);
+    m.choice = null;
+    commands.push(put(code, 'meta', m));
+  }
+  await redis([['HDEL', 'ntt:m:' + code, ...drop], ...commands]);
+  return { ok: true };
+}
+
 const actions = {
+  // the host can remove anyone, a player can remove themselves
+  async kick({ code, key, pid }, all) {
+    if (key !== all.meta.key) return { error: 'Not the host.' };
+    return remove(code, all, String(pid));
+  },
+  async leave({ code, id, secret }, all) {
+    const p = all['p:' + id];
+    return p && p.secret === secret ? remove(code, all, id) : { ok: true };
+  },
   async create() {
     const { list } = await pictures();
     if (!list.length) return { error: 'Could not fetch the meme pictures. Try again in a minute.' };

@@ -7,7 +7,11 @@ async function create(){
   await poll();draw();
 }
 function leave(){room=null;state=null;note='';managing=false;store('clubHost',null);draw()}
-let managing=false;
+let managing=false,chosen=false;
+async function start(){
+  const set=game;await act('start',{game:set});
+  if(state&&state.phase!=='lobby'){store('clubPlayed',{...read('clubPlayed',{}),[set]:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})});chosen=false}
+}
 async function fresh(){
   if(state&&state.phase!=='lobby'&&state.phase!=='end'&&!confirm('Scrap this game and start a new room with a new code? Everyone will need to join again.'))return;
   leave();await create();
@@ -55,12 +59,15 @@ function screen(){
   if(!room||!state)return[el('h1',{},'One in a Hundred'),el('p',{},'Put this screen on the TV, then everyone joins on their phone.'),el('div',{className:'row'},button('Create a room',create,true))];
   const P=state.players,standing=P.filter(p=>!p.out);
   if(state.phase==='lobby'){
-    const pick=el('select',{ariaLabel:'Which set of questions'},[0,1,2].map(i=>el('option',{value:i},'Question set '+(i+1))));
-    pick.value=game;pick.onchange=()=>{game=+pick.value;store('clubGame',game)};
+    // this screen remembers which sets have been played, and starts on one that has not
+    const played=read('clubPlayed',{});
+    if(!chosen&&played[game]){const next=[0,1,2].find(i=>!played[i]);if(next!==undefined)game=next}
+    const pick=el('div',{className:'row sets',role:'group',ariaLabel:'Which set of questions'},[0,1,2].map(i=>el('button',{className:i===game?'on':'',ariaPressed:String(i===game),onclick:()=>{game=i;chosen=true;store('clubGame',i);shown='';draw()}},
+      el('b',{},'Set '+(i+1)),el('small',{},played[i]?'Played '+played[i]:'Not played yet'))));
     return[el('h1',{},'One in a Hundred'),
       el('div',{className:'lobby'},qr(location.origin+'/club/play.html?c='+room.code),el('div',{className:'stack'},el('p',{},'Scan to join, or go to '+location.host.replace(/^www\./,'')+'/join'),el('p',{},'and enter the code'),el('div',{},el('div',{className:'code'},room.code)))),
       el('div',{className:'row'},P.length?P.map(p=>chip(P,p,p.name)):el('p',{className:'mute'},'Waiting for players…')),
-      el('div',{className:'row'},pick,P.length?button('Start game',()=>act('start',{game}),true):null),corner()];
+      pick,el('div',{className:'row'},P.length?button('Start game',start,true):null),corner()];
   }
   const head=el('div',{className:'row'},tag('Question '+state.n+' of '+state.total),tag(standing.length+' still in'));
   const waiting=P.filter(p=>!p.done).length;

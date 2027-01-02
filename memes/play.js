@@ -16,11 +16,12 @@ async function act(action,more){
   note=r.error||'';picked=null;await poll();busy=false;draw();
 }
 function leave(){me=null;state=null;picked=null;store('memePlayer',null);draw()}
+async function quit(){await api({action:'leave',code:me.code,id:me.id,secret:me.secret});leave()}
 async function poll(){
   if(!me)return;
   const s=await api({action:'state',code:me.code,id:me.id,secret:me.secret});
   if(s.offline)return;
-  if(s.error){note=s.error==='gone'?'Please join again.':s.error;return leave()}
+  if(s.error){note=s.error==='gone'?'You were removed. Join again to carry on.':s.error;return leave()}
   if(state&&(s.phase!==state.phase||s.round!==state.round)){picked=null;note=''}
   ends=s.deadline?s.deadline-s.now+Date.now():0;delete s.now;
   if(state&&(s.phase!==state.phase||s.round!==state.round)&&s.phase==='play'){sfx.play('round');navigator.vibrate?.(120)}
@@ -37,7 +38,7 @@ function screen(){
     return[el('h1',{},'Meme Night'),el('form',{className:'stack',onsubmit:join},field('code','Room code',4),field('name','Your name',14),el('button',{className:'primary'},'Join'))];
   }
   const mine=state.me,self=state.players.find(p=>p.id===mine.id),top=el('div',{},chip(state.players,self,mine.name+' · '+self.score+(self.score===1?' point':' points')));
-  if(state.phase==='lobby')return[top,...wait('You’re in!','Waiting for the game to start.'),el('div',{className:'row'},button('Leave',leave))];
+  if(state.phase==='lobby')return[top,...wait('You’re in!','Waiting for the game to start.'),el('div',{className:'row'},button('Leave',quit))];
   if(state.phase==='end')return[top,...wait('Game over','Final scores are on the big screen.')];
   if(state.phase==='result'){
     const won=state.entries.find(e=>e.name===mine.name&&e.points);

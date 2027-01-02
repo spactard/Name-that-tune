@@ -9,7 +9,7 @@ async function create(){
   if(r.error){note=r.error}else{note='';room=r;store('memeHost',r)}
   poll();draw();
 }
-function leave(){room=null;state=null;note='';store('memeHost',null);draw()}
+function leave(){room=null;state=null;managing=false;note='';store('memeHost',null);draw()}
 async function act(action,more={}){
   const r=await api({action,code:room.code,key:room.key,...more});
   note=r.error||'';await poll();draw();
@@ -65,7 +65,16 @@ function choice(key,label,list){
 }
 const button=(text,onclick,primary,disabled)=>el('button',{className:primary?'primary':'',onclick,disabled:!!disabled},text);
 const scores=()=>el('div',{className:'row'},[...state.players].sort((a,b)=>b.score-a.score).map(p=>chip(state.players,p,p.name+' · '+p.score)));
-const quit=()=>el('div',{className:'corner'},sound(),button('✖ End game',()=>{if(confirm('End the game now and show the final scores?'))act('finish')}));
+let managing=false;
+async function fresh(){
+  if(state&&state.phase!=='lobby'&&state.phase!=='end'&&!confirm('Scrap this game and start a new room with a new code? Everyone will need to join again.'))return;
+  leave();await create();
+}
+const newRoom=()=>button('🔄 New room and code',fresh);
+// for someone who has gone home or joined twice: tap a name to remove them
+const manage=()=>button(managing?'Done removing':'👥 Remove players',()=>{managing=!managing;shown='';draw()});
+const removeList=()=>managing?el('div',{className:'row'},state.players.length?state.players.map(p=>button('✖ '+p.name,()=>act('kick',{pid:p.id}))):el('p',{},'Nobody to remove.')):null;
+const quit=()=>el('div',{className:'corner top'},button('✖ End game',()=>{if(confirm('End the game now and show the final scores?'))act('finish')}),sound(),newRoom(),manage(),removeList());
 
 function screen(){
   if(!room||!state)return[el('h1',{},'Meme Night'),el('p',{className:'mute'},'Put this screen on the TV, then everyone joins on their phone.'),
@@ -84,7 +93,8 @@ function screen(){
         choice('rounds','Rounds',[['6','6 rounds'],['10','10 rounds'],['15','15 rounds'],['20','20 rounds']]),
         button(state.players.length<3?'Need '+(3-state.players.length)+' more':'Start game',()=>act('start',opts),true,state.players.length<3),
         state.players.length===2&&button('Start 2-player test',()=>act('start',{...opts,test:true}))),
-      el('div',{className:'row'},sound(),button('Close this room',leave))];
+      removeList(),
+      el('div',{className:'row'},manage(),newRoom(),sound(),button('Close this room',leave))];
   }
   const ticks=el('div',{className:'row'},state.players.filter(p=>state.mode==='vote'||state.phase!=='play'||p.id!==state.judge).map(p=>chip(state.players,p,(p.done?'✓ ':'')+p.name,p.done)));
   if(state.phase==='play')return[...head('Play your funniest card'),timer(),el('div',{},picture(state.meme,'big')),ticks,
@@ -101,7 +111,8 @@ function screen(){
       scores(),el('div',{className:'row'},button(state.round>=state.rounds?'Final scores':'Next round',advance,true),button('🚫 Never show this picture again',never)),quit()];
   }
   const ranked=[...state.players].sort((a,b)=>b.score-a.score),top=ranked[0]?.score;
-  return[el('h1',{},top?'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!':'Game over'),top&&podium(state.players,ranked.map(p=>({p,place:1+ranked.filter(x=>x.score>p.score).length}))),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave))];
+  return[el('h1',{},top?'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!':'Game over'),top&&podium(state.players,ranked.map(p=>({p,place:1+ranked.filter(x=>x.score>p.score).length}))),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave)),
+    removeList(),el('div',{className:'row'},manage(),newRoom())];
 }
 function draw(){
   const now=JSON.stringify([state,note,busy&&!room,!!room]);
