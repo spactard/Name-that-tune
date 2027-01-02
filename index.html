@@ -3,29 +3,33 @@
 <link rel="icon" href="/icons/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0914"><meta name="apple-mobile-web-app-title" content="Bonspace">
 <title>Bonspace</title>
 <style>
+@font-face{font-family:Anton;src:url(/fonts/anton.ttf);font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans.ttf);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#33275e,#15112a 55%,#0b0914);color:#f6f3ff;font:16px/1.4 system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:36px 18px 48px;display:grid;gap:18px}
-header{text-align:center}
-h1{margin:0;font-size:clamp(48px,14vw,88px);line-height:1.05;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#ffd66b,#ff7ab6,#a48bff,#7fc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{margin:8px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:2px;color:#b9b0da}
-p{margin:0;color:#c5bfe0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-a{display:grid;gap:6px;align-content:start;padding:20px;border-radius:20px;background:#1f1a38;border:2px solid var(--c);color:inherit;text-decoration:none;box-shadow:0 6px 0 #0007;transition:transform .15s}
-a:hover{transform:translateY(-4px)}
-a b{font-size:22px;color:var(--c)}
-.join{text-align:center;justify-items:center}
-a span{font-size:40px;line-height:1}
-a small{font-size:15px;color:#c5bfe0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#33275e,#15112a 55%,#0b0914) #0b0914;color:#f6f3ff;font:16px/1.45 'DM Sans',system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:22px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font:400 30px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.join{border:1.5px solid #a48bff;border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
+.join:hover{background:#a48bff;color:#15112a}
+h1{font:400 clamp(54px,17vw,112px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:36px 0 28px}
+h1 em{display:block;font-style:normal;color:#ff7ab6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:20px 22px;border-radius:20px;color:#15112a;text-decoration:none;box-shadow:0 6px 0 #0007;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card:focus-visible,.join:focus-visible{outline:3px solid #f6f3ff;outline-offset:3px}
+.card small{position:absolute;top:24px;left:22px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.card svg{position:absolute;top:16px;right:18px;width:56px;height:56px;fill:none;stroke:#15112a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+h2{font:400 34px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:64px 0 6px}
+.card p{margin:0;font-size:15px;max-width:300px}
 </style></head>
 <body><main>
-<header><h1>Bonspace</h1><p>Games, projects and whatever we dream up next.</p></header>
-<a class="join" href="/join.html" style="--c:#8ee39a"><b>📱 Join a game</b><small>Got a room code from the TV? Tap here.</small></a>
-<h2>Games</h2>
+<header><span class="logo">Bonspace</span><a class="join" href="/join.html">Join a game</a></header>
+<h1>Game night <em>starts here</em></h1>
 <div class="grid">
-  <a href="/tune.html" style="--c:#ff7ab6"><span>🎵</span><b>Name That Tune</b><small>15 seconds of a song on a board game. Name the artist and title.</small></a>
-  <a href="/memes/" style="--c:#ffd66b"><span>😂</span><b>Meme Night</b><small>Play your funniest caption from your phone. Adults only.</small></a>
-  <a href="/club/" style="--c:#7fc8ff"><span>🧠</span><b>One in a Hundred</b><small>15 logic puzzles, from the 90% question to the 1%.</small></a>
+  <a class="card" href="/tune.html" style="background:#ff7ab6"><small>Music board game</small><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 23v10M15 17v22M22 10v36M29 19v18M36 6v44M43 14v28M50 22v12"/></svg><h2>Name That Tune</h2><p>Fifteen seconds of a song. Name the artist and title.</p></a>
+  <a class="card" href="/memes/" style="background:#ffd66b"><small>Adults only</small><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="9" width="42" height="30" rx="4"/><path d="M18 39v9l10-9M16 20h24M16 28h15"/></svg><h2>Meme Night</h2><p>Your funniest caption, played from your phone.</p></a>
+  <a class="card" href="/club/" style="background:#7fc8ff"><small>Logic quiz</small><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22"/><path d="M28 6v22l16 15"/></svg><h2>One in a Hundred</h2><p>Fifteen puzzles, from the 90% question to the 1%.</p></a>
 </div>
 </main>
 <script src="/nav.js"></script>
