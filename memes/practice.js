@@ -13,7 +13,7 @@ async function start(){
   next();
 }
 function next(){
-  turn++;picked=played=null;late=false;end=seconds?Date.now()+seconds*1000:0;
+  turn++;note='';picked=played=null;late=false;end=seconds?Date.now()+seconds*1000:0;
   sfx.play('round');draw();scrollTo(0,0);
 }
 function play(){
@@ -29,6 +29,19 @@ function choose(key,label,list,value,set){
   const s=el('select',{ariaLabel:label},list.map(([v,t])=>el('option',{value:v},t)));
   s.value=value;s.onchange=()=>set(s.value);return s;
 }
+function finish(){turn=0;end=0;picked=played=null;late=false;note='';draw();scrollTo(0,0)}
+async function never(){
+  if(busy)return;busy=true;
+  const meme=pictures[(turn-1)%pictures.length];
+  const r=await apiWithCode({action:'hidePicture',url:meme.url,name:meme.name});busy=false;
+  if(r.error){note=r.error;return draw()}
+  pictures.splice(pictures.indexOf(meme),1);
+  if(!pictures.length)return finish();
+  // same turn, new picture and a fresh countdown
+  picked=played=null;late=false;end=seconds?Date.now()+seconds*1000:0;
+  note='Picture hidden. You can bring it back under Captions and pictures.';draw();scrollTo(0,0);
+}
+const extras=()=>el('div',{className:'row'},button('🚫 Never show this picture again',never),button('✖ End game',finish),sound());
 const sound=()=>button(sfx.muted?'🔇 Sound off':'🔊 Sound on',()=>{sfx.toggle();draw()});
 
 function screen(){
@@ -37,13 +50,13 @@ function screen(){
     choose('timer','Timer',[['0','No timer'],['30','30 seconds'],['45','45 seconds'],['60','60 seconds'],['90','90 seconds']],String(seconds),v=>{seconds=+v}),
     button('Deal me in',start,true,busy),sound()];
   const meme=pictures[(turn-1)%pictures.length];
-  if(played)return[el('h2',{},'On the big screen'),picture(meme),el('div',{className:'card on'},played),button('Next picture',next,true),sound()];
-  if(late)return[el('h2',{},'⏰ Time’s up!'),picture(meme),button('Next picture',next,true),sound()];
+  if(played)return[el('h2',{},'On the big screen'),picture(meme),el('div',{className:'card on'},played),button('Next picture',next,true),extras()];
+  if(late)return[el('h2',{},'⏰ Time’s up!'),picture(meme),button('Next picture',next,true),extras()];
   return[el('div',{className:'row'},el('span',{className:'tag'},'Picture '+turn),end?clock(end,second):null),picture(meme),el('p',{},'Tap a card, then play it.'),
     ...hand.map(text=>el('div',{className:'stack'},
       el('button',{className:'card'+(picked===text?' on':''),onclick:()=>{picked=text;sfx.play('pop');draw()}},text),
       picked===text&&el('div',{className:'row'},button('Play this card',play,true),button('Swap it ('+swaps+' left)',swap,false,!swaps)))),
-    sound()];
+    extras()];
 }
 function draw(){
   const y=scrollY;

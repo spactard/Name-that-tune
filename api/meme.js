@@ -252,6 +252,13 @@ const actions = {
     if (!list.length) return { error: 'Could not fetch the meme pictures. Try again in a minute.' };
     return { pictures: shuffle(list).slice(0, 40), cards: await pool(['mild', 'filthy'].includes(spice) ? spice : 'mixed') };
   },
+  // the same, from the solo test, where there is no room
+  async hidePicture({ url, name }) {
+    url = String(url || '');
+    if (!url || url.length > 600) return { error: 'No picture to hide.' };
+    await redis([['HSET', 'ntt:memehide', url, JSON.stringify(String(name || 'Hidden picture').slice(0, 60))]]);
+    return { ok: true };
+  },
   async library() {
     const { list, hidden, mine } = await pictures();
     return { cards: await library(), pictures: list.length, hidden, mine };
@@ -294,11 +301,11 @@ module.exports = async (req, res) => {
     if (!action) return res.status(400).json({ error: 'Unknown action.' });
     body.code = String(body.code || '').toUpperCase().slice(0, 4);
     // anything that changes the saved collection needs the same edit code as the song database
-    if (['hide', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
+    if (['hide', 'hidePicture', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
       if (!process.env.EDIT_CODE || req.headers['x-edit-code'] !== encodeURIComponent(process.env.EDIT_CODE)) return res.status(200).json({ error: 'wrong-code' });
     }
     let all = null;
-    if (!['create', 'practice', 'library', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
+    if (!['create', 'practice', 'hidePicture', 'library', 'cards', 'addPicture', 'removePicture', 'unhide'].includes(body.action)) {
       all = await load(body.code);
       if (!all || !all.meta) return res.status(200).json({ error: 'No room with that code.' });
       all.meta.choice = all['j:' + all.meta.round] || null;
