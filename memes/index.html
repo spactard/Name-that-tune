@@ -1,13 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icons/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0914"><meta name="apple-mobile-web-app-title" content="Bonspace">
-<title>Meme Night</title><link rel="stylesheet" href="/memes/style.css"></head>
-<body><main class="phone stack">
-<h1>Meme Night</h1>
-<p class="mute">One big screen shows the meme. Everyone else plays on their phone.</p>
-<button class="primary" onclick="location.href='/memes/tv.html'">📺 Host on the big screen</button>
-<button onclick="location.href='/memes/play.html'">📱 Join on this phone</button>
-<button onclick="location.href='/memes/practice.html'">🧪 Test it on your own</button>
-<button onclick="location.href='/memes/cards.html'">🗂️ Captions and pictures</button>
-<p class="mute">Adults only. 3 to 16 players.</p>
-</main><script src="/nav.js"></script>
+<title>Meme Night</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#14071c}
+body{min-height:100vh;overflow-x:hidden;color:#f6f3ff;font:16px/1.4 Inter,system-ui,sans-serif;text-align:center}
+main{position:relative;max-width:620px;margin:0 auto;padding:24px 18px 40px;display:grid;gap:16px;align-content:start}
+h1{font-weight:900;font-size:58px;line-height:1.02;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0007)}
+p{color:#e4ddf5}.chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.chips span{padding:3px 12px;border-radius:99px;color:#14121d;font-weight:800;font-size:14px}
+.play{display:grid;padding:16px;border-radius:18px;font-weight:800;font-size:26px;color:#14121d;box-shadow:0 5px 0 #0007}.play small{font-size:14px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tiles div{padding:10px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff40;font-weight:800;box-shadow:0 5px 0 #0006}.tiles small{display:block;font-weight:500;font-size:13px;color:#d6ceee}
+.f{position:absolute;font-weight:900;animation:float 3s ease-in-out infinite;z-index:0}@keyframes float{50%{transform:translateY(-16px) rotate(12deg)}}body{background:radial-gradient(ellipse at 50% 20%,#8c2f6b,#37133f 55%,#14071c)}h1{background-image:linear-gradient(90deg,#ffd66b,#ff9a62,#ff7ab6)}
+.stack{position:relative;height:218px}.pol{position:absolute;width:150px;background:#fff;padding:8px 8px 22px;border-radius:8px;box-shadow:0 14px 28px #000a}.pol svg{width:100%;display:block;border-radius:4px}
+.l{left:8px;top:32px;--r:-13deg}.r{right:8px;top:36px;--r:13deg}.m{left:100px;top:8px;--r:-2deg;z-index:2}.pol{animation:wob 3s ease-in-out infinite}.r{animation-delay:-1s}.m{animation-delay:-2s}
+@keyframes wob{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) + 6deg)) translateY(-9px) scale(1.04)}}
+.pol b{position:absolute;left:0;right:0;bottom:2px;color:#15112a;font-size:13px}.play{background:linear-gradient(90deg,#ffd66b,#ff7ab6)}
+.f{opacity:.28;animation-duration:7s;pointer-events:none}
+.stack{height:218px;width:100%;max-width:354px;margin:0 auto}.l{left:2%}.r{right:2%}.m{left:calc(50% - 75px)}
+main>*:not(.f){position:relative;z-index:1}.play,.tiles a{display:grid;color:inherit;text-decoration:none;transition:transform .15s}.play{color:#14121d}.play:hover,.tiles a:hover{transform:translateY(-3px)}
+.tiles a{padding:12px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff40;font-weight:800;box-shadow:0 5px 0 #0006}.tiles small{display:block;font-weight:500;font-size:13px;color:#d6ceee}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main>
+<span class="f" style="left:10px;top:234px;color:#8ee39a;font-size:24px;animation-delay:0s" aria-hidden="true">HA!</span><span class="f" style="right:10px;top:244px;color:#7fc8ff;font-size:22px;animation-delay:-1s" aria-hidden="true">LOL</span><span class="f" style="left:8px;top:356px;color:#fff;font-size:34px;animation-delay:-2s" aria-hidden="true">😂</span><span class="f" style="right:8px;top:350px;color:#fff;font-size:32px;animation-delay:-0.5s" aria-hidden="true">🔥</span><span class="f" style="left:22px;top:6px;color:#ffd66b;font-size:26px;animation-delay:-1.5s" aria-hidden="true">?!</span><div class="stack"><div class="pol l"><svg viewBox="0 0 130 120" stroke="#15112a" stroke-linecap="round"><rect width="130" height="120" fill="#7fc8ff" stroke="none"/><circle cx="65" cy="62" r="50" fill="#ffd66b" stroke-width="4"/><path d="M34 42h24M74 42h24" stroke-width="5"/><circle cx="54" cy="50" r="5" fill="#15112a"/><circle cx="94" cy="50" r="5" fill="#15112a"/><path d="M48 84q18-6 34 0" fill="none" stroke-width="5"/></svg><b>Hmm.</b></div><div class="pol r"><svg viewBox="0 0 130 120" stroke="#15112a" stroke-linecap="round"><rect width="130" height="120" fill="#c4a2ff" stroke="none"/><circle cx="65" cy="62" r="50" fill="#ffd66b" stroke-width="4"/><circle cx="46" cy="46" r="11" fill="#fff" stroke-width="3"/><circle cx="84" cy="46" r="11" fill="#fff" stroke-width="3"/><circle cx="46" cy="46" r="4" fill="#15112a"/><circle cx="84" cy="46" r="4" fill="#15112a"/><ellipse cx="65" cy="82" rx="12" ry="15" fill="#15112a"/></svg><b>What?!</b></div><div class="pol m"><svg viewBox="0 0 130 120" stroke="#15112a" stroke-linecap="round"><rect width="130" height="120" fill="#8ee39a" stroke="none"/><circle cx="65" cy="62" r="50" fill="#ffd66b" stroke-width="4"/><path d="M34 46q10-12 20 0M76 46q10-12 20 0" fill="none" stroke-width="5"/><path d="M36 64q29 46 58 0z" fill="#15112a"/><path d="M52 88q13-10 26 0" stroke="none" fill="#ff6b8b"/><path d="M22 58q-14 20 0 24t0-24M108 58q14 20 0 24t0-24" fill="#7fc8ff" stroke-width="2"/></svg><b>I’m done</b></div></div><h1>Meme Night</h1><p>Play your funniest caption. Adults only.</p><div class="chips"><span style="background:#ff8a8a">Caption it</span><span style="background:#ffd66b">Vote</span><span style="background:#8ee39a">Gloat</span></div><a class="play" href="/memes/tv.html">▶ Play the game<small>Host on the big screen</small></a><div class="tiles"><a href="/memes/play.html">📱 Join<small>On this phone</small></a><a href="/memes/practice.html">🧪 Solo test<small>Try it alone</small></a></div><div class="tiles" style="grid-template-columns:1fr"><a href="/memes/cards.html">🗂️ Captions and pictures</a></div><p style="font-size:14px">3 to 16 players.</p>
+</main>
+<script src="/nav.js"></script>
 </body></html>
