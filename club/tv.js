@@ -72,18 +72,21 @@ function screen(){
   if(state.phase==='ask')return lay(el('h2',{className:'pct'},'The '+state.pct+'% question'),[
     q.options?el('div',{className:'opts'},q.options.map(o=>el('div',{className:'card'},o))):null,timer(),ticks,skip(),corner()]);
   if(state.phase==='reveal'){
-    const right=state.results.filter(r=>r.ok).length;
+    const fell=r=>r.alive&&!r.ok&&!r.passed,gone=state.results.filter(fell).length,left=state.results.filter(r=>r.alive&&!fell(r)).length;
+    const result=r=>{
+      const p=P.find(p=>p.id===r.id),c=chip(P,p,p.name+': '+(r.passed?'passed':(r.ok?'✓ ':'✗ ')+(r.value??'no answer')));
+      const b=el('button',{className:c.className+(r.passed?'':r.ok?' done':' wrong'),title:'Tap to overrule',onclick:()=>act('overrule',{id:r.id})},...c.childNodes);
+      if(!r.alive)b.classList.add('out');if(fell(r))b.classList.add('fell');return b};
     return lay(null,[el('div',{},el('div',{className:'answer'},state.answer)),el('p',{},state.why),
-      el('h2',{},right+' of '+P.length+' got it'),
-      el('div',{className:'row'},state.results.map(r=>{
-        const p=P.find(p=>p.id===r.id),c=chip(P,p,p.name+': '+(r.passed?'passed':(r.ok?'✓ ':'✗ ')+(r.value??'no answer')));
-        const b=el('button',{className:c.className+(r.passed?'':r.ok?' done':' wrong'),title:'Tap to overrule',onclick:()=>act('overrule',{id:r.id})},...c.childNodes);
-        if(!r.alive)b.classList.add('out');return b})),
+      el('h2',{},gone?gone+' knocked out · '+left+' still in':'Nobody knocked out · '+left+' still in'),
+      el('div',{className:'row'},state.results.filter(r=>!fell(r)).map(result)),
+      gone?el('div',{className:'row drop'},state.results.filter(fell).map(result)):null,
       el('p',{className:'mute'},'Close enough? Tap a name to change the ruling.'),
       el('div',{className:'row'},button(state.n===state.total?'Final results':'Next question',advance,true)),corner()]);
   }
   const winners=P.filter(p=>p.winner);
   return[el('h1',{},winners.length?'🏆 '+winners.map(p=>p.name).join(' & ')+'!':'Nobody beat the 1%'),
+    podium(P,[...P].sort((a,b)=>a.place-b.place).map(p=>({p,place:p.place}))),
     leaderboard(P,state.total),
     el('div',{className:'row'},button('Play again',advance,true)),corner()];
 }

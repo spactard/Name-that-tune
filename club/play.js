@@ -25,7 +25,6 @@ async function poll(){
   if(state&&(s.phase!==state.phase||s.n!==state.n)){note='';typed.answer='';if(s.phase==='ask')navigator.vibrate?.(120)}
   state=s;draw();
 }
-const timer=()=>ends?el('div',{className:'row'},clock(ends,n=>{if(n>0&&n<=5)navigator.vibrate?.(40)})):null;
 function screen(){
   if(!me||!state){
     const field=(key,placeholder,max)=>el('input',{id:key,value:typed[key],placeholder,maxLength:max,autocomplete:'off',required:true,oninput:e=>{typed[key]=e.target.value}});
@@ -40,18 +39,23 @@ function screen(){
     const r=state.results.find(r=>r.id===mine.id);
     return[top,el('h2',{},!r?'Watch the screen':r.passed?'You passed':r.ok?'✅ Correct!':'❌ Wrong'),el('div',{},el('div',{className:'answer'},state.answer)),el('p',{},state.why)];
   }
-  const head=el('h2',{className:'pct'},'The '+state.pct+'% question');
-  if(mine.answered!==null)return[top,head,questionBox(q),el('h2',{},'Locked in ✓'),el('p',{},mine.answered)];
+  const left=Math.max(0,(ends-Date.now())/1000);
+  const head=el('div',{className:'ask-top'},el('b',{},state.pct+'%'),
+    el('div',{className:'bar'},ends?el('i',{style:'animation-delay:-'+Math.max(0,30-left).toFixed(1)+'s'}):null),
+    ends?clock(ends,n=>{if(n>0&&n<=5)navigator.vibrate?.(40)}):null,
+    mine.canPass&&mine.answered===null?el('button',{className:'pass',onclick:()=>send('#pass')},'Pass'):self.out?el('span',{className:'tag'},'Out'):null);
+  if(mine.answered!==null)return[head,questionBox(q),el('h2',{},'Locked in ✓ '+mine.answered)];
   let form;
-  if(q.options)form=el('div',{className:'stack'},q.options.map(o=>el('button',{className:'card',onclick:()=>send(o)},o)));
-  else form=el('form',{className:'stack',onsubmit:e=>{e.preventDefault();send(typed.answer)}},
-    el('input',{id:'answer',value:typed.answer,placeholder:'Your answer',maxLength:40,autocomplete:'off',ariaLabel:'Your answer',oninput:e=>{typed.answer=e.target.value}}),el('button',{className:'primary'},'Lock it in'));
-  return[top,timer(),head,questionBox(q),form,mine.canPass?el('button',{className:'danger',onclick:()=>send('#pass')},'Use my pass'):null];
+  if(q.options)form=el('div',{className:q.options.every(o=>o.length===1)?'answers letters':'answers'},q.options.map(o=>el('button',{onclick:()=>send(o)},o)));
+  else form=el('form',{className:'typed',onsubmit:e=>{e.preventDefault();send(typed.answer)}},
+    el('input',{id:'answer',value:typed.answer,placeholder:'Your answer',maxLength:40,autocomplete:'off',ariaLabel:'Your answer',oninput:e=>{typed.answer=e.target.value}}),el('button',{className:'primary'},'Lock in'));
+  return[head,questionBox(q),form];
 }
 function draw(){
   // while answering, only redraw when something that matters to this phone changes, so typing is not interrupted
   const now=JSON.stringify([state&&state.phase==='ask'?[state.phase,state.n,state.me]:state,note,!!me]);
   if(now===shown)return;shown=now;
+  document.body.classList.toggle('asking',!!me&&state?.phase==='ask');
   entering(state?state.phase+state.n:'',!!state&&state.phase==='end'&&state.players.find(p=>p.id===state.me.id).winner);
   $('app').replaceChildren(...screen().filter(Boolean),el('p',{className:'mute'},note));
 }

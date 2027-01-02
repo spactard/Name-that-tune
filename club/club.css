@@ -20,3 +20,30 @@ button.chip{font-size:16px;padding:5px 16px 5px 6px}
 .tv .pics .question{font-size:clamp(20px,2.1vw,30px)}.tv .pics .question svg{height:56vh}
 .pics h2{margin-top:0}.pics .opts .card{padding-top:10px;padding-bottom:10px}
 @media (max-width:800px){.pics{grid-template-columns:1fr}}
+
+/* phone, while a question is open */
+.asking .phone{height:100vh;height:100dvh;padding:12px 12px 14px;gap:10px}
+.asking .phone>p:empty{display:none}
+.ask-top{display:flex;align-items:center;gap:10px}.ask-top>b{font-size:28px;font-weight:900}
+.ask-top .bar{flex:1;height:10px;border-radius:9px;background:#ffffff26;overflow:hidden}
+.ask-top .bar i{display:block;height:100%;background:#ffd66b;transform-origin:left;animation:drain 30s linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.ask-top .clock{width:auto;height:auto;background:none;border:0;box-shadow:none;color:#ffd66b;font-size:18px;animation:none}
+.ask-top .clock.low{color:#ff9ac8}
+.ask-top button.pass{background:none!important;color:#ff9ac8;border:2px solid #ff7ab6;border-radius:99px;box-shadow:none;font-size:14px;padding:6px 14px}
+.asking .question{padding:12px;font-size:17px;flex:0 0 auto}
+.asking .question:has(svg){flex:1 1 0;min-height:260px;display:flex;flex-direction:column;gap:8px}
+.asking .question>div{flex:1 1 0;min-height:150px;position:relative}
+.asking .question svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answers.letters{grid-template-columns:repeat(4,1fr)}
+.answers button{background:#fff!important;padding:12px 6px;font-size:18px}
+.answers.letters button{font-size:24px;padding:14px 0}
+.typed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.typed button.primary{font-size:18px}
+/* the reveal: knocked out players tumble */
+.drop{gap:22px;padding-bottom:14px}
+.drop .chip{transform:translateY(12px) rotate(-8deg);filter:grayscale(.85);opacity:.75}
+.drop .chip:nth-child(even){transform:translateY(16px) rotate(9deg)}
+.enter .drop .chip{animation:tumble .9s 1.1s cubic-bezier(.5,0,.6,1.6) backwards}
+@keyframes tumble{from{transform:none;filter:none;opacity:1}}

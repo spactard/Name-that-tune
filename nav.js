@@ -29,7 +29,8 @@
 #navtab{position:fixed;top:6px;left:6px;z-index:20;background:#0e0b1be6;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;color:#f6f3ff;font-size:16px}
 #navsongs{position:fixed;left:0;right:0;bottom:0;top:var(--nav,0px);width:100%;height:calc(100% - var(--nav,0px));border:0;background:#15131c;z-index:19}
 [hidden]#navbar,[hidden]#navtab,[hidden].navmenu{display:none}
-body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:60px}`;
+body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:60px}
+body.navoff:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:46px}`;
   document.head.append(style);
   const make=(tag,id,text)=>{const e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;return e};
   const bar=make('nav','navbar'),tab=make('button','navtab','☰'),menus=[];
@@ -70,7 +71,7 @@ body.hasnav:not(:has(#game)):not(:has(iframe[title=Board])){padding-top:60px}`;
   }
   const hide=make('button','navhide','✕');hide.setAttribute('aria-label','Hide menu');bar.append(hide);
   const show=on=>{
-    bar.hidden=!on;tab.hidden=on;closeAll();document.body.classList.toggle('hasnav',on);
+    bar.hidden=!on;tab.hidden=on;closeAll();document.body.classList.toggle('hasnav',on);document.body.classList.toggle('navoff',!on);
     document.documentElement.style.setProperty('--nav',on?'48px':'0px');
     try{localStorage.setItem('nav',on?'':'hidden')}catch(e){}
   };

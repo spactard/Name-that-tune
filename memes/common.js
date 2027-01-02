@@ -36,3 +36,11 @@ function entering(now,party){
   if(fresh){$('app').classList.add('enter');if(party)confetti()}else $('app').classList.remove('enter');
 }
 const picture=(meme,extra='')=>el('img',{className:'meme '+extra,src:meme.url,alt:meme.name,referrerPolicy:'no-referrer'});
+
+// top three on steps: second, first, third. ranked is a list of {p, place}, best first
+function podium(players,ranked){
+  if(ranked.length<2)return null;
+  const top=ranked.slice(0,3);
+  return el('div',{className:'podium'},[top[1],top[0],top[2]].filter(Boolean).map(({p,place})=>el('div',{className:'p'+Math.min(place,3)},
+    el('i',{style:'background:'+COLOURS[players.findIndex(x=>x.id===p.id)%COLOURS.length]},[...p.name][0].toUpperCase()),el('span',{},p.name),el('b',{},String(place)))));
+}

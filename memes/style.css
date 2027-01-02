@@ -63,3 +63,27 @@ button.card:hover:not(:disabled){box-shadow:0 8px 0 var(--ink)}
 .clock.low{background:var(--pink);color:#fff;animation:beat 1s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.16)}}
 .corner{display:flex;gap:10px}
+
+/* each game's own colours, matching its start screen */
+body.plum{--g:#ffd66b,#ff7ab6;--glow:#ffd66b;background:radial-gradient(ellipse at 50% 15%,#8c2f6b,#37133f 55%,#14071c) fixed #14071c}
+body.blue{--g:#6fe0d6,#a48bff;--glow:#7fc8ff;background:radial-gradient(ellipse at 50% 15%,#2a55c9,#102257 55%,#060b22) fixed #060b22}
+body.plum,body.blue{font-family:Inter,system-ui,-apple-system,sans-serif}
+:is(.plum,.blue) :is(h1,h2,.code,button,.clock,.answer,.chip b){font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:0}
+:is(.plum,.blue) h1{font-weight:900;font-size:clamp(40px,8vw,80px);line-height:1.1;-webkit-text-stroke:0;text-shadow:none;transform:none;color:transparent;background:linear-gradient(90deg,var(--g));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #0007)}
+:is(.plum,.blue) h2{color:var(--glow)}
+:is(.plum,.blue) :is(button.primary){background:linear-gradient(90deg,var(--g))}
+.blue button:not(.primary):not(.danger):not(.card):not(.chip){background:#cfe0ff}
+.plum button:not(.primary):not(.danger):not(.card):not(.chip){background:#f6e3ff}
+.plum .tag{background:#ffd66b;color:var(--ink)}
+.blue .tag{background:#7fc8ff;color:var(--ink)}
+.plum .code{background:#ff7ab6;color:var(--ink)}
+.blue .code{background:#7fc8ff;color:var(--ink)}
+/* top three on the final screen */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:0 auto;width:100%;max-width:620px}
+.podium>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;overflow-wrap:anywhere}
+.podium i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:3px solid #fff;color:var(--ink);font:900 24px Inter,system-ui,sans-serif}
+.podium b{display:grid;place-items:center;align-self:stretch;border-radius:14px 14px 0 0;color:var(--ink);font:900 44px Inter,system-ui,sans-serif}
+.podium .p1 b{height:130px;background:#ffd66b}.podium .p2 b{height:90px;background:#7fc8ff}.podium .p3 b{height:62px;background:#ff7ab6}
+.enter .podium b{animation:rise .7s cubic-bezier(.2,1.3,.4,1) backwards;transform-origin:bottom}
+.enter .podium .p2 b{animation-delay:.3s}.enter .podium .p1 b{animation-delay:.6s}
+@keyframes rise{from{transform:scaleY(0)}}

@@ -101,7 +101,7 @@ function screen(){
       scores(),el('div',{className:'row'},button(state.round>=state.rounds?'Final scores':'Next round',advance,true),button('🚫 Never show this picture again',never)),quit()];
   }
   const ranked=[...state.players].sort((a,b)=>b.score-a.score),top=ranked[0]?.score;
-  return[el('h1',{},top?'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!':'Game over'),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave))];
+  return[el('h1',{},top?'🏆 '+ranked.filter(p=>p.score===top).map(p=>p.name).join(' & ')+' wins!':'Game over'),top&&podium(state.players,ranked.map(p=>({p,place:1+ranked.filter(x=>x.score>p.score).length}))),scores(),el('div',{className:'row'},button('Play again',advance,true),button('Close this room',leave))];
 }
 function draw(){
   const now=JSON.stringify([state,note,busy&&!room,!!room]);
