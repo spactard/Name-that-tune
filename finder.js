@@ -39,7 +39,7 @@ $('find').onclick=async()=>{
     }catch(e){end='Could not reach YouTube.';break}
     msg('Searched '+(++done)+' of '+todo.length+', found '+found+'…');
   }
-  finding=false;$('find').textContent='Find missing links';
+  finding=false;$('find').textContent='Search song by song';
   draw();msg(end+' Added '+found+' links.');
 };
 

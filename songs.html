@@ -111,7 +111,10 @@ dialog .box{margin-top:0}
 <details open><summary><b>Find missing links automatically</b></summary><div class="box">
   <p class="mute">Needs a free YouTube Data API key from <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a>: create a project, enable YouTube Data API v3, then create an API key under Credentials. The key stays in this browser. Google allows about 100 searches a day.</p>
   <input type="password" id="apiKey" placeholder="Paste your API key">
-  <button class="primary" id="find">Find missing links</button>
+  <button class="primary" id="match">Match from playlists (try this first)</button>
+  <input type="url" id="playlist" placeholder="Optional: paste one playlist link" aria-label="Playlist link">
+  <p class="mute" id="matchMsg"></p>
+  <button id="find">Search song by song</button>
   <p class="mute" id="findMsg"></p>
   <p id="resetMsg" style="font-weight:700"></p>
 </div></details>
@@ -122,6 +125,7 @@ dialog .box{margin-top:0}
 <script src="db.js"></script>
 <script src="editor.js"></script>
 <script src="finder.js"></script>
+<script src="playlists.js"></script>
 <script src="export.js"></script>
 <script src="nav.js"></script>
 <script src="sheet.js"></script>
